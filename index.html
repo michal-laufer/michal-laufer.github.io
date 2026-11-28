@@ -285,7 +285,7 @@
   }
   .tech li { padding: 4px 0; border-top: 1px solid rgba(230,230,236,0.15); }
   /* prawa kolumna: opis + zajawka pod nim, całość na środku wysokości filmu */
-  .prawa { align-self: center; }
+  .prawa { align-self: end; }             /* tekst opisu siada przy dolnej krawędzi filmu */
   .opis { margin: 0; font-size: 1.5rem; line-height: 1.6; }
 
   .film { position: relative; }           /* punkt odniesienia dla kości i "?" */
@@ -409,6 +409,12 @@
   .r-fakty h4 { margin: 0 0 4px; font-size: 0.95rem; font-family: "Space Grotesk", sans-serif; font-weight: 500; color: rgba(230,230,236,0.95); }
   .r-fakty p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: rgba(230,230,236,0.72); }
   .r-fakty .fakt.wynik h4 { color: var(--cyjan); }
+  /* punkty wewnątrz bloku: ten sam rytm co akapit, kreska zamiast kropki */
+  .r-fakty ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 7px; }
+  .r-fakty ul li { position: relative; padding-left: 16px; font-size: 0.86rem; line-height: 1.55; color: rgba(230,230,236,0.72); }
+  .r-fakty ul li::before { content: "—"; position: absolute; left: 0; color: var(--cyjan); opacity: .45; }
+  .r-fakty h4 .dop { font-weight: 400; color: rgba(230,230,236,0.45); letter-spacing: .02em; }
+  .r-fakty h4 .dop::before { content: "· "; }
   @media (max-width: 800px) { .r-dwa { grid-template-columns: 1fr; gap: 24px; } .r-ref { position: static; } }
   /* dwa rozwinięcia obok siebie, pod filmem */
   .r-rozwoje { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
@@ -435,6 +441,7 @@
   .nazwa-dop { display: block; font-size: 0.55em; margin-top: 6px; letter-spacing: .02em; hyphens: none; }
   /* dopisek, który ma zostać w jednej linijce (dłuższy – stąd mniejszy stopień) */
   .nazwa-dop.jedna { font-size: 0.44em; white-space: nowrap; }
+  .nazwa-dop i { font-style: normal; font-weight: 500; opacity: .6; }   /* np. "(in progress)" */
 
   /* data projektu: ciemniejsza, bez kreski */
   .tech li.data, .r-tech li.data { border-top: 0; padding-top: 0; color: rgba(230,230,236,0.38); font-weight: 300; }
@@ -676,32 +683,66 @@
     <!-- PROJEKT 1: DRABINA -->
     <div class="warstwa">
       <div class="lewa">
-        <h2 class="nazwa">five skills chained <span class="nazwa-dop jedna">– Ladder · 18&nbsp;s, single take</span></h2>
-        <ul class="tech"><li>Unitree G1 · Dex3 hands</li><li>18 s single motion</li><li class="data">mjlab · MuJoCo Warp · PPO</li></ul>
+        <h2 class="nazwa">LADDER <span class="nazwa-dop">— Long-Horizon Loco-Manipulation with an Articulated Ladder</span></h2>
+        <ul class="tech"><li>Oct–Nov 2026 · Independent project</li><li>Unitree G1 · Dex3 hands · 18 s sequence</li><li class="data">3,328 parallel envs · PPO · mjlab</li></ul>
       </div>
       <div class="film">
         <!-- wideo referencyjne: podmień src na swój plik -->
-        <div class="okno"><video preload="none" src="ladder.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="ladder.mp4" data-maly="mobile/ladder.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">The G1 carries a ladder, unfolds it, climbs up, comes back down, folds it and carries it away — one continuous motion taken from a human recording.</p>
+        <p class="opis">A Unitree G1 with Dex3 hands performs an 18-second sequence with a physically simulated stepladder: carry, unfold, climb, stand on the platform, descend, fold and carry away. Reference motion retargeted from a recorded human demonstration (901 frames, 50 Hz).</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>The ladder has a hinge, so the object changes shape during the task — the robot manipulates it and then has to stand on something it unfolded itself. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones.</span></p>
+          <p><span>The ladder changes shape during the task — the robot unfolds it and then has to stand on what it just unfolded. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones; 61% of deterministic rollouts still reach the end.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
-        <div class="r-lancuch"><span>GVHMR</span> <i>→</i> <span>GMR</span> <i>→</i> <span>my ladder + finger scripts</span> <i>→</i> <span>mjlab · PPO</span></div>
+        <div class="r-lancuch"><span>PPO</span> <span>Behavior Cloning</span> <span>Mixture of Experts</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Articulated Objects</span> <span>Motion Retargeting</span></div>
         <div class="r-dwa">
           <figure class="r-ref">
-            <div class="okno-ref"><video src="drabina-ref.mp4" autoplay muted loop playsinline></video></div>
+            <div class="okno-ref"><video src="drabina-ref.mp4" data-maly="mobile/drabina-ref.mp4" autoplay muted loop playsinline></video></div>
           </figure>
           <div class="r-fakty">
-            <div class="fakt"><div><h4>A hinged object you then stand on</h4><p>Two sections on one 0–40° hinge, platform coupled by constraint. A push unfolds it, lifting lets gravity fold it back.</p></div></div>
-            <div class="fakt"><div><h4>Object reward, no contact reward</h4><p>Pose and hinge angle tracked to 5 cm / 10° while the ladder stands. While it moves, only direction of displacement counts.</p></div></div>
-            <div class="fakt"><div><h4>Four experts stitched into one motion</h4><p>Carry-unfold, climb, descend, fold-carry at 50 Hz, blended over 10 frames, then PPO fine-tuning with BC regularisation so the earlier phases survive. ResMimic curriculum: 20 N guiding force annealed to zero.</p></div></div>
-            <div class="fakt"><div><h4>Failures located frame by frame</h4><p>The left foot caught the platform edge, so shin contact with that rung became its own penalty.</p></div></div>
-            <div class="fakt wynik"><div><h4>Result</h4><p>[X]% full-motion success over [N] episodes, most common failure [phase]. One motion, one ladder.</p></div></div>
+
+            <div class="fakt"><div><h4>Setup</h4>
+              <ul>
+                <li>Articulated ladder: hinged rear legs (0–40°) with a coupled platform; unfolds when pushed, folds under gravity when lifted</li>
+                <li>258-D obs (proprioception, motion reference, ladder pose, velocity and hinge angle relative to the robot) → 43-D actions (29 body joints + 14 policy-controlled finger joints) at 50 Hz</li>
+                <li>PPO, 3,328 parallel environments, MLP 512-256-128</li>
+                <li>Assist curriculum (virtual PD force on the ladder) decayed to zero; final policies train without assist</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Method</h4>
+              <ul>
+                <li>Phase-specific expert policies (walk and carry, climb, descent, closing), each with phase-specific rewards and terminations: foot-tread and hand-ladder contacts, ladder pose and hinge tracking</li>
+                <li>Combined into a time-segmented mixture of four experts, jointly fine-tuned with PPO and a decaying behavior-cloning penalty toward the phase teachers</li>
+                <li>Rollout diagnostics (contact timelines, per-frame deviation from the reference) to locate failure modes, e.g. a foot catching the platform edge</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Training</h4>
+              <ul>
+                <li>~99k PPO iterations (~7.7B environment steps), ~189 h on a single laptop GPU</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt wynik"><div><h4>Results</h4>
+              <ul>
+                <li>39 of 64 deterministic rollouts (61%) complete the full 18 s sequence</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Limitations</h4>
+              <ul>
+                <li>Simulation only</li>
+                <li>Ladder mass 0.6 kg in the final stage</li>
+                <li>Experts are switched by reference time; distillation into a single student policy has not succeeded yet</li>
+                <li>Flat floor, single reference motion</li>
+              </ul>
+            </div></div>
+
           </div>
         </div>
       </template>
@@ -710,32 +751,76 @@
     <!-- PROJEKT 2: KILOF + kości na kresce -->
     <div class="warstwa">
       <div class="lewa">
-        <h2 class="nazwa">passive hold tested by every impact <span class="nazwa-dop">– Pickaxe</span></h2>
-        <ul class="tech"><li>Two-handed Dex3 grip</li><li>2.1 s swing cycle</li><li class="data">4800 parallel envs · PPO</li></ul>
+        <h2 class="nazwa">PICKAXE <span class="nazwa-dop">— Contact-Rich Tool Use on Unitree G1</span></h2>
+        <ul class="tech"><li>Oct–Nov 2026 · Independent project</li><li>Unitree G1 · Dex3 hands · 0.715 kg pickaxe</li><li class="data">4,800 parallel envs · PPO · mjlab</li></ul>
       </div>
       <div class="film">
         <!-- wideo referencyjne: podmień src na swój plik -->
-        <div class="okno"><video preload="none" src="digging.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="digging.mp4" data-maly="mobile/digging.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">The G1 digs with a physical pickaxe, held in both Dex3 hands, from a motion recorded off a person.</p>
+        <p class="opis">Physics-based two-handed tool task: a Unitree G1 with Dex3 hands swings a free-body 0.715 kg pickaxe in a cyclic digging motion derived from human motion capture (106-frame cycle, 50 Hz).</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>The tool is a free body held by nothing but contact forces. Every strike into the ground is an impulse that can knock the pickaxe straight out of the hands, so the grip has to survive the motion rather than be assumed by it.</span></p>
+          <p><span>The tool is a free body the policy never observes, held by contact forces alone — every strike into the ground is an impulse that can knock it out of the hands. After 1.9B environment steps the tool stays in both hands for 92% of the maximum episode time.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
-        <div class="r-lancuch"><span>[tool]</span> <i>→</i> <span>Maya</span> <i>→</i> <span>Blender</span> <i>→</i> <span>GMR</span> <i>→</i> <span>mjlab · 4800 envs</span></div>
+        <div class="r-lancuch"><span>PPO</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Motion Capture</span> <span>Asymmetric Actor-Critic</span> <span>Domain Randomization</span> <span>ONNX</span></div>
         <div class="r-dwa">
           <figure class="r-ref">
-            <div class="okno-ref"><video src="kilof-ref.mp4" autoplay muted loop playsinline></video></div>
+            <div class="okno-ref"><video src="kilof-ref.mp4" data-maly="mobile/kilof-ref.mp4" autoplay muted loop playsinline></video></div>
           </figure>
           <div class="r-fakty">
-            <div class="fakt"><div><h4>The tool is invisible to the policy</h4><p>A 0.715 kg free body with no observation of it. Keeping hold of it falls out of the learned motion, not out of being glued to the hand.</p></div></div>
-            <div class="fakt"><div><h4>Grip solved, not posed</h4><p>Optimised Dex3 pose where every finger segment touches the Ø35 mm shaft without penetrating it. Gaps under 4 mm, right hand mirrored.</p></div></div>
-            <div class="fakt"><div><h4>Rewards describe the task, not the pose</h4><p>Blade into the ground inside the strike window, with bonuses for swing height, shaft overhead and blade down. Penalties for shaft hits, head jerk and the hand sliding off.</p></div></div>
-            <div class="fakt"><div><h4>Naturalness came from watching it back</h4><p>Each run reviewed, then a penalty written for the specific cheat it found — wrist past 30°, right arm flared, forearm inverted.</p></div></div>
-            <div class="fakt wynik"><div><h4>Result</h4><p>[X strikes per cycle, pickaxe retained in Y% of episodes]. Fingers stay locked in the grip pose, so this is a passive hold rather than dexterous manipulation.</p></div></div>
+
+            <div class="fakt"><div><h4>Setup</h4>
+              <ul>
+                <li>Motion-tracking policy: 160-D obs → 29-D joint position targets at 50 Hz (200 Hz physics), MLP 512-256-128</li>
+                <li>PPO with 4,800 parallel environments</li>
+                <li>Asymmetric actor-critic: critic receives privileged body poses</li>
+                <li>Domain randomization: pushes ±0.5 m/s, encoder bias ±0.01 rad, CoM offset, foot friction</li>
+                <li>Fingers held in a fixed grasp; the policy does not observe the tool</li>
+                <li>Policy exported to ONNX</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Reward design</h4>
+              <ul>
+                <li>32-term reward: motion tracking plus task terms for tool retention (hand-to-handle distance, contact loss), strike quality (handle height, overhead swing, pick-first ground contact, smooth lift) and posture constraints</li>
+                <li>Iterative reward design driven by failure analysis of rollouts</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Engineering</h4>
+              <ul>
+                <li>Diagnosed NaN failures of the Newton solver on palm-handle contacts; switched to the CG solver</li>
+                <li>Tuned contact and constraint buffers to fit 4,800 environments in GPU memory</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Training</h4>
+              <ul>
+                <li>16.2k PPO iterations (~1.9B environment steps), ~29 h on a single laptop GPU</li>
+                <li>Staged: tracking-only pretraining, then fine-tuning with the tool and task rewards</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt wynik"><div><h4>Results <span class="dop">training statistics, randomization active</span></h4>
+              <ul>
+                <li>Tool held in both hands for 92% of the maximum episode time</li>
+                <li>86% of episodes reach the 10 s time limit</li>
+                <li>Mean body position error vs. reference: ~10 cm</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt"><div><h4>Limitations</h4>
+              <ul>
+                <li>Simulation only, no hardware deployment</li>
+                <li>No dedicated evaluation protocol yet; strike success not measured separately</li>
+                <li>Flat terrain, no soil interaction</li>
+              </ul>
+            </div></div>
+
           </div>
         </div>
       </template>
@@ -744,12 +829,12 @@
     <!-- PROJEKT 3: CEGŁY -->
     <div class="warstwa">
       <div class="lewa">
-        <h2 class="nazwa">each placement conditions the next <span class="nazwa-dop">– Bricks</span></h2>
-        <ul class="tech"><li>4 bricks · 0.5 kg each</li><li>17-joint IK</li><li class="data">Reference and env ready</li></ul>
+        <h2 class="nazwa">BRICKS <span class="nazwa-dop">— Human Video to Robot Manipulation Reference <i>(in progress)</i></span></h2>
+        <ul class="tech"><li>Oct 2026 – present · Independent project</li><li>4 bricks · 0.5 kg each · two shelves</li><li class="data">Reference ready · RL training next</li></ul>
       </div>
       <div class="film">
         <!-- wideo: na razie referencja kinematyczna, nie trening w fizyce -->
-        <div class="okno"><video preload="none" src="cegly.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="cegly.mp4" data-maly="mobile/cegly.mp4" muted loop playsinline></video></div>
         <button class="pytanie" type="button" aria-label="More info">
           <svg viewBox="0 0 24 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="1,9 7,21 1,33"/><polyline points="9,9 15,21 9,33"/><polyline points="17,9 23,21 17,33"/>
@@ -758,24 +843,34 @@
         </button>
       </div>
       <div class="prawa">
-        <p class="opis">The G1 carries four bricks in pairs and lays them in an even row, reconstructed from a single phone recording.</p>
+        <p class="opis">Converting a single phone video of a person carrying objects into a two-handed manipulation reference for a Unitree G1 with Dex3 hands: four 0.5 kg bricks, carried two at a time between two shelves.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>In the source recording the person is carrying something else entirely, so there are no bricks in the data at all. The objects, their trajectories and the grip had to be built from scratch — and built so that they remain physically executable.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
-        <div class="r-lancuch"><span>GVHMR</span> <i>→</i> <span>GMR</span> <i>→</i> <span>object + grip reconstruction</span> <i>→</i> <span>mjlab · RL in progress</span></div>
+        <div class="r-lancuch"><span>GVHMR</span> <span>GMR</span> <span>SMPL-X</span> <span>Inverse Kinematics</span> <span>Unitree G1</span> <span>Dex3</span> <span>mjlab</span></div>
         <div class="r-dwa">
           <figure class="r-ref">
-            <div class="okno-ref"><video src="cegly-ref.mp4" autoplay muted loop playsinline></video></div>
+            <div class="okno-ref"><video src="cegly-ref.mp4" data-maly="mobile/cegly-ref.mp4" autoplay muted loop playsinline></video></div>
             <figcaption>Kinematic reference, not a trained policy</figcaption>
           </figure>
           <div class="r-fakty">
-            <div class="fakt"><div><h4>There are no bricks in the source data</h4><p>The person on the recording carries something else entirely, so objects, trajectories and grip were built from scratch — and built to stay physically executable.</p></div></div>
-            <div class="fakt"><div><h4>Objects derived from the hands</h4><p>Brick size and placement taken from the grasp points, the line of the row fitted with PCA. Top grip optimised to 0 mm contact, waist and both arms solved with 17-joint IK against the brick.</p></div></div>
-            <div class="fakt"><div><h4>Motion smoothed on purpose</h4><p>Minimum-jerk transitions and Hermite splines, with jerk-penalised smoothing inside the grasp windows. Peak joint acceleration fell from 12.3 to 8.5 °/frame².</p></div></div>
-            <div class="fakt wynik"><div><h4>Status</h4><p>Reference and environment are done — 0.5 kg bricks, a drop ends the episode, 10° placement tolerance. Training in physics is next.</p></div></div>
+
+            <div class="fakt"><div><h4>Pipeline</h4>
+              <ul>
+                <li>Monocular video → SMPL-X human motion (GVHMR) → G1 retargeting (GMR)</li>
+                <li>Top grasp per hand; brick trajectories with minimum-jerk profiles; waist and arm IK fitting the hands to the object path</li>
+              </ul>
+            </div></div>
+
+            <div class="fakt wynik"><div><h4>Next</h4>
+              <ul>
+                <li>Physics-based RL training in mjlab</li>
+              </ul>
+            </div></div>
+
           </div>
         </div>
       </template>
@@ -816,7 +911,7 @@
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=5bAEeWfuuTE – wstaw plik .mp4 w src -->
-        <div class="okno"><video preload="none" src="video_REUNION.mp4" data-youtube="5bAEeWfuuTE" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="video_REUNION.mp4" data-maly="mobile/video_REUNION.mp4" data-youtube="5bAEeWfuuTE" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">Fan film animated in the style of Arcane — stylized, graphic performance instead of realistic motion.</p>
@@ -847,7 +942,7 @@
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=ysJ-IEKDPAI – wstaw plik .mp4 w src -->
-        <div class="okno"><video preload="none" src="ad_Kaufland.mp4" data-youtube="ysJ-IEKDPAI" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="ad_Kaufland.mp4" data-maly="mobile/ad_Kaufland.mp4" data-youtube="ysJ-IEKDPAI" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">TV campaign for kids. Playful, easy-to-read mascot animation — the pass that guided the AI-driven production.</p>
@@ -878,7 +973,7 @@
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=Uk4t1wPYEnk -->
-        <div class="okno"><video preload="none" src="trailer_Terror.mp4" data-youtube="Uk4t1wPYEnk" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="trailer_Terror.mp4" data-maly="mobile/trailer_Terror.mp4" data-youtube="Uk4t1wPYEnk" muted loop playsinline></video></div>
       </div>
       <!-- LINKI pod filmem w rozwinięciu (kolejność jak tutaj) -->
       <template class="linki">
@@ -914,7 +1009,7 @@
       </div>
       <div class="film">
         <!-- film: bez linków zewnętrznych – tylko plik .mp4 -->
-        <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" data-maly="mobile/ep2_just_a_die.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">Cutscenes included in the game. Contributed to additional shots after a previous successful collaboration.</p>
@@ -945,7 +1040,7 @@
       </div>
       <div class="film">
         <!-- film: bez linków zewnętrznych – tylko plik .mp4 -->
-        <div class="okno"><video preload="none" src="trailer_just_a_die.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="trailer_just_a_die.mp4" data-maly="mobile/trailer_just_a_die.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">Launch trailer for the game's Steam page — character performance carrying the cut, refined through rounds of senior review.</p>
@@ -1002,6 +1097,31 @@
 
 <script>
   /* ===== GALERIE (dowolna liczba, dowolna liczba filmów) ===== */
+  /* ===== LEKKIE WERSJE FILMÓW NA TELEFON =====
+     Każdy <video> ma data-maly="mobile/plik.mp4". Na wąskim ekranie albo przy
+     oszczędzaniu danych / wolnym łączu podmieniamy src na wersję z folderu mobile/.
+     Gdy lekkiego pliku nie ma (404), film wraca do pełnej wersji – nic nie znika. */
+  const lacze = navigator.connection || {};
+  const slaboLacze = lacze.saveData === true || /(^|-)2g$/.test(lacze.effectiveType || "");
+  const lekkie = matchMedia("(max-width: 800px)").matches || slaboLacze;
+
+  function wersjaPlikow(zakres = document) {
+    if (!lekkie) return;
+    zakres.querySelectorAll("video[data-maly]").forEach(v => {
+      const pelny = v.getAttribute("src");
+      if (!pelny || pelny === v.dataset.maly) return;
+      v.dataset.pelny = pelny;
+      v.addEventListener("error", () => {                 // brak lekkiej wersji – bierzemy pełną
+        if (v.dataset.pelny && v.getAttribute("src") !== v.dataset.pelny) {
+          v.src = v.dataset.pelny;
+          if (!v.paused || v.autoplay) v.play().catch(() => {});
+        }
+      });
+      v.src = v.dataset.maly;
+    });
+  }
+  wersjaPlikow();
+
   let otwarte = false;                      // czy otwarty jest projekt (rozwinięcie)
   const galerie = [...document.querySelectorAll(".galeria")];
   galerie.forEach(g => g.style.setProperty("--n", g.querySelectorAll(".warstwa").length));   // 100vh na film
@@ -1397,6 +1517,7 @@
     }
     const szablon = warstwa.querySelector("template.szczegoly");                 // prywatne szczegóły projektu
     rTresc.replaceChildren(szablon ? szablon.content.cloneNode(true) : "");
+    wersjaPlikow(rTresc);                                                       // filmy referencyjne też w lekkiej wersji
 
     film && film.pause();                    // nie dekodujemy tego samego filmu dwa razy
     zablokujStrone(true);

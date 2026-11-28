@@ -129,7 +129,30 @@
      (znaki towarowe wolno pokazywać tylko w niezmienionej postaci) */
   .program img { width: 42px; height: 42px; object-fit: contain; display: block; border-radius: 8px; }
   .wstep p { margin: 0 auto; max-width: 56ch; }
+  /* zastrzeżenie pod wstępniakiem – ciszej niż reszta */
+  .zastrzezenie { margin-top: 18px !important; font-size: 0.82rem; line-height: 1.5; color: rgba(230,230,236,0.56); }
 
+
+  /* ===== ADRES MAILOWY DO SKOPIOWANIA ===== */
+  .mail {
+    position: relative; display: inline-block; margin: 0; padding: 0;
+    background: none; border: 0; cursor: pointer;
+    font: 400 1.05rem/1.4 "Inter", sans-serif; letter-spacing: .01em;
+    color: var(--tekst); text-decoration: underline; text-decoration-color: rgba(230,230,236,0.3);
+    text-underline-offset: 5px; transition: color .2s, text-decoration-color .2s;
+  }
+  .mail:hover { color: var(--akcent); text-decoration-color: var(--akcent); }
+  .mail-info {
+    position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+    font: 600 0.78rem/1 "Space Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--akcent); white-space: nowrap; opacity: 0; pointer-events: none;
+  }
+  @keyframes odlot {
+    0%   { opacity: 0; transform: translate(-50%, 6px); }
+    25%  { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -22px); }
+  }
+  .mail-info.leci { animation: odlot 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
   /* ===== PASEK W PRAWYM GÓRNYM ROGU ===== */
   .pasek-gora {
@@ -140,35 +163,42 @@
   body.blokada .pasek-gora { opacity: 0; pointer-events: none; }   /* chowa się przy otwartym projekcie */
   /* trzy osobne, ciasne prostokąty – napis bez zmian, ramka blisko liter */
   .gorny, .jezyki {
-    height: 34px; box-sizing: border-box;
+    height: 44px; box-sizing: border-box;
     border: 1px solid rgba(230,230,236,0.2);
     background: color-mix(in srgb, var(--tlo) 60%, transparent);
     transition: color .25s ease, border-color .25s ease, background .25s ease;
   }
   .gorny {
-    display: grid; place-items: center; padding: 0 13px;
-    font: 500 0.9rem "Space Grotesk", sans-serif; letter-spacing: .06em;
+    display: grid; place-items: center; padding: 0 18px;
+    font: 500 1.05rem "Space Grotesk", sans-serif; letter-spacing: .06em;
     color: rgba(230,230,236,0.6);
   }
   .gorny:hover { color: var(--tekst); border-color: var(--cyjan); }
   .przegroda { display: none; }
-  .jezyki { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 11px; }
+  .jezyki { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 15px; }
   .jezyki:hover { border-color: var(--cyjan); }
   .jez {
     background: none; border: 0; padding: 0;
-    font: 500 0.72rem "Space Grotesk", sans-serif;
+    font: 500 0.86rem "Space Grotesk", sans-serif;
     color: rgba(230,230,236,0.5); transition: color .25s ease;
   }
   .jez:hover { color: var(--tekst); }
   .jez.wybrany { color: var(--cyjan); }
-  .jez-sep { font-size: 0.72rem; color: rgba(230,230,236,0.25); }
+  .jez-sep { font-size: 0.86rem; color: rgba(230,230,236,0.25); }
   #btn-cv { color: var(--cyjan); border-color: color-mix(in srgb, var(--cyjan) 45%, transparent); }
   #btn-cv:hover { background: var(--cyjan); color: var(--tlo); border-color: var(--cyjan); }
   @media (max-width: 700px) {
-    .pasek-gora { top: 14px; right: 14px; gap: 8px; }
-    .gorny, .jezyki { height: 30px; }
-    .gorny { padding: 0 10px; font-size: 0.78rem; }
-    .jezyki { padding: 0 9px; }
+    .pasek-gora { top: 14px; right: 14px; gap: 9px; }
+    .gorny, .jezyki { height: 38px; }
+    .gorny { padding: 0 13px; font-size: 0.9rem; }
+    .jezyki { padding: 0 12px; }
+  }
+
+  /* ===== WERSJA CHIŃSKA: inny krój i luźniejszy wiersz ===== */
+  body.chinski .opis, body.chinski .zajawka, body.chinski .wstep p,
+  body.chinski .tech, body.chinski .nazwa-dop, body.chinski .r-opis {
+    font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.8; letter-spacing: .01em;
   }
 
   /* ===== ABOUT ME ===== */
@@ -176,16 +206,18 @@
     position: fixed; inset: 0; z-index: 90;
     background: color-mix(in srgb, var(--tlo) 94%, transparent);
     backdrop-filter: blur(6px);
-    display: grid; place-items: center; padding: 32px;
+    display: grid; justify-items: center; align-items: start;    /* nie na środku – lekko od góry */
+    padding: 12vh 40px 48px; overflow: auto;
     opacity: 0; pointer-events: none; transition: opacity .45s ease;
   }
   .omnie.otwarte { opacity: 1; pointer-events: auto; }
   .omnie-srodek {
-    max-width: 860px; width: 100%;
-    display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: center;
+    max-width: 1480px; width: 100%;
+    display: grid; grid-template-columns: clamp(230px, 26vw, 440px) minmax(0, 1fr);
+    gap: clamp(48px, 5vw, 84px); align-items: center;
   }
-  .omnie-tekst h2 { margin: 0 0 16px; font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
-  .omnie-tekst p { margin: 0; max-width: 54ch; font-size: 0.95rem; line-height: 1.75; color: rgba(230,230,236,0.78); }
+  .omnie-tekst h2 { margin: 0 0 28px; font-size: clamp(1.9rem, 4vw, 3.5rem); }
+  .omnie-tekst p { margin: 0; max-width: 48ch; font-size: clamp(1.05rem, 1.5vw, 1.8rem); line-height: 1.7; color: rgba(230,230,236,0.78); }
   .omnie-zamknij {
     position: fixed; top: 20px; right: 24px; z-index: 91;
     width: 48px; height: 48px; border-radius: 50%;
@@ -193,6 +225,7 @@
     font: 300 28px/1 "Inter", sans-serif; display: grid; place-items: center;
   }
   @media (max-width: 700px) {
+    .omnie { padding: 10vh 22px 40px; }
     .omnie-srodek { grid-template-columns: 1fr; gap: 26px; justify-items: center; text-align: center; }
     .omnie-tekst p { margin: 0 auto; }
   }
@@ -212,7 +245,7 @@
     content: "ML_prof.png"; font: 400 0.75rem "Space Grotesk", sans-serif;
     letter-spacing: .1em; color: rgba(230,230,236,0.35);
   }
-  @media (max-width: 700px) { .portret { width: 190px; } }
+  @media (max-width: 700px) { .portret { width: 250px; } }
 
   /* ===== EXPERIENCE: oś czasu ===== */
   .doswiadczenie { max-width: 720px; margin: 0 auto; padding: 72px 24px 104px; }
@@ -398,7 +431,8 @@
   .r-lancuch span { font-size: 0.74rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(230,230,236,0.62); border: 1px solid rgba(230,230,236,0.18); padding: 5px 10px; white-space: nowrap; }
   .r-lancuch i { font-style: normal; color: var(--cyjan); opacity: .55; font-size: 0.8rem; }
   .r-dwa { min-height: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; max-width: 1100px; margin: 0 auto; align-items: start; }
-  .r-ref { margin: 0; position: sticky; top: 0; }
+  .r-ref { margin: 0; position: relative; }      /* góra równo z pierwszym blokiem tekstu */
+  .r-ref.pion .okno-ref { aspect-ratio: 9 / 16; max-width: 300px; }   /* nagranie z telefonu */
   .r-ref .okno-ref { aspect-ratio: 16 / 9; overflow: hidden; background: var(--niebieski); border: 1px solid rgba(230,230,236,0.15); }
   .r-ref .okno-ref video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .r-ref figcaption { margin-top: 8px; font-size: 0.74rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(230,230,236,0.42); }
@@ -471,6 +505,25 @@
     transition: opacity .2s, transform .2s;
   }
   .pytanie:hover .dymek, .pytanie:focus-visible .dymek { opacity: 1; transform: none; }
+
+  /* ===== "?" na filmie referencyjnym – prowadzi do innego projektu ===== */
+  .pytanie-ref {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(10,10,12,0.72); border: 1px solid rgba(230,230,236,0.35);
+    color: var(--akcent); font: 600 0.82rem/1 "Space Grotesk", sans-serif; cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .pytanie-ref:hover { border-color: var(--akcent); background: rgba(10,10,12,0.9); }
+  .pytanie-ref .dymek {
+    position: absolute; top: 34px; right: 0; width: 230px;
+    padding: 10px 12px; background: var(--fiolet); color: var(--tekst);
+    font: 400 0.8rem/1.4 "Inter", sans-serif; text-align: left;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .pytanie-ref:hover .dymek, .pytanie-ref:focus-visible .dymek { opacity: 1; transform: none; }
 
   /* ===== KURSOR-JOINT ===== */
   .kursor {
@@ -675,7 +728,8 @@
       <li class="program"><img src="python_logo.png" alt="Python" width="42" height="42">Python</li>
       <li class="program"><img src="mjlab_logo.png" alt="mjlab" width="42" height="42">mjlab · MuJoCo Warp</li>
     </ul>
-    <p>I take a phone recording of a person doing physical work and turn it into a policy that performs the same task on a Unitree G1 in simulation. The interesting part is not the walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion <span style="white-space:nowrap"><span class="podskok">holds</span>.</span></p>
+    <p id="wstep-opis">I take a phone recording of a person doing physical work and turn it into a policy that performs the same task on a Unitree G1 in simulation. The interesting part is not the walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion <span style="white-space:nowrap"><span class="podskok">holds</span>.</span></p>
+    <p class="zastrzezenie" data-zh="这三个项目仍在开发中——视频与描述并不代表最终版本。">All three projects are still in development — the videos and descriptions do not reflect the final version.</p>
   </section>
 <section class="galeria" id="projects">
   <div class="przyklejone">
@@ -683,25 +737,25 @@
     <!-- PROJEKT 1: DRABINA -->
     <div class="warstwa">
       <div class="lewa">
-        <h2 class="nazwa">LADDER <span class="nazwa-dop">— Long-Horizon Loco-Manipulation with an Articulated Ladder</span></h2>
-        <ul class="tech"><li>Oct–Nov 2026 · Independent project</li><li>Unitree G1 · Dex3 hands · 18 s sequence</li><li class="data">3,328 parallel envs · PPO · mjlab</li></ul>
+        <h2 class="nazwa">LADDER <span class="nazwa-dop" data-zh="— 可动折叠梯上的长时程移动操作">— Long-Horizon Loco-Manipulation with an Articulated Ladder</span></h2>
+        <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 18 秒序列">Unitree G1 · Dex3 hands · 18 s sequence</li><li class="data" data-zh="3,328 个并行环境 · PPO · mjlab">3,328 parallel envs · PPO · mjlab</li></ul>
       </div>
       <div class="film">
         <!-- wideo referencyjne: podmień src na swój plik -->
-        <div class="okno"><video preload="none" src="ladder.mp4" data-maly="mobile/ladder.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="ladder.mp4" data-maly="ladder_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">A Unitree G1 with Dex3 hands performs an 18-second sequence with a physically simulated stepladder: carry, unfold, climb, stand on the platform, descend, fold and carry away. Reference motion retargeted from a recorded human demonstration (901 frames, 50 Hz).</p>
+        <p class="opis" data-zh="配备 Dex3 灵巧手的 Unitree G1 完成一段 18 秒的序列，全程与一把带物理仿真的折叠梯交互：搬运、展开、攀爬、站上平台、走下来、折叠并搬走。参考动作由真人演示录像重定向而来（901 帧，50 Hz）。">A Unitree G1 with Dex3 hands performs an 18-second sequence with a physically simulated stepladder: carry, unfold, climb, stand on the platform, descend, fold and carry away. Reference motion retargeted from a recorded human demonstration (901 frames, 50 Hz).</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>The ladder changes shape during the task — the robot unfolds it and then has to stand on what it just unfolded. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones; 61% of deterministic rollouts still reach the end.</span></p>
+          <p><span data-zh="梯子在任务过程中会改变形状——机器人先把它展开，然后必须站在自己刚展开的东西上。在 18 秒的连续动作里，前期阶段的误差会不断累积到后面；仍有 61% 的确定性回合能走到最后。">The ladder changes shape during the task — the robot unfolds it and then has to stand on what it just unfolded. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones; 61% of deterministic rollouts still reach the end.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-lancuch"><span>PPO</span> <span>Behavior Cloning</span> <span>Mixture of Experts</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Articulated Objects</span> <span>Motion Retargeting</span></div>
         <div class="r-dwa">
-          <figure class="r-ref">
-            <div class="okno-ref"><video src="drabina-ref.mp4" data-maly="mobile/drabina-ref.mp4" autoplay muted loop playsinline></video></div>
+          <figure class="r-ref pion">
+            <div class="okno-ref"><video src="ladder_michal_reference_recording.mp4" data-maly="ladder_michal_reference_recording_mobile.mp4" autoplay muted loop playsinline></video></div>
           </figure>
           <div class="r-fakty">
 
@@ -751,17 +805,17 @@
     <!-- PROJEKT 2: KILOF + kości na kresce -->
     <div class="warstwa">
       <div class="lewa">
-        <h2 class="nazwa">PICKAXE <span class="nazwa-dop">— Contact-Rich Tool Use on Unitree G1</span></h2>
-        <ul class="tech"><li>Oct–Nov 2026 · Independent project</li><li>Unitree G1 · Dex3 hands · 0.715 kg pickaxe</li><li class="data">4,800 parallel envs · PPO · mjlab</li></ul>
+        <h2 class="nazwa">PICKAXE <span class="nazwa-dop" data-zh="— Unitree G1 上的高接触工具使用">— Contact-Rich Tool Use on Unitree G1</span></h2>
+        <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 0.715 kg 镐">Unitree G1 · Dex3 hands · 0.715 kg pickaxe</li><li class="data" data-zh="4,800 个并行环境 · PPO · mjlab">4,800 parallel envs · PPO · mjlab</li></ul>
       </div>
       <div class="film">
         <!-- wideo referencyjne: podmień src na swój plik -->
-        <div class="okno"><video preload="none" src="digging.mp4" data-maly="mobile/digging.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="digging.mp4" data-maly="digging_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Physics-based two-handed tool task: a Unitree G1 with Dex3 hands swings a free-body 0.715 kg pickaxe in a cyclic digging motion derived from human motion capture (106-frame cycle, 50 Hz).</p>
+        <p class="opis" data-zh="基于物理的双手工具任务：配备 Dex3 灵巧手的 Unitree G1 挥动一把 0.715 kg 的自由刚体镐，完成源自人体动作捕捉的循环挖掘动作（106 帧一个周期，50 Hz）。">Physics-based two-handed tool task: a Unitree G1 with Dex3 hands swings a free-body 0.715 kg pickaxe in a cyclic digging motion derived from human motion capture (106-frame cycle, 50 Hz).</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>The tool is a free body the policy never observes, held by contact forces alone — every strike into the ground is an impulse that can knock it out of the hands. After 1.9B environment steps the tool stays in both hands for 92% of the maximum episode time.</span></p>
+          <p><span data-zh="工具是一个策略从不观测的自由刚体，仅靠接触力握住——每一次砸向地面都是一次可能把它从手中震飞的冲击。经过 19 亿环境步之后，工具在 92% 的最长回合时间里保持在双手中。">The tool is a free body the policy never observes, held by contact forces alone — every strike into the ground is an impulse that can knock it out of the hands. After 1.9B environment steps the tool stays in both hands for 92% of the maximum episode time.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
@@ -769,7 +823,9 @@
         <div class="r-lancuch"><span>PPO</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Motion Capture</span> <span>Asymmetric Actor-Critic</span> <span>Domain Randomization</span> <span>ONNX</span></div>
         <div class="r-dwa">
           <figure class="r-ref">
-            <div class="okno-ref"><video src="kilof-ref.mp4" data-maly="mobile/kilof-ref.mp4" autoplay muted loop playsinline></video></div>
+            <div class="okno-ref"><video src="pickaxe_animation_from_portfolio_reference.mp4" data-maly="pickaxe_animation_from_portfolio_reference_mobile.mp4" autoplay muted loop playsinline></video></div>
+            <!-- "?" prowadzi do projektu animacyjnego, z którego wzięta jest referencja -->
+            <button class="pytanie-ref do-projektu" type="button" data-cel="#terror" aria-label="Where this reference comes from">?<span class="dymek">The reference comes from one of my earlier animation projects — click to open it.</span></button>
           </figure>
           <div class="r-fakty">
 
@@ -829,31 +885,25 @@
     <!-- PROJEKT 3: CEGŁY -->
     <div class="warstwa">
       <div class="lewa">
-        <h2 class="nazwa">BRICKS <span class="nazwa-dop">— Human Video to Robot Manipulation Reference <i>(in progress)</i></span></h2>
-        <ul class="tech"><li>Oct 2026 – present · Independent project</li><li>4 bricks · 0.5 kg each · two shelves</li><li class="data">Reference ready · RL training next</li></ul>
+        <h2 class="nazwa">BRICKS <span class="nazwa-dop" data-zh="— 从人类视频到机器人操作参考">— Human Video to Robot Manipulation Reference</span></h2>
+        <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="4 块砖 · 每块 0.5 kg · 两个货架">4 bricks · 0.5 kg each · two shelves</li><li class="data" data-zh="参考动作已就绪 · 下一步强化学习训练">Reference ready · RL training next</li></ul>
       </div>
       <div class="film">
         <!-- wideo: na razie referencja kinematyczna, nie trening w fizyce -->
-        <div class="okno"><video preload="none" src="cegly.mp4" data-maly="mobile/cegly.mp4" muted loop playsinline></video></div>
-        <button class="pytanie" type="button" aria-label="More info">
-          <svg viewBox="0 0 24 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1,9 7,21 1,33"/><polyline points="9,9 15,21 9,33"/><polyline points="17,9 23,21 17,33"/>
-          </svg>
-          <span class="dymek">The clip shows the kinematic reference, not a trained policy — physics training is the next step.</span>
-        </button>
+        <div class="okno"><video preload="none" src="cegly.mp4" data-maly="cegly_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Converting a single phone video of a person carrying objects into a two-handed manipulation reference for a Unitree G1 with Dex3 hands: four 0.5 kg bricks, carried two at a time between two shelves.</p>
+        <p class="opis" data-zh="把一段手机拍摄的人搬运物体的视频，转化为配备 Dex3 灵巧手的 Unitree G1 的双手操作参考：四块 0.5 kg 的砖，每次两块，在两个货架之间搬运。">Converting a single phone video of a person carrying objects into a two-handed manipulation reference for a Unitree G1 with Dex3 hands: four 0.5 kg bricks, carried two at a time between two shelves.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>In the source recording the person is carrying something else entirely, so there are no bricks in the data at all. The objects, their trajectories and the grip had to be built from scratch — and built so that they remain physically executable.</span></p>
+          <p><span data-zh="在原始录像里，这个人搬的完全是别的东西，所以数据中根本没有砖。物体、它们的轨迹以及抓握方式都必须从零构建——而且要构建得在物理上真正可执行。">In the source recording the person is carrying something else entirely, so there are no bricks in the data at all. The objects, their trajectories and the grip had to be built from scratch — and built so that they remain physically executable.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-lancuch"><span>GVHMR</span> <span>GMR</span> <span>SMPL-X</span> <span>Inverse Kinematics</span> <span>Unitree G1</span> <span>Dex3</span> <span>mjlab</span></div>
         <div class="r-dwa">
-          <figure class="r-ref">
-            <div class="okno-ref"><video src="cegly-ref.mp4" data-maly="mobile/cegly-ref.mp4" autoplay muted loop playsinline></video></div>
+          <figure class="r-ref pion">
+            <div class="okno-ref"><video src="bricks_michal_reference_recording.mp4" data-maly="bricks_michal_reference_recording_mobile.mp4" autoplay muted loop playsinline></video></div>
             <figcaption>Kinematic reference, not a trained policy</figcaption>
           </figure>
           <div class="r-fakty">
@@ -911,7 +961,7 @@
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=5bAEeWfuuTE – wstaw plik .mp4 w src -->
-        <div class="okno"><video preload="none" src="video_REUNION.mp4" data-maly="mobile/video_REUNION.mp4" data-youtube="5bAEeWfuuTE" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="video_REUNION.mp4" data-maly="video_REUNION_mobile.mp4" data-youtube="5bAEeWfuuTE" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">Fan film animated in the style of Arcane — stylized, graphic performance instead of realistic motion.</p>
@@ -942,7 +992,7 @@
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=ysJ-IEKDPAI – wstaw plik .mp4 w src -->
-        <div class="okno"><video preload="none" src="ad_Kaufland.mp4" data-maly="mobile/ad_Kaufland.mp4" data-youtube="ysJ-IEKDPAI" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="ad_Kaufland.mp4" data-maly="ad_Kaufland_mobile.mp4" data-youtube="ysJ-IEKDPAI" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">TV campaign for kids. Playful, easy-to-read mascot animation — the pass that guided the AI-driven production.</p>
@@ -966,14 +1016,15 @@
     </div>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <div class="warstwa">
+    <div class="warstwa" id="terror">
       <div class="lewa">
         <h2 class="nazwa">Terror: Endless Night <span class="nazwa-dop">– UNSEEN SILENCE</span></h2>
         <ul class="tech"><li>Cinematic trailer</li><li class="data">Autodesk Maya · Motion capture</li></ul>
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=Uk4t1wPYEnk -->
-        <div class="okno"><video preload="none" src="trailer_Terror.mp4" data-maly="mobile/trailer_Terror.mp4" data-youtube="Uk4t1wPYEnk" muted loop playsinline></video></div>
+        <!-- bez data-maly: nie ma lekkiej wersji, na telefonie gra oryginał -->
+        <div class="okno"><video preload="none" src="trailer_Terror.mp4" data-youtube="Uk4t1wPYEnk" muted loop playsinline></video></div>
       </div>
       <!-- LINKI pod filmem w rozwinięciu (kolejność jak tutaj) -->
       <template class="linki">
@@ -1009,7 +1060,7 @@
       </div>
       <div class="film">
         <!-- film: bez linków zewnętrznych – tylko plik .mp4 -->
-        <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" data-maly="mobile/ep2_just_a_die.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" data-maly="ep2_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">Cutscenes included in the game. Contributed to additional shots after a previous successful collaboration.</p>
@@ -1040,7 +1091,7 @@
       </div>
       <div class="film">
         <!-- film: bez linków zewnętrznych – tylko plik .mp4 -->
-        <div class="okno"><video preload="none" src="trailer_just_a_die.mp4" data-maly="mobile/trailer_just_a_die.mp4" muted loop playsinline></video></div>
+        <div class="okno"><video preload="none" src="trailer_just_a_die.mp4" data-maly="trailer_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
         <p class="opis">Launch trailer for the game's Steam page — character performance carrying the cut, refined through rounds of senior review.</p>
@@ -1072,7 +1123,10 @@
 <section id="contact">
   <div class="srodek">
     <h2>Contact</h2>
-    <p>Coming soon.</p>
+    <button class="mail" id="mail" type="button" data-mail="mlaufer04@gmail.com" aria-label="Copy e-mail address">
+      mlaufer04@gmail.com
+      <span class="mail-info" id="mailInfo" aria-hidden="true">Copied!</span>
+    </button>
   </div>
 </section>
 
@@ -1098,9 +1152,12 @@
 <script>
   /* ===== GALERIE (dowolna liczba, dowolna liczba filmów) ===== */
   /* ===== LEKKIE WERSJE FILMÓW NA TELEFON =====
-     Każdy <video> ma data-maly="mobile/plik.mp4". Na wąskim ekranie albo przy
-     oszczędzaniu danych / wolnym łączu podmieniamy src na wersję z folderu mobile/.
-     Gdy lekkiego pliku nie ma (404), film wraca do pełnej wersji – nic nie znika. */
+     Film, który ma lekką wersję, dostaje data-maly="nazwa_mobile.mp4" (ten sam
+     folder co oryginał). Na wąskim ekranie (≤800 px) albo przy oszczędzaniu danych
+     / wolnym łączu podmieniamy src na tę lekką wersję.
+     Film BEZ data-maly (np. trailer_Terror.mp4) zawsze gra w oryginale.
+     Gdy plik _mobile jest wpisany, ale go nie ma (404), film wraca do pełnej
+     wersji – nic nie znika. */
   const lacze = navigator.connection || {};
   const slaboLacze = lacze.saveData === true || /(^|-)2g$/.test(lacze.effectiveType || "");
   const lekkie = matchMedia("(max-width: 800px)").matches || slaboLacze;
@@ -1123,6 +1180,7 @@
   wersjaPlikow();
 
   let otwarte = false;                      // czy otwarty jest projekt (rozwinięcie)
+  let powrot = null;                        // projekt, do którego wraca podgląd spod "?"
   const galerie = [...document.querySelectorAll(".galeria")];
   galerie.forEach(g => g.style.setProperty("--n", g.querySelectorAll(".warstwa").length));   // 100vh na film
   const kosciLinia = document.getElementById("kosciLinia");
@@ -1415,7 +1473,46 @@
   omnie.addEventListener("click", e => { if (!e.target.closest(".omnie-srodek")) zamknijOmnie(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && omnie.classList.contains("otwarte")) zamknijOmnie(); });
 
-  /* ===== JĘZYK: na razie tylko zaznaczenie, bez tłumaczenia ===== */
+  /* ===== ZAJAWKA: ucięcie zawsze na całym słowie + kolorowy trzykropek =====
+     Funkcja, bo po zmianie języka trzeba przyciąć tekst jeszcze raz. */
+  const ZNAKI = { en: 130, zh: 62 };                   // chiński: znak niesie więcej treści
+  function utnijZajawki() {
+    const limit = ZNAKI[jezyk] || ZNAKI.en;
+    document.querySelectorAll(".zajawka p > span").forEach(s => {
+      const p = s.parentElement;
+      [...p.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });   // stary trzykropek
+      const pelny = (s.dataset.pelny || s.textContent).trim();
+      s.dataset.pelny = pelny;
+      if (pelny.length <= limit) { s.textContent = pelny; return; }
+      const doSpacji = pelny.slice(0, limit).lastIndexOf(" ");
+      const ciety = pelny.slice(0, doSpacji > limit / 2 ? doSpacji : limit);   // chiński nie ma spacji
+      s.textContent = ciety.replace(/[\s,;:.!?—–\-、，。；：！？·]+$/, "") + " ";
+      p.append("…");                                   // poza <span>, więc w kolorze akcentu
+    });
+  }
+
+  /* ===== JĘZYK: EN / 中文 — przetłumaczona część zakładki Humanoid ===== */
+  let jezyk = "en";
+  /* akapit ze skaczącym słowem trzymamy osobno, bo to HTML, a nie sam tekst */
+  const WSTEP_ZH = '我把一段用手机拍下的人类体力劳动录像，转化为能在仿真中让 Unitree G1 完成同一任务的策略。'
+    + '有意思的部分并不是行走，而是身体在搬运、挥动或放置物体时所做的一切——'
+    + '在这些时刻，接触决定了动作能否<span style="white-space:nowrap"><span class="podskok">成立</span>。</span>';
+  const wstepOpis = document.getElementById("wstep-opis");
+  const WSTEP_EN = wstepOpis ? wstepOpis.innerHTML : "";
+
+  function ustawJezyk(kod) {
+    jezyk = kod === "zh" ? "zh" : "en";
+    document.querySelectorAll("[data-zh]").forEach(el => {
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent.trim();
+      el.textContent = jezyk === "zh" ? el.dataset.zh : el.dataset.en;
+      delete el.dataset.pelny;                         // zajawkę trzeba przyciąć od nowa
+    });
+    if (wstepOpis) wstepOpis.innerHTML = jezyk === "zh" ? WSTEP_ZH : WSTEP_EN;
+    document.documentElement.lang = jezyk === "zh" ? "zh" : "en";
+    document.body.classList.toggle("chinski", jezyk === "zh");
+    utnijZajawki();
+  }
+
   document.querySelectorAll(".jez").forEach(b => {
     b.addEventListener("click", () => {
       document.querySelectorAll(".jez").forEach(x => {
@@ -1423,21 +1520,11 @@
         x.classList.toggle("wybrany", ten);
         x.setAttribute("aria-pressed", ten);
       });
-      document.documentElement.lang = b.dataset.jezyk === "zh" ? "zh" : "en";
-      /* TODO: tutaj podmiana treści na chińską */
+      ustawJezyk(b.dataset.jezyk);
     });
   });
 
-  /* ===== ZAJAWKA: ucięcie zawsze na całym słowie + kolorowy trzykropek ===== */
-  const ZNAKI = 130;                                   // krócej = wcześniejsze ucięcie
-  document.querySelectorAll(".zajawka p > span").forEach(s => {
-    const pelny = s.textContent.trim();
-    if (pelny.length <= ZNAKI) return;
-    const doSpacji = pelny.slice(0, ZNAKI).lastIndexOf(" ");
-    const ciety = pelny.slice(0, doSpacji > 0 ? doSpacji : ZNAKI);
-    s.textContent = ciety.replace(/[\s,;:.!?—–-]+$/, "") + " ";
-    s.parentElement.append("…");                       // poza <span>, więc w kolorze akcentu
-  });
+  ustawJezyk("en");    // zapisuje angielskie oryginały i robi pierwsze przycięcie zajawek
 
   /* zdjęcie: dopóki nie ma pliku, zostaje przerywana ramka z nazwą pliku */
   document.querySelectorAll(".portret img").forEach(img => {
@@ -1476,9 +1563,8 @@
     if (ramkaYT) { ramkaYT.remove(); ramkaYT = null; }   // usunięcie = zatrzymanie odtwarzania
   }
 
-  function otworz(warstwa) {
-    if (otwarte) return;
-    otwarte = true;
+  /* wypełnia okno treścią jednego projektu (bez animacji otwierania) */
+  function wypelnij(warstwa) {
     zrodlo = warstwa.querySelector(".okno");
     const film = zrodlo.querySelector("video");
     const plik = film ? film.getAttribute("src") : null;
@@ -1518,8 +1604,17 @@
     const szablon = warstwa.querySelector("template.szczegoly");                 // prywatne szczegóły projektu
     rTresc.replaceChildren(szablon ? szablon.content.cloneNode(true) : "");
     wersjaPlikow(rTresc);                                                       // filmy referencyjne też w lekkiej wersji
-
+    /* stopPropagation, bo klik w tło rozwinięcia zamyka okno */
+    rTresc.querySelectorAll(".do-projektu").forEach(b =>
+      b.addEventListener("click", e => { e.stopPropagation(); doProjektu(b.dataset.cel); }));
     film && film.pause();                    // nie dekodujemy tego samego filmu dwa razy
+  }
+
+  function otworz(warstwa) {
+    if (otwarte) return;
+    otwarte = true;
+    powrot = null;
+    wypelnij(warstwa);
     zablokujStrone(true);
     rozw.scrollTop = 0;
     rozw.classList.add("otwarte");
@@ -1533,8 +1628,24 @@
     rZamknij.focus({ preventScroll: true });
   }
 
+  /* podmiana treści w otwartym oknie – bez zamykania i bez ruszania strony pod spodem */
+  function podmien(warstwa, doScrolla = 0) {
+    const el = [rTresc, ...rozw.querySelectorAll(".r-boki"), rFilm];
+    el.forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" }));
+    setTimeout(() => {
+      wypelnij(warstwa);
+      rozw.scrollTop = doScrolla;
+      el.forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: KRZYWA, fill: "both" }));
+    }, 210);
+  }
+
   function zamknij() {
     if (!otwarte) return;
+    if (powrot) {                       // wracamy do projektu, z którego otworzyliśmy podgląd
+      const p = powrot; powrot = null;
+      podmien(p.warstwa, p.scroll);
+      return;
+    }
     rTresc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CZAS * 0.3, fill: "both" });
     rozw.querySelectorAll(".r-boki").forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CZAS * 0.3, fill: "both" }));
     przejscieFilmu(zrodlo.getBoundingClientRect(), rFilm.getBoundingClientRect(), true);
@@ -1549,6 +1660,38 @@
       otwarte = false;
       przewijanie();                           // film w galerii rusza z powrotem
     };
+  }
+
+  /* ===== ADRES MAILOWY: klik kopiuje, "Copied!" odlatuje w górę ===== */
+  const przyciskMail = document.getElementById("mail");
+  if (przyciskMail) {
+    const info = document.getElementById("mailInfo");
+    przyciskMail.addEventListener("click", async () => {
+      const adres = przyciskMail.dataset.mail;
+      try {
+        await navigator.clipboard.writeText(adres);
+      } catch {                                   // starsze przeglądarki i strony bez https
+        const pole = document.createElement("textarea");
+        pole.value = adres; pole.setAttribute("readonly", "");
+        pole.style.cssText = "position:fixed;top:-1000px";
+        document.body.appendChild(pole); pole.select();
+        try { document.execCommand("copy"); } catch {}
+        pole.remove();
+      }
+      info.classList.remove("leci");
+      void info.offsetWidth;                      // reset animacji przy szybkich klikach
+      info.classList.add("leci");
+    });
+  }
+
+  /* ===== "?" na referencji → podgląd innego projektu w tym samym oknie =====
+     Strona pod spodem zostaje bez zmian; zamknięcie podglądu wraca do projektu,
+     z którego się go otworzyło. */
+  function doProjektu(sel) {
+    const cel = document.querySelector(sel);
+    if (!cel || !otwarte || powrot) return;
+    powrot = { warstwa: zrodlo.closest(".warstwa"), scroll: rozw.scrollTop };
+    podmien(cel);
   }
 
   document.querySelectorAll(".warstwa").forEach(warstwa => {

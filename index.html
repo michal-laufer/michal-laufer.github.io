@@ -4,6 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michał Laufer — Humanoid Robotics</title>
+
+<!-- ===== DLA WYSZUKIWAREK I MODELI AI =====
+     Jeśli adres strony będzie inny niż michal-laufer.github.io,
+     podmień go w: link canonical, og:url, og:image i w JSON-LD poniżej. -->
+<meta name="description" content="Michał Laufer — humanoid robotics and motion data. I turn phone recordings of human physical work into reinforcement-learning policies for a Unitree G1 in simulation: ladder loco-manipulation, contact-rich pickaxe tool use and two-handed brick carrying. Background in 3D animation and motion capture.">
+<meta name="author" content="Michał Laufer">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://michal-laufer.github.io/">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Michał Laufer">
+<meta property="og:title" content="Michał Laufer — Humanoid Robotics">
+<meta property="og:description" content="An animator's understanding of movement applied to humanoid robotics: RL policies for loco-manipulation, contact-rich tool use and two-handed manipulation on a Unitree G1.">
+<meta property="og:url" content="https://michal-laufer.github.io/">
+<meta property="og:image" content="https://michal-laufer.github.io/ML_prof.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Michał Laufer — Humanoid Robotics">
+<meta name="twitter:description" content="An animator's understanding of movement applied to humanoid robotics: RL policies for loco-manipulation, contact-rich tool use and two-handed manipulation on a Unitree G1.">
+<meta name="twitter:image" content="https://michal-laufer.github.io/ML_prof.png">
+<meta name="theme-color" content="#111111">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Michał Laufer",
+  "url": "https://michal-laufer.github.io/",
+  "image": "https://michal-laufer.github.io/ML_prof.png",
+  "email": "mailto:mlaufer04@gmail.com",
+  "jobTitle": "Junior Motion Capture Editor",
+  "description": "Humanoid robotics and motion data. Background in 3D animation and motion capture, now working on reinforcement-learning policies for loco-manipulation and contact-rich manipulation on a Unitree G1 in simulation.",
+  "worksFor": { "@type": "Organization", "name": "Bones Studio" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Collegium Da Vinci" },
+  "knowsAbout": [
+    "Humanoid robotics", "Reinforcement learning", "PPO", "Loco-manipulation",
+    "Motion capture", "Motion retargeting", "MuJoCo", "mjlab", "MuJoCo Warp",
+    "Unitree G1", "Dex3 hands", "SMPL-X", "Inverse kinematics", "Python",
+    "3D animation", "Body mechanics"
+  ],
+  "sameAs": []
+}
+</script>
+<!-- W "sameAs" wpisz swoje publiczne profile, np.
+     "sameAs": ["https://github.com/…", "https://www.linkedin.com/in/…", "https://www.youtube.com/@…"]
+     Wyszukiwarki i modele AI łączą po tym nazwisko z konkretną osobą. -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Humanoid robotics projects — Michał Laufer",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": {
+      "@type": "CreativeWork",
+      "name": "LADDER — Long-Horizon Loco-Manipulation with an Articulated Ladder",
+      "author": { "@type": "Person", "name": "Michał Laufer" },
+      "dateCreated": "2026-12",
+      "description": "A Unitree G1 with Dex3 hands performs an 18-second sequence with a physically simulated stepladder: carry, unfold, climb, stand on the platform, descend, fold and carry away. PPO with 3,328 parallel environments in mjlab; 61% of deterministic rollouts complete the full sequence.",
+      "keywords": "PPO, mixture of experts, behavior cloning, mjlab, MuJoCo Warp, Unitree G1, Dex3, articulated objects, motion retargeting"
+    }},
+    { "@type": "ListItem", "position": 2, "item": {
+      "@type": "CreativeWork",
+      "name": "PICKAXE — Contact-Rich Tool Use on Unitree G1",
+      "author": { "@type": "Person", "name": "Michał Laufer" },
+      "dateCreated": "2026-12",
+      "description": "Physics-based two-handed tool task: a Unitree G1 with Dex3 hands swings a free-body 0.715 kg pickaxe in a cyclic digging motion derived from human motion capture. PPO with 4,800 parallel environments; the tool stays in both hands for 92% of the maximum episode time.",
+      "keywords": "PPO, mjlab, MuJoCo Warp, Unitree G1, Dex3, motion capture, asymmetric actor-critic, domain randomization, ONNX"
+    }},
+    { "@type": "ListItem", "position": 3, "item": {
+      "@type": "CreativeWork",
+      "name": "BRICKS — Human Video to Robot Manipulation Reference",
+      "author": { "@type": "Person", "name": "Michał Laufer" },
+      "dateCreated": "2026-12",
+      "description": "Converting a single phone video of a person carrying objects into a two-handed manipulation reference for a Unitree G1 with Dex3 hands: four 0.5 kg bricks, carried two at a time between two shelves.",
+      "keywords": "GVHMR, GMR, SMPL-X, inverse kinematics, Unitree G1, Dex3, mjlab"
+    }}
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -319,7 +401,7 @@
   .tech li { padding: 4px 0; border-top: 1px solid rgba(230,230,236,0.15); }
   /* prawa kolumna: opis + zajawka pod nim, całość na środku wysokości filmu */
   .prawa { align-self: end; }             /* tekst opisu siada przy dolnej krawędzi filmu */
-  .opis { margin: 0; font-size: 1.5rem; line-height: 1.6; }
+  .opis { margin: 0; max-width: 440px; font-size: 1.5rem; line-height: 1.6; }   /* ta sama szerokość co zajawka */
 
   .film { position: relative; }           /* punkt odniesienia dla kości i "?" */
   .okno { aspect-ratio: 16 / 9; overflow: hidden; background: var(--niebieski); }
@@ -432,6 +514,9 @@
   .r-lancuch i { font-style: normal; color: var(--cyjan); opacity: .55; font-size: 0.8rem; }
   .r-dwa { min-height: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; max-width: 1100px; margin: 0 auto; align-items: start; }
   .r-ref { margin: 0; position: relative; }      /* góra równo z pierwszym blokiem tekstu */
+  /* kadr opina dokładnie film – to on jest kotwicą dla "?" (na telefonie też) */
+  .ref-kadr { position: relative; width: 100%; }
+  .r-ref.pion .ref-kadr { max-width: 300px; }
   .r-ref.pion .okno-ref { aspect-ratio: 9 / 16; max-width: 300px; }   /* nagranie z telefonu */
   .r-ref .okno-ref { aspect-ratio: 16 / 9; overflow: hidden; background: var(--niebieski); border: 1px solid rgba(230,230,236,0.15); }
   .r-ref .okno-ref video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -517,13 +602,18 @@
   }
   .pytanie-ref:hover { border-color: var(--akcent); background: rgba(10,10,12,0.9); }
   .pytanie-ref .dymek {
-    position: absolute; top: 34px; right: 0; width: 230px;
+    position: absolute; top: 34px; right: 0; width: min(230px, 62vw);
     padding: 10px 12px; background: var(--fiolet); color: var(--tekst);
     font: 400 0.8rem/1.4 "Inter", sans-serif; text-align: left;
     opacity: 0; transform: translateY(-4px); pointer-events: none;
     transition: opacity .2s, transform .2s;
   }
   .pytanie-ref:hover .dymek, .pytanie-ref:focus-visible .dymek { opacity: 1; transform: none; }
+  /* na telefonie: większy cel dotyku, dymek pokazywany po tapnięciu */
+  @media (max-width: 800px) {
+    .pytanie-ref { width: 32px; height: 32px; font-size: 0.9rem; top: 8px; right: 8px; }
+    .pytanie-ref:active .dymek { opacity: 1; transform: none; }
+  }
 
   /* ===== KURSOR-JOINT ===== */
   .kursor {
@@ -650,6 +740,7 @@
   <button class="omnie-zamknij" id="omnie-zamknij" type="button" aria-label="Close">×</button>
 </div>
 
+<main>
 <section class="powitanie">
   <div class="srodek">
     <h1>Michał <span class="laufer">Laufer</span></h1>
@@ -712,8 +803,10 @@
         <p class="firma">Startup acceleration programme<span class="sep">·</span><span class="tryb">Collegium Da Vinci · 24 h</span></p>
         <p class="okres">May — Jun 2025</p>
         <ul class="zadania">
-          <li>Six weeks of taking a game project apart as a product — what it is for, which piece of the technology actually carries the value, and how that case is made to people who fund the work rather than build it</li>
-          <li>The same questions a humanoid locomotion result has to answer outside the lab, where a policy is judged by the task it finishes rather than by its reward curve</li>
+          <li>Six weeks of taking a technical project apart as a product: what it is for, which piece of the technology actually carries the value, and what it takes to put it in front of people</li>
+          <li>Product and service design, Business Model Canvas, technological leverage — reading a build for the part that does the work</li>
+          <li>Startup financing, business relations and intellectual property — making a technical case to people who fund work rather than build it</li>
+          <li>Team building, marketing and brand building — getting a result explained clearly enough that someone outside the project can judge it</li>
         </ul>
       </li>
 
@@ -735,7 +828,7 @@
   <div class="przyklejone">
 
     <!-- PROJEKT 1: DRABINA -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">LADDER <span class="nazwa-dop" data-zh="— 可动折叠梯上的长时程移动操作">— Long-Horizon Loco-Manipulation with an Articulated Ladder</span></h2>
         <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 18 秒序列">Unitree G1 · Dex3 hands · 18 s sequence</li><li class="data" data-zh="3,328 个并行环境 · PPO · mjlab">3,328 parallel envs · PPO · mjlab</li></ul>
@@ -745,9 +838,9 @@
         <div class="okno"><video preload="none" src="ladder.mp4" data-maly="ladder_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis" data-zh="配备 Dex3 灵巧手的 Unitree G1 完成一段 18 秒的序列，全程与一把带物理仿真的折叠梯交互：搬运、展开、攀爬、站上平台、走下来、折叠并搬走。参考动作由真人演示录像重定向而来（901 帧，50 Hz）。">A Unitree G1 with Dex3 hands performs an 18-second sequence with a physically simulated stepladder: carry, unfold, climb, stand on the platform, descend, fold and carry away. Reference motion retargeted from a recorded human demonstration (901 frames, 50 Hz).</p>
+        <p class="opis" data-zh="Unitree G1 搬起一把仿真折叠梯，将其展开并爬上去。">A Unitree G1 carries a simulated stepladder, unfolds it and climbs it.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span data-zh="梯子在任务过程中会改变形状——机器人先把它展开，然后必须站在自己刚展开的东西上。在 18 秒的连续动作里，前期阶段的误差会不断累积到后面；仍有 61% 的确定性回合能走到最后。">The ladder changes shape during the task — the robot unfolds it and then has to stand on what it just unfolded. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones; 61% of deterministic rollouts still reach the end.</span></p>
+          <p><span data-zh="机器人必须站在自己刚刚展开的东西上。在 18 秒的连续动作里，前期阶段的误差会不断累积到后面；仍有 61% 的确定性回合能走到最后。">The robot has to stand on what it just unfolded. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones; 61% of deterministic rollouts still reach the end.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
@@ -800,10 +893,10 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <!-- PROJEKT 2: KILOF + kości na kresce -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">PICKAXE <span class="nazwa-dop" data-zh="— Unitree G1 上的高接触工具使用">— Contact-Rich Tool Use on Unitree G1</span></h2>
         <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 0.715 kg 镐">Unitree G1 · Dex3 hands · 0.715 kg pickaxe</li><li class="data" data-zh="4,800 个并行环境 · PPO · mjlab">4,800 parallel envs · PPO · mjlab</li></ul>
@@ -813,9 +906,9 @@
         <div class="okno"><video preload="none" src="digging.mp4" data-maly="digging_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis" data-zh="基于物理的双手工具任务：配备 Dex3 灵巧手的 Unitree G1 挥动一把 0.715 kg 的自由刚体镐，完成源自人体动作捕捉的循环挖掘动作（106 帧一个周期，50 Hz）。">Physics-based two-handed tool task: a Unitree G1 with Dex3 hands swings a free-body 0.715 kg pickaxe in a cyclic digging motion derived from human motion capture (106-frame cycle, 50 Hz).</p>
+        <p class="opis" data-zh="Unitree G1 双手挥动一把自由刚体镐挖掘。">A Unitree G1 swings a free-body pickaxe in a digging motion.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span data-zh="工具是一个策略从不观测的自由刚体，仅靠接触力握住——每一次砸向地面都是一次可能把它从手中震飞的冲击。经过 19 亿环境步之后，工具在 92% 的最长回合时间里保持在双手中。">The tool is a free body the policy never observes, held by contact forces alone — every strike into the ground is an impulse that can knock it out of the hands. After 1.9B environment steps the tool stays in both hands for 92% of the maximum episode time.</span></p>
+          <p><span data-zh="工具是一个自由刚体，仅靠接触力握住——每一次砸向地面都是一次可能把它从手中震飞的冲击。经过 19 亿环境步之后，它在 92% 的最长回合时间里保持在双手中。">The tool is a free body held by contact alone — every strike into the ground is an impulse that can knock it out of the hands. After 1.9B environment steps it stays in both hands for 92% of the maximum episode time.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
@@ -823,9 +916,12 @@
         <div class="r-lancuch"><span>PPO</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Motion Capture</span> <span>Asymmetric Actor-Critic</span> <span>Domain Randomization</span> <span>ONNX</span></div>
         <div class="r-dwa">
           <figure class="r-ref">
-            <div class="okno-ref"><video src="pickaxe_animation_from_portfolio_reference.mp4" data-maly="pickaxe_animation_from_portfolio_reference_mobile.mp4" autoplay muted loop playsinline></video></div>
-            <!-- "?" prowadzi do projektu animacyjnego, z którego wzięta jest referencja -->
-            <button class="pytanie-ref do-projektu" type="button" data-cel="#terror" aria-label="Where this reference comes from">?<span class="dymek">The reference comes from one of my earlier animation projects — click to open it.</span></button>
+            <!-- "?" siedzi w .ref-kadr razem z filmem, więc zawsze trafia w jego prawy górny róg -->
+            <div class="ref-kadr">
+              <div class="okno-ref"><video src="pickaxe_animation_from_portfolio_reference.mp4" data-maly="pickaxe_animation_from_portfolio_reference_mobile.mp4" autoplay muted loop playsinline></video></div>
+              <!-- "?" prowadzi do projektu animacyjnego, z którego wzięta jest referencja -->
+              <button class="pytanie-ref do-projektu" type="button" data-cel="#terror" aria-label="Where this reference comes from">?<span class="dymek">The reference comes from one of my earlier animation projects — click to open it.</span></button>
+            </div>
           </figure>
           <div class="r-fakty">
 
@@ -880,22 +976,22 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <!-- PROJEKT 3: CEGŁY -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">BRICKS <span class="nazwa-dop" data-zh="— 从人类视频到机器人操作参考">— Human Video to Robot Manipulation Reference</span></h2>
-        <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="4 块砖 · 每块 0.5 kg · 两个货架">4 bricks · 0.5 kg each · two shelves</li><li class="data" data-zh="参考动作已就绪 · 下一步强化学习训练">Reference ready · RL training next</li></ul>
+        <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 4 块 0.5 kg 的砖">Unitree G1 · Dex3 hands · 4 × 0.5 kg bricks</li><li class="data" data-zh="运动学参考 · 下一步强化学习训练">Kinematic reference · RL training next</li></ul>
       </div>
       <div class="film">
         <!-- wideo: na razie referencja kinematyczna, nie trening w fizyce -->
         <div class="okno"><video preload="none" src="cegly.mp4" data-maly="cegly_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis" data-zh="把一段手机拍摄的人搬运物体的视频，转化为配备 Dex3 灵巧手的 Unitree G1 的双手操作参考：四块 0.5 kg 的砖，每次两块，在两个货架之间搬运。">Converting a single phone video of a person carrying objects into a two-handed manipulation reference for a Unitree G1 with Dex3 hands: four 0.5 kg bricks, carried two at a time between two shelves.</p>
+        <p class="opis" data-zh="Unitree G1 在两个货架之间搬运四块砖。">A Unitree G1 carries four bricks between two shelves.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span data-zh="在原始录像里，这个人搬的完全是别的东西，所以数据中根本没有砖。物体、它们的轨迹以及抓握方式都必须从零构建——而且要构建得在物理上真正可执行。">In the source recording the person is carrying something else entirely, so there are no bricks in the data at all. The objects, their trajectories and the grip had to be built from scratch — and built so that they remain physically executable.</span></p>
+          <p><span data-zh="源录像里根本没有砖——人搬的完全是别的东西。物体、轨迹和抓握方式都必须从零构建，而且要构建得在物理上真正可执行。">There are no bricks in the source video at all — the person is carrying something else entirely. The objects, their trajectories and the grip had to be built from scratch, and built so that they remain physically executable.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
@@ -924,7 +1020,7 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <div class="linia"></div>
     <div class="kosci-scena" id="kosciScena">
@@ -954,7 +1050,7 @@
     <div class="przyklejone">
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">REUNION <span class="nazwa-dop">– LUMIS ENTERTAINMENT</span></h2>
         <ul class="tech"><li>Fan Film</li><li class="data">Autodesk Maya</li></ul>
@@ -964,7 +1060,7 @@
         <div class="okno"><video preload="none" src="video_REUNION.mp4" data-maly="video_REUNION_mobile.mp4" data-youtube="5bAEeWfuuTE" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Fan film animated in the style of Arcane — stylized, graphic performance instead of realistic motion.</p>
+        <p class="opis">Fan film in the style of Arcane — stylized, not realistic motion.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>I built the base pass another animator worked on top of. That changes how you animate: keys have to be readable by someone else, timing has to be committed rather than vague, and the scene has to be clean enough to hand over without a conversation attached to every shot.</span></p>
         </div>
@@ -982,10 +1078,10 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">FRESZAKI <span class="nazwa-dop">– KAUFLAND</span></h2>
         <ul class="tech"><li>Television advertisement</li><li class="data">Autodesk Maya</li></ul>
@@ -995,7 +1091,7 @@
         <div class="okno"><video preload="none" src="ad_Kaufland.mp4" data-maly="ad_Kaufland_mobile.mp4" data-youtube="ysJ-IEKDPAI" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">TV campaign for kids. Playful, easy-to-read mascot animation — the pass that guided the AI-driven production.</p>
+        <p class="opis">TV campaign for kids — playful, easy-to-read mascot animation.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut. The animation was also the first stage of the pipeline, not a reference thrown over the wall — weight, overlap and eye direction had to be locked in by hand.</span></p>
         </div>
@@ -1013,10 +1109,10 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <div class="warstwa" id="terror">
+    <article class="warstwa" id="terror">
       <div class="lewa">
         <h2 class="nazwa">Terror: Endless Night <span class="nazwa-dop">– UNSEEN SILENCE</span></h2>
         <ul class="tech"><li>Cinematic trailer</li><li class="data">Autodesk Maya · Motion capture</li></ul>
@@ -1032,7 +1128,7 @@
         <a class="r-link" href="https://store.steampowered.com/app/1878730/Terror_Endless_Night/" target="_blank" rel="noopener">Watch on Steam ↗</a>
       </template>
       <div class="prawa">
-        <p class="opis">Animation on custom MetaHuman characters, focused on body acting and facial expression, with scene layout and camera work planned for the cut.</p>
+        <p class="opis">Body acting and facial expression on MetaHuman characters.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>Realistic human performance leaves no room for invention, so the work started before the keys: finding reference that actually matched the beat, and building it when no single clip did. Markerless capture turned that reference into something I could orbit and read in three dimensions instead of judging weight through someone else's camera.</span></p>
         </div>
@@ -1050,10 +1146,10 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span></h2>
         <ul class="tech"><li>Game cutscenes</li><li class="data">Autodesk Maya</li></ul>
@@ -1063,7 +1159,7 @@
         <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" data-maly="ep2_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Cutscenes included in the game. Contributed to additional shots after a previous successful collaboration.</p>
+        <p class="opis">Cutscenes shipped in the game, after an earlier collaboration.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>Created animation blockouts for key sequences, establishing timing and poses to guide final animation. Worked closely with a second animator to ensure consistency, quality and smooth integration of shots.</span></p>
         </div>
@@ -1081,10 +1177,10 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <div class="warstwa">
+    <article class="warstwa">
       <div class="lewa">
         <h2 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span></h2>
         <ul class="tech"><li>Game trailer</li><li class="data">Autodesk Maya</li></ul>
@@ -1094,7 +1190,7 @@
         <div class="okno"><video preload="none" src="trailer_just_a_die.mp4" data-maly="trailer_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Launch trailer for the game's Steam page — character performance carrying the cut, refined through rounds of senior review.</p>
+        <p class="opis">Launch trailer for the Steam page — performance carrying the cut.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>Focused on character performance and storytelling throughout the trailer. Refined shots based on external feedback from senior animators, improving overall animation quality and consistency. Applied personal creative input to enhance character performance and cinematic storytelling.</span></p>
         </div>
@@ -1112,7 +1208,7 @@
           </div>
         </div>
       </template>
-    </div>
+    </article>
 
       <div class="linia"></div>
     </div>
@@ -1129,6 +1225,7 @@
     </button>
   </div>
 </section>
+</main>
 
 
 <!-- ROZWINIĘCIE PROJEKTU -->
@@ -1475,7 +1572,7 @@
 
   /* ===== ZAJAWKA: ucięcie zawsze na całym słowie + kolorowy trzykropek =====
      Funkcja, bo po zmianie języka trzeba przyciąć tekst jeszcze raz. */
-  const ZNAKI = { en: 130, zh: 62 };                   // chiński: znak niesie więcej treści
+  const ZNAKI = { en: 65, zh: 32 };                    // chiński: znak niesie więcej treści
   function utnijZajawki() {
     const limit = ZNAKI[jezyk] || ZNAKI.en;
     document.querySelectorAll(".zajawka p > span").forEach(s => {

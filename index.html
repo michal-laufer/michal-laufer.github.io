@@ -37,13 +37,38 @@
   "email": "mailto:mlaufer04@gmail.com",
   "jobTitle": "Junior Motion Capture Editor",
   "description": "Humanoid robotics and motion data. Background in 3D animation and motion capture, now working on reinforcement-learning policies for loco-manipulation and contact-rich manipulation on a Unitree G1 in simulation.",
-  "worksFor": { "@type": "Organization", "name": "Bones Studio" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Collegium Da Vinci" },
+  "worksFor": {
+    "@type": "EmployeeRole",
+    "roleName": "Junior Motion Capture Editor",
+    "description": "Current position, full-time, remote. Motion capture data editing: sessions with heavily occluded markers, reviving legacy files and their skeletons, pipeline scripts, co-development of an internal tool.",
+    "startDate": "2026-03",
+    "worksFor": { "@type": "Organization", "name": "Bones Studio" }
+  },
+  "alumniOf": [
+    {
+      "@type": "Role",
+      "roleName": "3D Animator",
+      "description": "Past position, freelance, remote. Character animation on MetaHuman characters: body acting, facial expression, blockouts, scene layout and camera.",
+      "startDate": "2024-09",
+      "endDate": "2026-06",
+      "alumniOf": { "@type": "Organization", "name": "Motion Buddies" }
+    }
+  ],
+  "affiliation": {
+    "@type": "Role",
+    "roleName": "Bachelor's degree student, Game Development",
+    "description": "Ongoing; expected graduation June 2027.",
+    "startDate": "2024-10",
+    "endDate": "2027-06",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Collegium Da Vinci" }
+  },
   "knowsAbout": [
     "Humanoid robotics", "Reinforcement learning", "PPO", "Loco-manipulation",
-    "Motion capture", "Motion retargeting", "MuJoCo", "mjlab", "MuJoCo Warp",
+    "Motion capture", "Motion capture data cleanup", "Markerless motion capture",
+    "Motion retargeting", "MuJoCo", "mjlab", "MuJoCo Warp",
     "Unitree G1", "Dex3 hands", "SMPL-X", "Inverse kinematics", "Python",
-    "3D animation", "Body mechanics"
+    "3D character animation", "Body mechanics", "MetaHuman",
+    "Autodesk Maya", "MotionBuilder", "Blender"
   ],
   "sameAs": []
 }
@@ -60,6 +85,7 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "item": {
       "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#ladder",
       "name": "LADDER — Long-Horizon Loco-Manipulation with an Articulated Ladder",
       "author": { "@type": "Person", "name": "Michał Laufer" },
       "dateCreated": "2026-12",
@@ -68,6 +94,7 @@
     }},
     { "@type": "ListItem", "position": 2, "item": {
       "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#pickaxe",
       "name": "PICKAXE — Contact-Rich Tool Use on Unitree G1",
       "author": { "@type": "Person", "name": "Michał Laufer" },
       "dateCreated": "2026-12",
@@ -76,11 +103,69 @@
     }},
     { "@type": "ListItem", "position": 3, "item": {
       "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#bricks",
       "name": "BRICKS — Human Video to Robot Manipulation Reference",
       "author": { "@type": "Person", "name": "Michał Laufer" },
       "dateCreated": "2026-12",
       "description": "Converting a single phone video of a person carrying objects into a two-handed manipulation reference for a Unitree G1 with Dex3 hands: four 0.5 kg bricks, carried two at a time between two shelves.",
       "keywords": "GVHMR, GMR, SMPL-X, inverse kinematics, Unitree G1, Dex3, mjlab"
+    }}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "3D character animation projects — Michał Laufer",
+  "description": "Five separate animation projects. These are animation work, unrelated to the humanoid robotics projects above. Each entry names the client and Michał Laufer's own role.",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": {
+      "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#reunion",
+      "name": "REUNION — fan film (Lumis Entertainment)",
+      "genre": "Animated fan film",
+      "url": "https://www.youtube.com/watch?v=5bAEeWfuuTE",
+      "contributor": { "@type": "Person", "name": "Michał Laufer" },
+      "description": "Animated fan film by Lumis Entertainment in the style of Arcane; stylized motion. Michał Laufer's role: he animated the base pass (poses, timing, shot structure) that a second animator then built on. Independent fan film, not affiliated with or endorsed by Riot Games or Netflix. Tool: Autodesk Maya."
+    }},
+    { "@type": "ListItem", "position": 2, "item": {
+      "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#freszaki",
+      "name": "FRESZAKI — TV advertisement for Kaufland",
+      "genre": "Television advertisement",
+      "url": "https://www.youtube.com/watch?v=ysJ-IEKDPAI",
+      "contributor": { "@type": "Person", "name": "Michał Laufer" },
+      "description": "Client: Kaufland. TV campaign for kids with mascot characters. Michał Laufer's role: hand-animated the mascot performance (weight, overlap, eye direction); this animation was the input to a later AI-based production stage, which inherited the performance. Tool: Autodesk Maya."
+    }},
+    { "@type": "ListItem", "position": 3, "item": {
+      "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#terror",
+      "name": "Terror: Endless Night — cinematic trailer (Unseen Silence)",
+      "genre": "Video game cinematic trailer",
+      "url": "https://www.youtube.com/watch?v=Uk4t1wPYEnk",
+      "about": { "@type": "VideoGame", "name": "Terror: Endless Night", "url": "https://store.steampowered.com/app/1878730/Terror_Endless_Night/" },
+      "contributor": { "@type": "Person", "name": "Michał Laufer" },
+      "description": "Client: Unseen Silence. Michał Laufer's role: body acting and facial animation on MetaHuman characters, using markerless motion capture of reference he assembled himself; also planned scene layout and camera work for the cut. Tools: Autodesk Maya, markerless motion capture."
+    }},
+    { "@type": "ListItem", "position": 4, "item": {
+      "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#just-a-die-cutscenes",
+      "name": "Just a Die — in-game cutscenes (Medway)",
+      "genre": "Video game cutscenes",
+      "about": { "@type": "VideoGame", "name": "Just a Die" },
+      "contributor": { "@type": "Person", "name": "Michał Laufer" },
+      "description": "Client: Medway. Cutscenes shipped inside the game. A separate project from the Just a Die launch trailer. Michał Laufer's role: on the cutscenes from the very start, while the first ideas were still being reshaped; built the blockouts for the key sequences and carried them to final animation together with a second animator. Tool: Autodesk Maya."
+    }},
+    { "@type": "ListItem", "position": 5, "item": {
+      "@type": "CreativeWork",
+      "@id": "https://michal-laufer.github.io/#just-a-die-trailer",
+      "name": "Just a Die — Steam launch trailer (Medway)",
+      "genre": "Video game launch trailer",
+      "about": { "@type": "VideoGame", "name": "Just a Die" },
+      "contributor": { "@type": "Person", "name": "Michał Laufer" },
+      "description": "Client: Medway. Launch trailer for the game's Steam page. A separate project from the Just a Die in-game cutscenes. Michał Laufer's role: character performance and storytelling across the trailer; his shots went through repeated review by a highly experienced senior animator, each round meaning substantial rework. Tool: Autodesk Maya."
     }}
   ]
 }
@@ -392,7 +477,14 @@
   /* boczne kolumny nie podnoszą wiersza – o wysokości decyduje tylko film,
      dzięki czemu każdy film stoi dokładnie w tym samym miejscu ekranu */
   .lewa { align-self: start; height: 0; }
-  .nazwa { font-size: clamp(1.5rem, 2.8vw, 2.6rem); line-height: 1.05; margin: 0; hyphens: auto; overflow-wrap: break-word; }
+  .nazwa { font-size: clamp(1.5rem, 2.8vw, 2.6rem); line-height: 1.05; margin: 0; hyphens: auto; overflow-wrap: break-word;
+           color: var(--cyjan); font-family: "Space Grotesk", sans-serif; font-weight: 700; }   /* h3 wygląda jak dawniej h2 */
+
+  /* ===== TYLKO DLA MASZYN I CZYTNIKÓW EKRANU: niewidoczne, ale w treści dokumentu ===== */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
 
   .tech {
     list-style: none; padding: 0; margin: 16px 0 0;
@@ -457,14 +549,37 @@
 
 
   /* ===== ZAJAWKA: pod opisem w prawej kolumnie, ucięta trzykropkiem ===== */
-  .zajawka { margin-top: 22px; max-width: 440px; }   /* tylko mniejszy tekst łamie się wcześniej */
+  .zajawka { margin-top: 22px; max-width: 440px; position: relative; }   /* relative: punkt odniesienia dla "Click me" */   /* tylko mniejszy tekst łamie się wcześniej */
   .zajawka p {
     margin: 0;
     font-size: 1.1rem; line-height: 1.6;
     /* trzykropek bierze kolor z <p>, sam tekst ze <span> – stąd kolorowy "…" */
     color: var(--cyjan);
+    /* maks. 5 linijek, reszta ucięta trzykropkiem */
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden;
   }
   .zajawka p > span { color: rgba(230,230,236,0.55); }
+  /* "Read more" na dwóch ostatnich linijkach zajawki: pierwszy i drugi projekt galerii;
+     znika sekundę po tym, jak drugi projekt w całości wejdzie na ekran */
+  .klik-mnie {
+    /* ta sama wielkość i interlinia co tekst zajawki, żeby 2lh = dokładnie dwie linijki */
+    font-size: 1.1rem; line-height: 1.6;
+    position: absolute; left: 0; right: 0; bottom: 0; height: 2lh;
+    display: grid; place-items: end center; pointer-events: none;   /* napis na ostatniej linijce */
+    /* gradient w kolorze tła strony: pełny od napisu w dół, w górę (przedostatnia linijka) zanika */
+    background: linear-gradient(to bottom, transparent, var(--tlo) 50%);
+    transition: opacity .6s;
+  }
+  .klik-mnie span {
+    font: 700 1.5rem "Space Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    /* kolor akcentu zakładki (Humanoid: fiolet); jasny pas zajmuje 1/4 szerokości napisu
+       (tło ma 200% szerokości napisu, więc pas = 12.5% tła), szczyt = akcent rozjaśniony w 60% do bieli */
+    background: linear-gradient(90deg, var(--cyjan) 43.75%, color-mix(in srgb, var(--cyjan) 40%, #fff) 50%, var(--cyjan) 56.25%) 0 0 / 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: klik-blask 2.8s linear infinite;   /* stała prędkość */
+  }
+  @keyframes klik-blask { to { background-position: -200% 0; } }
+  .klik-mnie.znika { opacity: 0; }
 
 
   /* ===== ROZWINIĘCIE PROJEKTU (po kliknięciu zajawki) ===== */
@@ -501,7 +616,7 @@
   .r-prawa p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: rgba(230,230,236,0.85); }
   .r-tresc, .r-boki { opacity: 0; }
   .r-dol { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: 12px; }
-  .r-dol h3 { font: 600 0.8rem "Space Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(230,230,236,0.5); margin: 0; }
+  .r-dol h3, .r-rozwoje h4 { font: 600 0.8rem "Space Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(230,230,236,0.5); margin: 0; }
   .r-siatka { min-height: 0; display: flex; justify-content: center; gap: 16px; }
   .r-miejsce {
     height: 100%; max-height: 22vh; aspect-ratio: 16 / 9; display: grid; place-items: center;
@@ -537,7 +652,7 @@
   @media (max-width: 800px) { .r-dwa { grid-template-columns: 1fr; gap: 24px; } .r-ref { position: static; } }
   /* dwa rozwinięcia obok siebie, pod filmem */
   .r-rozwoje { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
-  .r-rozwoje h3 { margin: 0 0 8px; }
+  .r-rozwoje h4 { margin: 0 0 8px; }
   .r-rozwoje p { margin: 0; font-size: 0.9rem; line-height: 1.65; color: rgba(230,230,236,0.75); }
   @media (max-width: 800px) { .r-rozwoje { grid-template-columns: 1fr; gap: 20px; } }
   @media (max-width: 800px) {
@@ -660,7 +775,7 @@
     .prawa { align-self: start; }
     .opis { font-size: 1.05rem; line-height: 1.5; }
     .zajawka { margin-top: 12px; }
-    .zajawka p { font-size: 0.95rem; line-height: 1.5; }
+    .zajawka p, .klik-mnie { font-size: 0.95rem; line-height: 1.5; }
     #kosciScena { display: none; }                   /* kości lądowałyby na opisie */
     .pytanie { left: auto; right: 8px; top: 8px; transform: none; }
     .pytanie .dymek { left: auto; right: 0; }
@@ -673,7 +788,7 @@
   @media (max-width: 800px) and (max-height: 640px) {
     .nazwa { font-size: 1.2rem; }
     .opis { font-size: 0.95rem; }
-    .zajawka p { font-size: 0.88rem; }
+    .zajawka p, .klik-mnie { font-size: 0.88rem; }
     .warstwa { gap: 10px; }
     .okno { max-width: 76%; }        /* mniejszy film = cała warstwa mieści się pod paskiem u góry */
   }
@@ -723,8 +838,8 @@
     <button class="jez" type="button" data-jezyk="zh" aria-pressed="false">中文</button>
   </div>
   <span class="przegroda" aria-hidden="true"></span>
-  <!-- CV: żeby podpiąć plik, zamień na <a class="gorny" href="cv.pdf" download>CV ↓</a> -->
-  <button class="gorny" id="btn-cv" type="button">CV ↓</button>
+  <!-- CV: schowane, dopóki nie ma pliku. Żeby przywrócić, wrzuć PDF obok index.html i odkomentuj:
+  <a class="gorny" id="btn-cv" href="michal-laufer-cv.pdf" download>CV ↓</a> -->
 </div>
 
 <!-- ===== ABOUT ME ===== -->
@@ -758,12 +873,13 @@
 <div class="widok" id="experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
   <!-- ===== OŚ CZASU: skopiuj cały blok <li class="praca">, żeby dodać kolejne stanowisko ===== -->
   <section class="doswiadczenie">
+    <h2 class="sr-only">Work experience</h2>
     <ol class="os">
 
       <li class="praca teraz">
-        <h2 class="rola">Junior Motion Capture Editor</h2>
+        <h3 class="rola">Junior Motion Capture Editor</h3>
         <p class="firma">Bones Studio<span class="sep">·</span><span class="tryb">Full-time · Remote</span></p>
-        <p class="okres">Mar 2026 — Present · 9 mo</p>
+        <p class="okres"><time datetime="2026-03">Mar 2026</time> — Present · 9 mo</p>
         <ul class="zadania">
           <li>Co-developed an internal tool, shaped by both my own experience and the team's actual needs</li>
           <li>Wrote scripts to take the load off the most tedious and problematic parts of the pipeline</li>
@@ -773,9 +889,9 @@
       </li>
 
       <li class="praca">
-        <h2 class="rola">3D Animator</h2>
+        <h3 class="rola">3D Animator</h3>
         <p class="firma">Motion Buddies<span class="sep">·</span><span class="tryb">Freelance · Remote</span></p>
-        <p class="okres">Sep 2024 — Jun 2026 · 1 yr 10 mo</p>
+        <p class="okres"><time datetime="2024-09">Sep 2024</time> — <time datetime="2026-06">Jun 2026</time> · 1 yr 10 mo</p>
         <ul class="zadania">
           <li>Animated custom MetaHuman characters, focusing on body acting and facial expressiveness</li>
           <li>Planned scene layouts and camera angles for stronger cinematic storytelling</li>
@@ -795,13 +911,13 @@
       <li class="praca teraz">
         <h3 class="rola">Collegium Da Vinci</h3>
         <p class="firma">Bachelor's degree<span class="sep">·</span><span class="tryb">Game Development</span></p>
-        <p class="okres">Oct 2024 — Jun 2027 · Expected</p>
+        <p class="okres"><time datetime="2024-10">Oct 2024</time> — <time datetime="2027-06">Jun 2027</time> · Expected</p>
       </li>
 
       <li class="praca">
         <h3 class="rola">CDV Accelerator</h3>
         <p class="firma">Startup acceleration programme<span class="sep">·</span><span class="tryb">Collegium Da Vinci · 24 h</span></p>
-        <p class="okres">May — Jun 2025</p>
+        <p class="okres"><time datetime="2025-05">May</time> — <time datetime="2025-06">Jun 2025</time></p>
         <ul class="zadania">
           <li>Six weeks of taking a technical project apart as a product: what it is for, which piece of the technology actually carries the value, and what it takes to put it in front of people</li>
           <li>Product and service design, Business Model Canvas, technological leverage — reading a build for the part that does the work</li>
@@ -815,6 +931,7 @@
 </div>
 
 <div class="widok" id="locomotion" role="tabpanel" aria-labelledby="tab-locomotion">
+  <h2 class="sr-only">Humanoid robotics projects — independent work, Unitree G1 in simulation</h2>
   <section class="wstep">
     <ul class="programy">
       <li class="program"><img src="claude_logo.svg" alt="Claude" width="42" height="42">Claude</li>
@@ -828,9 +945,9 @@
   <div class="przyklejone">
 
     <!-- PROJEKT 1: DRABINA -->
-    <article class="warstwa">
+    <article class="warstwa" id="ladder">
       <div class="lewa">
-        <h2 class="nazwa">LADDER <span class="nazwa-dop" data-zh="— 可动折叠梯上的长时程移动操作">— Long-Horizon Loco-Manipulation with an Articulated Ladder</span></h2>
+        <h3 class="nazwa">LADDER <span class="nazwa-dop" data-zh="— 可动折叠梯上的长时程移动操作">— Long-Horizon Loco-Manipulation with an Articulated Ladder</span></h3>
         <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 18 秒序列">Unitree G1 · Dex3 hands · 18 s sequence</li><li class="data" data-zh="3,328 个并行环境 · PPO · mjlab">3,328 parallel envs · PPO · mjlab</li></ul>
       </div>
       <div class="film">
@@ -841,6 +958,7 @@
         <p class="opis" data-zh="Unitree G1 搬起一把仿真折叠梯，将其展开并爬上去。">A Unitree G1 carries a simulated stepladder, unfolds it and climbs it.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span data-zh="机器人必须站在自己刚刚展开的东西上。在 18 秒的连续动作里，前期阶段的误差会不断累积到后面；仍有 61% 的确定性回合能走到最后。">The robot has to stand on what it just unfolded. Across 18 seconds of continuous motion, errors from the early phases compound into the later ones; 61% of deterministic rollouts still reach the end.</span></p>
+          <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
@@ -896,9 +1014,9 @@
     </article>
 
     <!-- PROJEKT 2: KILOF + kości na kresce -->
-    <article class="warstwa">
+    <article class="warstwa" id="pickaxe">
       <div class="lewa">
-        <h2 class="nazwa">PICKAXE <span class="nazwa-dop" data-zh="— Unitree G1 上的高接触工具使用">— Contact-Rich Tool Use on Unitree G1</span></h2>
+        <h3 class="nazwa">PICKAXE <span class="nazwa-dop" data-zh="— Unitree G1 上的高接触工具使用">— Contact-Rich Tool Use on Unitree G1</span></h3>
         <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 0.715 kg 镐">Unitree G1 · Dex3 hands · 0.715 kg pickaxe</li><li class="data" data-zh="4,800 个并行环境 · PPO · mjlab">4,800 parallel envs · PPO · mjlab</li></ul>
       </div>
       <div class="film">
@@ -909,6 +1027,7 @@
         <p class="opis" data-zh="Unitree G1 双手挥动一把自由刚体镐挖掘。">A Unitree G1 swings a free-body pickaxe in a digging motion.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span data-zh="工具是一个自由刚体，仅靠接触力握住——每一次砸向地面都是一次可能把它从手中震飞的冲击。经过 19 亿环境步之后，它在 92% 的最长回合时间里保持在双手中。">The tool is a free body held by contact alone — every strike into the ground is an impulse that can knock it out of the hands. After 1.9B environment steps it stays in both hands for 92% of the maximum episode time.</span></p>
+          <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
@@ -979,9 +1098,9 @@
     </article>
 
     <!-- PROJEKT 3: CEGŁY -->
-    <article class="warstwa">
+    <article class="warstwa" id="bricks">
       <div class="lewa">
-        <h2 class="nazwa">BRICKS <span class="nazwa-dop" data-zh="— 从人类视频到机器人操作参考">— Human Video to Robot Manipulation Reference</span></h2>
+        <h3 class="nazwa">BRICKS <span class="nazwa-dop" data-zh="— 从人类视频到机器人操作参考">— Human Video to Robot Manipulation Reference</span></h3>
         <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 4 块 0.5 kg 的砖">Unitree G1 · Dex3 hands · 4 × 0.5 kg bricks</li><li class="data" data-zh="运动学参考 · 下一步强化学习训练">Kinematic reference · RL training next</li></ul>
       </div>
       <div class="film">
@@ -1036,6 +1155,7 @@
 </div>
 
 <div class="widok" id="animation" role="tabpanel" aria-labelledby="tab-animation" hidden>
+  <h2 class="sr-only">3D animation projects — character animation for games, advertising and film</h2>
   <section class="wstep">
     <ul class="programy">
       <!-- logotypy: wrzuć pliki do folderu logo/ obok index.html -->
@@ -1050,9 +1170,9 @@
     <div class="przyklejone">
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <article class="warstwa">
+    <article class="warstwa" id="reunion">
       <div class="lewa">
-        <h2 class="nazwa">REUNION <span class="nazwa-dop">– LUMIS ENTERTAINMENT</span></h2>
+        <h3 class="nazwa">REUNION <span class="nazwa-dop">– LUMIS ENTERTAINMENT</span></h3>
         <ul class="tech"><li>Fan Film</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
@@ -1063,27 +1183,29 @@
         <p class="opis">Fan film in the style of Arcane — stylized, not realistic motion.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>I built the base pass another animator worked on top of. That changes how you animate: keys have to be readable by someone else, timing has to be committed rather than vague, and the scene has to be clean enough to hand over without a conversation attached to every shot.</span></p>
+          <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h3>Animating for someone else to continue</h3>
+            <h4>Animating for someone else to continue</h4>
             <p>My pass set the foundation: poses, timing and the structure of the shot. Work that another animator picks up has to be unambiguous — committed keys instead of soft approximations, a clean curve set, consistent naming. The goal was a handover where the next person adds polish instead of first reverse-engineering what I meant.</p>
           </div>
           <div>
-            <h3>Precision through feedback</h3>
+            <h4>Precision through feedback</h4>
             <p>The frame-by-frame polish came out of a feedback loop rather than a single pass. Notes from the team sent shots back repeatedly, and each round narrowed in on smaller details — a contact frame, an overlap that fired too early, an eye line arriving a beat late. That rhythm of critique and revision is what taught me to look at my own work the way a reviewer does.</p>
           </div>
         </div>
+        <p class="r-notka">Independent fan film, not affiliated with or endorsed by Riot Games or Netflix.</p>
       </template>
     </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <article class="warstwa">
+    <article class="warstwa" id="freszaki">
       <div class="lewa">
-        <h2 class="nazwa">FRESZAKI <span class="nazwa-dop">– KAUFLAND</span></h2>
+        <h3 class="nazwa">FRESZAKI <span class="nazwa-dop">– KAUFLAND</span></h3>
         <ul class="tech"><li>Television advertisement</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
@@ -1094,17 +1216,18 @@
         <p class="opis">TV campaign for kids — playful, easy-to-read mascot animation.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
           <p><span>A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut. The animation was also the first stage of the pipeline, not a reference thrown over the wall — weight, overlap and eye direction had to be locked in by hand.</span></p>
+          <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h3>Reading in half a second</h3>
+            <h4>Reading in half a second</h4>
             <p>A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut, and the acting had to stay broad without turning sloppy. Clear anticipation, strong key poses and exaggerated timing do that work — the eye finds the character, understands the action, and moves on.</p>
           </div>
           <div>
-            <h3>Hand-animated input for an AI pass</h3>
+            <h4>Hand-animated input for an AI pass</h4>
             <p>The animation was the first stage of the pipeline, not a reference thrown over the wall. Weight, overlap, eye direction and the small intention beats before each action are exactly what a generative pass cannot invent on its own, so they had to be locked in by hand. The AI stage inherited that performance rather than authoring it — the motion you see in the final film is the animated pass underneath.</p>
           </div>
         </div>
@@ -1114,8 +1237,8 @@
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
     <article class="warstwa" id="terror">
       <div class="lewa">
-        <h2 class="nazwa">Terror: Endless Night <span class="nazwa-dop">– UNSEEN SILENCE</span></h2>
-        <ul class="tech"><li>Cinematic trailer</li><li class="data">Autodesk Maya · Motion capture</li></ul>
+        <h3 class="nazwa">Terror: Endless Night <span class="nazwa-dop">– UNSEEN SILENCE</span></h3>
+        <ul class="tech"><li>Cinematic trailer</li><li class="data">Autodesk Maya · Markerless motion capture</li></ul>
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=Uk4t1wPYEnk -->
@@ -1137,11 +1260,11 @@
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h3>Realistic humans leave no margin</h3>
+            <h4>Realistic humans leave no margin</h4>
             <p>MetaHuman characters are read as people, so anything slightly off registers immediately — a weight shift that lands late, a face that holds an expression a beat too long. Body acting and facial work had to stay grounded rather than pushed, which meant animating to what a real body does instead of to what reads well.</p>
           </div>
           <div>
-            <h3>Building the reference, not finding it</h3>
+            <h4>Building the reference, not finding it</h4>
             <p>The reference a shot needs rarely exists as one clip. Footage of real people gets you close, but the framing hides the weight shift or the timing is wrong for the beat, so I assembled reference instead: mechanics from one source, timing from another. Markerless capture turned the result into motion I could orbit and read from the angle the shot actually needed.</p>
           </div>
         </div>
@@ -1149,9 +1272,9 @@
     </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <article class="warstwa">
+    <article class="warstwa" id="just-a-die-cutscenes">
       <div class="lewa">
-        <h2 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span></h2>
+        <h3 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span><span class="sr-only"> — in-game cutscenes</span></h3>
         <ul class="tech"><li>Game cutscenes</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
@@ -1159,20 +1282,20 @@
         <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" data-maly="ep2_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Cutscenes shipped in the game, after an earlier collaboration.</p>
+        <p class="opis">In-game cutscenes, from the first ideas through blockout to final animation.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>Created animation blockouts for key sequences, establishing timing and poses to guide final animation. Worked closely with a second animator to ensure consistency, quality and smooth integration of shots.</span></p>
+          <p><span>I was on these cutscenes from the very start, when even the first ideas were still being reshaped. I built the blockouts for the key sequences, setting the timing and poses the final animation was built on, and worked closely with a second animator to keep the shots consistent.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h3>Blockouts for the key sequences</h3>
-            <p>I set timing and poses for the main beats, establishing the structure the final animation was built on. Blockout work decides most of a shot: once the beats land and the staging reads, polish becomes refinement rather than rescue.</p>
+            <h4>From the first idea to the final shot</h4>
+            <p>I joined at the earliest stage, while the ideas for the sequences were still changing, and carried them through blockout to final animation. Setting timing and poses for the main beats established the structure the final animation was built on. Blockout work decides most of a shot: once the beats land and the staging reads, polish becomes refinement rather than rescue.</p>
           </div>
           <div>
-            <h3>Two animators, one look</h3>
+            <h4>Two animators, one look</h4>
             <p>Working alongside a second animator meant agreeing on how the characters move before splitting the shots — matching weight, pacing and the level of exaggeration so the sequences cut together without a visible seam between our passes.</p>
           </div>
         </div>
@@ -1180,9 +1303,9 @@
     </article>
 
     <!-- ===== FILM: skopiuj cały ten blok, żeby dodać kolejny ===== -->
-    <article class="warstwa">
+    <article class="warstwa" id="just-a-die-trailer">
       <div class="lewa">
-        <h2 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span></h2>
+        <h3 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span><span class="sr-only"> — Steam launch trailer</span></h3>
         <ul class="tech"><li>Game trailer</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
@@ -1192,19 +1315,19 @@
       <div class="prawa">
         <p class="opis">Launch trailer for the Steam page — performance carrying the cut.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>Focused on character performance and storytelling throughout the trailer. Refined shots based on external feedback from senior animators, improving overall animation quality and consistency. Applied personal creative input to enhance character performance and cinematic storytelling.</span></p>
+          <p><span>Character performance and storytelling across the whole trailer. My shots went through repeated review by a highly experienced senior animator, and every round of notes meant substantial rework — that loop is what raised the quality and consistency of the cut.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h3>Performance carries the trailer</h3>
+            <h4>Performance carries the trailer</h4>
             <p>A trailer has to sell a game in under a minute, so every shot had to say something about the character rather than just move them through the frame. I pushed the acting choices — hesitation before an action, where the eyes go, what the body does between beats — to keep the cut telling a story.</p>
           </div>
           <div>
-            <h3>Notes from senior animators</h3>
-            <p>Shots went through review with more experienced animators and came back with corrections. Reworking them that way raised the consistency across the trailer and made clear which of my instincts held up under scrutiny and which were habits worth dropping.</p>
+            <h4>Reviewed by a highly experienced senior animator</h4>
+            <p>My shots went through repeated review by a highly experienced senior animator, and each round came back with detailed notes that meant reworking the shot, often substantially. Reworking them that way raised the consistency across the trailer and made clear which of my instincts held up under scrutiny and which were habits worth dropping.</p>
           </div>
         </div>
       </template>
@@ -1322,6 +1445,11 @@
         if (ile > 0 && ile < 1) pozycjaLinii = (1 - ile) * 100;
         if (ile >= 1) wierzch = i;
       });
+      /* "Click me": drugi projekt w całości na ekranie → po sekundzie znika (na stałe) */
+      if (wierzch >= 1 && !galeria.dataset.klikZnika) {
+        galeria.dataset.klikZnika = "1";
+        setTimeout(() => galeria.querySelectorAll(".klik-mnie").forEach(k => k.classList.add("znika")), 1000);
+      }
       linia.style.display = pozycjaLinii === null ? "none" : "block";
       if (pozycjaLinii !== null) linia.style.top = pozycjaLinii + "%";
 
@@ -1570,21 +1698,15 @@
   omnie.addEventListener("click", e => { if (!e.target.closest(".omnie-srodek")) zamknijOmnie(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && omnie.classList.contains("otwarte")) zamknijOmnie(); });
 
-  /* ===== ZAJAWKA: ucięcie zawsze na całym słowie + kolorowy trzykropek =====
-     Funkcja, bo po zmianie języka trzeba przyciąć tekst jeszcze raz. */
-  const ZNAKI = { en: 65, zh: 32 };                    // chiński: znak niesie więcej treści
+  /* ===== ZAJAWKA: tekst w całości; ucięcie do 5 linijek robi CSS (line-clamp) =====
+     Funkcja zostaje, bo po zmianie języka trzeba wstawić pełny tekst jeszcze raz. */
   function utnijZajawki() {
-    const limit = ZNAKI[jezyk] || ZNAKI.en;
     document.querySelectorAll(".zajawka p > span").forEach(s => {
       const p = s.parentElement;
       [...p.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });   // stary trzykropek
       const pelny = (s.dataset.pelny || s.textContent).trim();
       s.dataset.pelny = pelny;
-      if (pelny.length <= limit) { s.textContent = pelny; return; }
-      const doSpacji = pelny.slice(0, limit).lastIndexOf(" ");
-      const ciety = pelny.slice(0, doSpacji > limit / 2 ? doSpacji : limit);   // chiński nie ma spacji
-      s.textContent = ciety.replace(/[\s,;:.!?—–\-、，。；：！？·]+$/, "") + " ";
-      p.append("…");                                   // poza <span>, więc w kolorze akcentu
+      s.textContent = pelny;
     });
   }
 

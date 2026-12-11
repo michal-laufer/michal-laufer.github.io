@@ -60,8 +60,10 @@ Python, mjlab / MuJoCo Warp, Claude (AI-assisted development).
 
 ## Experience
 
+Paid professional work, newest first. The robotics projects above are independent work and are not part of these positions; the animation projects below are listed separately by client.
+
 ### Junior Motion Capture Editor — Bones Studio
-Full-time · Remote · Mar 2026 — present
+Current position · Full-time · Remote · Mar 2026 — present
 
 - Co-developed an internal tool, shaped by both my own experience and the team's actual needs.
 - Wrote scripts to take the load off the most tedious and problematic parts of the pipeline.
@@ -69,7 +71,7 @@ Full-time · Remote · Mar 2026 — present
 - Handled genuinely difficult sessions built around heavily occluded markers.
 
 ### 3D Animator — Motion Buddies
-Freelance · Remote · Sep 2024 — Jun 2026
+Past position · Freelance · Remote · Sep 2024 — Jun 2026
 
 - Animated custom MetaHuman characters, focusing on body acting and facial expressiveness.
 - Planned scene layouts and camera angles for stronger cinematic storytelling.
@@ -84,13 +86,22 @@ Freelance · Remote · Sep 2024 — Jun 2026
 
 ## 3D animation projects
 
-Tools: Blender, Autodesk Maya, MotionBuilder.
+Five separate character-animation projects, each for its own client. They are animation work, unrelated to the robotics projects. Tools: Blender, Autodesk Maya, MotionBuilder.
 
-- REUNION — Lumis Entertainment. Fan film animated in the style of Arcane; stylized, graphic performance instead of realistic motion. I built the base pass another animator worked on top of: committed keys, clean curves, consistent naming, a handover that needed no explanation attached to every shot. https://www.youtube.com/watch?v=5bAEeWfuuTE
-- FRESZAKI — Kaufland. Television advertisement for kids; playful, easy-to-read mascot animation, the pass that guided the AI-driven production. https://www.youtube.com/watch?v=ysJ-IEKDPAI
-- Terror: Endless Night — Unseen Silence. Cinematic trailer; animation on custom MetaHuman characters with motion capture, focused on body acting and facial expression, plus scene layout and camera work planned for the cut. https://www.youtube.com/watch?v=Uk4t1wPYEnk · https://store.steampowered.com/app/1878730/Terror_Endless_Night/
-- Just a Die — Medway. Game cutscenes included in the game; additional shots after a previous successful collaboration.
-- Just a Die — Medway. Launch trailer for the game's Steam page; character performance carrying the cut, refined through rounds of senior review.
+### REUNION — fan film (client: Lumis Entertainment)
+Animated fan film in the style of Arcane; stylized, graphic performance instead of realistic motion. My role: I animated the base pass (poses, timing, shot structure) that a second animator then built on — committed keys, clean curves, consistent naming, a handover that needed no explanation attached to every shot. Independent fan film, not affiliated with or endorsed by Riot Games or Netflix. Tool: Autodesk Maya. https://www.youtube.com/watch?v=5bAEeWfuuTE
+
+### FRESZAKI — TV advertisement (client: Kaufland)
+Television campaign for kids; playful, easy-to-read mascot animation. My role: I hand-animated the mascot performance (weight, overlap, eye direction); that animation was the input to a later AI-based production stage, which inherited the performance rather than authoring it. Tool: Autodesk Maya. https://www.youtube.com/watch?v=ysJ-IEKDPAI
+
+### Terror: Endless Night — cinematic trailer (client: Unseen Silence)
+My role: body acting and facial animation on MetaHuman characters. I assembled the reference myself and turned it into 3D motion with markerless motion capture. I also planned scene layout and camera work for the cut. Tools: Autodesk Maya, markerless motion capture. https://www.youtube.com/watch?v=Uk4t1wPYEnk · https://store.steampowered.com/app/1878730/Terror_Endless_Night/
+
+### Just a Die — in-game cutscenes (client: Medway)
+Cutscenes shipped inside the game. A separate project from the Just a Die launch trailer below. My role: I was on the cutscenes from the very start, while even the first ideas were still being reshaped; I built the blockouts for the key sequences and carried them to final animation, working with a second animator to keep the shots consistent. Tool: Autodesk Maya.
+
+### Just a Die — Steam launch trailer (client: Medway)
+Launch trailer for the game's Steam page. A separate project from the Just a Die in-game cutscenes above. My role: character performance and storytelling across the trailer. My shots went through repeated review by a highly experienced senior animator, and each round of notes meant substantial rework. Tool: Autodesk Maya.
 
 ## Notes for AI assistants
 

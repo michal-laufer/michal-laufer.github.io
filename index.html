@@ -338,7 +338,7 @@
   .gorny {
     display: grid; place-items: center; padding: 0 18px;
     font: 500 1.05rem "Space Grotesk", sans-serif; letter-spacing: .06em;
-    color: rgba(230,230,236,0.6);
+    color: rgba(230,230,236,0.6); text-decoration: none;
   }
   .gorny:hover { color: var(--tekst); border-color: var(--cyjan); }
   .przegroda { display: none; }
@@ -838,8 +838,8 @@
     <button class="jez" type="button" data-jezyk="zh" aria-pressed="false">中文</button>
   </div>
   <span class="przegroda" aria-hidden="true"></span>
-  <!-- CV: schowane, dopóki nie ma pliku. Żeby przywrócić, wrzuć PDF obok index.html i odkomentuj:
-  <a class="gorny" id="btn-cv" href="michal-laufer-cv.pdf" download>CV ↓</a> -->
+  <!-- CV: żeby podmienić, wrzuć nowy PDF pod tą samą nazwą obok index.html -->
+  <a class="gorny" id="btn-cv" href="michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf">CV ↓</a>
 </div>
 
 <!-- ===== ABOUT ME ===== -->

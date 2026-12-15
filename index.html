@@ -795,7 +795,55 @@
   @media (prefers-reduced-motion: reduce) {
     .kosc svg, .podskok { animation: none; }
   }
+  /* odtwarzacz 3D (robot-viewer.js) wypełnia okno tak jak <video> */
+  .okno .robot-view, .r-film .robot-view { width: 100%; height: 100%; aspect-ratio: auto; }
+  /* ===== kości i "holds" skaczą w chwili uderzenia kilofa =====
+     Gdy robot gra (body.kilof-gra), stała pętla 3 s staje, a każde uderzenie odpala jeden
+     skok (klasa .skacz). Klatki = fragment 60–100% skok / skok-slabszy (1.2 s z 3 s),
+     więc ruch jest ten sam, tylko zaczyna się w chwili uderzenia. Gdy robot nie gra,
+     zostaje stara pętla. */
+  .kilof-gra .kosc svg, .kilof-gra .podskok { animation: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .kilof-gra .kosc svg.skacz { animation: skok-raz 1.2s 1 both; animation-delay: var(--opoznienie); }
+    /* smuga: kopie kości lecą tym samym torem z opóźnieniem, coraz bledsze */
+    .kilof-gra .kosc svg.slad.skacz { display: block; animation-delay: calc(var(--opoznienie) + var(--slad) * 0.025s); }
+    .kilof-gra .podskok.skacz { animation: skok-slabszy-raz 1.2s 1 both; }
+  }
+  /* wersja przy uderzeniu: wyżej niż pętla (70 px zamiast 40) */
+  @keyframes skok-raz {
+    0% { transform: translateY(0) rotate(0); animation-timing-function: cubic-bezier(0.2,0.8,0.3,1); }
+    15% { transform: translateY(-70px) rotate(calc(var(--przechyl) * 1.5)); animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+    35% { transform: translateY(0) rotate(0); animation-timing-function: cubic-bezier(0.2,0.8,0.3,1); }
+    45% { transform: translateY(-18px) rotate(calc(var(--przechyl) * -0.6)); animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+    55% { transform: translateY(0) rotate(0); animation-timing-function: cubic-bezier(0.2,0.8,0.3,1); }
+    60% { transform: translateY(-5px) rotate(0); animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+    65% { transform: translateY(0) rotate(0); }
+    100% { transform: translateY(0) rotate(0); }
+  }
+  /* ===== ISKRY przy uderzeniu kilofa: płótno nad oknem z robotem i nad tekstem ===== */
+  #pickaxe { isolation: isolate; }
+  .kosc { position: relative; }
+  .kosc svg.slad { position: absolute; left: 0; bottom: 0; display: none; opacity: calc(0.5 - var(--slad) * 0.11); }
+  .iskry { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+  @keyframes skok-slabszy-raz {
+    0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2,0.8,0.3,1); }
+    15% { transform: translateY(-12px) rotate(-3deg); animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+    35% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2,0.8,0.3,1); }
+    45% { transform: translateY(-3px) rotate(1deg); animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+    55% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2,0.8,0.3,1); }
+    60% { transform: translateY(-1px); animation-timing-function: cubic-bezier(0.55,0,1,0.45); }
+    65%, 100% { transform: translateY(0); }
+  }
 </style>
+<!-- three.js dla robot-viewer.js (bez builda, z CDN) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body data-zakladka="locomotion">
 <canvas id="kratka" aria-hidden="true"></canvas>
@@ -1021,7 +1069,8 @@
       </div>
       <div class="film">
         <!-- wideo referencyjne: podmień src na swój plik -->
-        <div class="okno"><video preload="none" src="digging.mp4" data-maly="digging_mobile.mp4" muted loop playsinline></video></div>
+        <!-- ruch z symulacji jako animowany GLB (robot-viewer.js); digging.mp4 = zapas bez WebGL -->
+        <div class="okno"><div class="robot-view" data-src="pickaxe.glb" data-poster="pickaxe.jpg" data-fallback="digging.mp4" data-controlled style="--robot-view-bg: #000"></div></div>
       </div>
       <div class="prawa">
         <p class="opis" data-zh="Unitree G1 双手挥动一把自由刚体镐挖掘。">A Unitree G1 swings a free-body pickaxe in a digging motion.</p>
@@ -1412,6 +1461,8 @@
   function filmy(galeria, grajace) {
     const warstwy = galeria.querySelectorAll(".warstwa");
     warstwy.forEach((w, i) => {
+      const rv = w.querySelector(".okno .robot-view");          // odtwarzacz 3D zamiast filmu
+      if (rv) rv.dispatchEvent(new Event(grajace.has(i) ? "robot-play" : "robot-pause"));
       const v = w.querySelector(".okno video");
       if (!v) return;
       if (grajace.has(i)) { if (v.paused) v.play().catch(() => {}); }
@@ -1782,14 +1833,31 @@
     if (ramkaYT) { ramkaYT.remove(); ramkaYT = null; }   // usunięcie = zatrzymanie odtwarzania
   }
 
+  /* odtwarzacz 3D na czas rozwinięcia przenosimy do .r-film (ten sam obiekt, ta sama
+     klatka animacji), a potem oddajemy do jego okna w galerii */
+  let robotWRozw = null;
+  function oddajRobota() {
+    if (!robotWRozw) return;
+    robotWRozw.okno.appendChild(robotWRozw.el);
+    robotWRozw.el.dispatchEvent(new Event("robot-pause"));      // galeria sama go włączy
+    robotWRozw = null;
+  }
+
   /* wypełnia okno treścią jednego projektu (bez animacji otwierania) */
   function wypelnij(warstwa) {
+    oddajRobota();
     zrodlo = warstwa.querySelector(".okno");
+    const robot = zrodlo.querySelector(".robot-view");
     const film = zrodlo.querySelector("video");
     const plik = film ? film.getAttribute("src") : null;
     const ytId = film ? film.dataset.youtube : null;
     usunRamke();                                                                 // sprzątamy po poprzednim projekcie
-    if (plik) {
+    if (robot) {
+      rVideo.hidden = true; rVideo.removeAttribute("src"); rVideo.load();
+      rFilm.appendChild(robot);
+      robotWRozw = { el: robot, okno: zrodlo };
+      robot.dispatchEvent(new Event("robot-play"));
+    } else if (plik) {
       rVideo.hidden = false;
       rVideo.src = plik; rVideo.currentTime = film.currentTime || 0; rVideo.play().catch(() => {});
     } else if (ytId) {
@@ -1805,7 +1873,7 @@
     document.getElementById("r-opis").textContent = warstwa.querySelector(".opis").textContent;
     /* linki pod filmem: <template class="linki"> w projekcie, a jak go nie ma – automat z data-youtube.
        Projekt bez szablonu i bez data-youtube nie ma żadnego linku. */
-    const yt = film.dataset.youtube;
+    const yt = film ? film.dataset.youtube : null;
     const rLinki = document.getElementById("r-linki");
     const szablonLinkow = warstwa.querySelector("template.linki");
     if (szablonLinkow) {
@@ -1874,6 +1942,7 @@
       rozw.setAttribute("aria-hidden", "true");
       rVideo.pause();
       usunRamke();
+      oddajRobota();
       zablokujStrone(false);
       zrodlo.closest(".warstwa").querySelector(".zajawka").focus({ preventScroll: true });
       otwarte = false;
@@ -1951,6 +2020,87 @@
     requestAnimationFrame(animuj);
   }
   animuj();
+
+  /* ===== UDERZENIE KILOFA → skok kości i "holds" (zdarzenia z robot-viewer.js) ===== */
+  /* smuga kości: 4 kopie pod każdą kością (widoczne tylko w skoku przy uderzeniu) */
+  document.querySelectorAll(".kosc").forEach(k => {
+    for (let i = 4; i >= 1; i--) {
+      const slad = k.querySelector("svg").cloneNode(true);
+      slad.classList.add("slad");
+      slad.style.setProperty("--slad", i);
+      slad.setAttribute("aria-hidden", "true");
+      k.prepend(slad);                                  // przed kością = pod nią
+    }
+  });
+  addEventListener("robot-running", () => document.body.classList.add("kilof-gra"));
+  addEventListener("robot-stopped", () => document.body.classList.remove("kilof-gra"));
+  addEventListener("robot-strike", e => {
+    document.querySelectorAll(".kosc svg, .podskok").forEach(el => {
+      el.classList.remove("skacz");
+      void el.getBoundingClientRect();          // restart animacji przy kolejnym uderzeniu
+      el.classList.add("skacz");
+    });
+    if (e.detail) iskry(e.detail.x, e.detail.y);
+  });
+
+  /* ===== ISKRY: fioletowe smugi z miejsca uderzenia, nad sceną 3D i nad stroną; szybkie
+     i krótkie (gasną w 0.25–0.45 s). Prędkości i grawitacja liczone
+     względem szerokości okna, żeby wyglądało tak samo na każdym ekranie. ===== */
+  const iskry = (() => {
+    const warstwa = document.getElementById("pickaxe");
+    const bezRuchu = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!warstwa || bezRuchu) return () => {};
+    const plotno = document.createElement("canvas");
+    plotno.className = "iskry";
+    plotno.setAttribute("aria-hidden", "true");
+    warstwa.prepend(plotno);
+    const ctx = plotno.getContext("2d");
+    const KOLOR = getComputedStyle(document.documentElement).getPropertyValue("--akcent-fiolet").trim() || "#A04DFF";
+    let czastki = [], ostatni = 0, petla = false;
+
+    function klatka(teraz) {
+      const dt = Math.min((teraz - ostatni) / 1000, 0.05);
+      ostatni = teraz;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = plotno.clientWidth, h = plotno.clientHeight;
+      if (plotno.width !== Math.round(w * dpr)) plotno.width = Math.round(w * dpr);
+      if (plotno.height !== Math.round(h * dpr)) plotno.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      czastki = czastki.filter(c => (c.zycie -= dt) > 0);
+      for (const c of czastki) {
+        c.vx *= 1 - 1.2 * dt; c.vy = c.vy * (1 - 1.2 * dt) + c.g * dt;
+        c.x += c.vx * dt; c.y += c.vy * dt;
+        const a = c.zycie / c.start;                          // gaśnie od razu, liniowo
+        const ogon = 0.02;                                   // długość smugi w sekundach ruchu
+        ctx.globalAlpha = a * 0.35; ctx.strokeStyle = KOLOR; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(c.x - c.vx * ogon, c.y - c.vy * ogon); ctx.lineTo(c.x, c.y); ctx.stroke();
+        ctx.globalAlpha = a; ctx.strokeStyle = "#E9D6FF"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(c.x - c.vx * ogon * 0.6, c.y - c.vy * ogon * 0.6); ctx.lineTo(c.x, c.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (czastki.length) requestAnimationFrame(klatka);
+      else { petla = false; ctx.clearRect(0, 0, w, h); }
+    }
+
+    return (x, y) => {
+      if (otwarte || !warstwa.offsetParent) return;           // rozwinięcie zasłania warstwę
+      const r = warstwa.getBoundingClientRect();
+      const okno = warstwa.querySelector(".okno").getBoundingClientRect();
+      const W = okno.width;
+      for (let i = 0; i < 16; i++) {
+        const kat = -Math.PI / 2 + (Math.random() - 0.5) * 2 * 1.9;   // głównie w górę i na boki
+        const v = W * (1.6 + Math.random() * 1.6);
+        const zycie = 0.25 + Math.random() * 0.2;
+        czastki.push({ x: x - r.left, y: y - r.top, vx: Math.cos(kat) * v, vy: Math.sin(kat) * v,
+                       g: W * 4, zycie, start: zycie });
+      }
+      if (!petla) { petla = true; ostatni = performance.now(); requestAnimationFrame(klatka); }
+    };
+  })();
 </script>
+<script type="module" src="robot-viewer.js"></script>
 </body>
 </html>

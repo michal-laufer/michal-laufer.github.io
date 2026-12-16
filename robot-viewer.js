@@ -1,11 +1,20 @@
 // robot-viewer.js: plays an animated robot .glb (from tools/mj_to_gltf.py) in place of
 // a <video>. No build step: three.js comes from the page's <script type="importmap">.
 //
-//   <div class="robot-view" data-src="pickaxe.glb" data-poster="pickaxe.jpg"
+//   <div class="robot-view" data-src="pickaxe.glb" [data-poster="pickaxe.jpg"]
 //        data-fallback="digging.mp4" [data-controlled]></div>
 //   <script type="module" src="robot-viewer.js"></script>
 //
-// - Loads lazily (IntersectionObserver); the poster shows until the first frame.
+// - Loads lazily (IntersectionObserver); the poster, if given, shows until the first frame.
+// - Transparent: only the robot and a round patch of floor under it are drawn (the page's
+//   grid with a dot every 4 cells, fading out at the rim, plus the robot's shadow); the
+//   rest of the canvas shows the page behind it. The camera is placed so the whole patch
+//   stays in frame from every angle.
+// - The page may scale the canvas up (CSS transform, e.g. scale(1.5), with
+//   pointer-events: none) to show the scene bigger without changing the layout; it then
+//   sets --robot-view-zoom on the element to the same factor, so the canvas renders
+//   sharp and the floor lines stay 1 screen px. The camera is dragged on the element
+//   itself, so only its own box takes the drag.
 // - Renders only while on screen and while the tab is visible; the animation loops.
 // - Orbit camera: rotate only (no pan, no zoom: the wheel keeps scrolling the page),
 //   cannot go below the floor. On touch screens a vertical swipe scrolls the page and a
@@ -25,12 +34,51 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const CSS = `
 .robot-view { position: relative; aspect-ratio: 16 / 9; overflow: hidden;
-  background: var(--robot-view-bg, #ebebea) center / cover no-repeat; }
+  background: var(--robot-view-bg, transparent) center / cover no-repeat; }
 .robot-view canvas { display: block; width: 100%; height: 100%; }
 .robot-view video { display: block; width: 100%; height: 100%; object-fit: cover; }
 `;
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+
+// Floor patch: the page's background grid (#kratka in index.html: 1 px lines, a 1.5 px
+// dot every 4 cells) laid on the ground in a circle around the robot, fading out at the
+// rim. Line and dot sizes are in screen pixels, like on the page.
+const FLOOR_CELL = 0.125; // m per grid cell
+const floorMaterial = (center, radius, pixelRatio) => new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  uniforms: {
+    uCenter: { value: center },
+    uRadius: { value: radius },
+    uCell: { value: FLOOR_CELL },
+    uPx: { value: pixelRatio },
+  },
+  vertexShader: `
+    varying vec3 vW;
+    void main() {
+      vW = (modelMatrix * vec4(position, 1.0)).xyz;
+      gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0);
+    }`,
+  fragmentShader: `
+    uniform vec2 uCenter;
+    uniform float uRadius, uCell, uPx;
+    varying vec3 vW;
+    void main() {
+      vec2 p = vW.xz - uCenter;
+      float fade = 1.0 - smoothstep(uRadius * 0.5, uRadius, length(p));
+      // lines: distance to the nearest line in device pixels, 1 css px wide
+      vec2 g = p / uCell;
+      vec2 dl = abs(fract(g - 0.5) - 0.5) / fwidth(g);
+      float line = clamp(0.5 * uPx + 0.5 - min(dl.x, dl.y), 0.0, 1.0);
+      // dots every 4 cells, 1.5 css px radius
+      vec2 q = p / (uCell * 4.0);
+      vec2 dq = (fract(q + 0.5) - 0.5) / fwidth(q);
+      float dot_ = clamp(1.5 * uPx + 0.5 - length(dq), 0.0, 1.0);
+      float a = max(line * 0.054, dot_ * 0.315) * fade;
+      gl_FragColor = vec4(230.0 / 255.0, 230.0 / 255.0, 236.0 / 255.0, a);
+    }`,
+});
 
 function hasWebGL() {
   try {
@@ -71,17 +119,15 @@ class RobotView {
 
   async init() {
     const el = this.el;
-    const bg = new THREE.Color(getComputedStyle(el).backgroundColor || '#ebebea');
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer = renderer;
 
     const scene = new THREE.Scene();
-    scene.background = bg;
     this.scene = scene;
 
     const gltf = await loader.loadAsync(el.dataset.src);
@@ -99,33 +145,105 @@ class RobotView {
     }
     this.mixer.update(0);
 
-    // Camera hint written by mj_to_gltf.py (scene extras); else frame the bbox at t=0.
     const ex = robot.userData || {};
     this.strikes = ex.strikes || [];
     this.strikePoints = (ex.strike_points || []).map((p) => new THREE.Vector3(...p));
-    let target, eye;
-    if (ex.camera_target && ex.camera_position) {
-      target = new THREE.Vector3(...ex.camera_target);
-      eye = new THREE.Vector3(...ex.camera_position);
-    } else {
-      const box = new THREE.Box3().setFromObject(robot);
-      target = box.getCenter(new THREE.Vector3());
-      const r = box.getSize(new THREE.Vector3()).length();
-      eye = target.clone().add(new THREE.Vector3(0.8, 0.3, 1.0).multiplyScalar(r));
-    }
 
+    // Where the robot stands and how far it reaches, over the whole clip (the tool
+    // swings out of the t=0 pose). Its root body (the first one, the pelvis in MuJoCo's
+    // order) gives the centre of the floor circle.
+    const bodies = robot.children.length === 1 ? robot.children[0].children : robot.children;
+    const root = bodies[0];
+    const samples = clip ? 24 : 1;
+    const poses = [];
+    const center = new THREE.Vector3();
+    for (let i = 0; i < samples; i++) {
+      this.mixer.setTime(clip ? (clip.duration * i) / samples : 0);
+      robot.updateMatrixWorld(true);
+      center.add(root.getWorldPosition(new THREE.Vector3()));
+      const corners = [];
+      robot.traverse((o) => {
+        if (!o.isMesh) return;
+        const bb = new THREE.Box3().setFromObject(o);
+        for (let c = 0; c < 8; c++) {
+          corners.push(new THREE.Vector3(
+            c & 1 ? bb.max.x : bb.min.x, c & 2 ? bb.max.y : bb.min.y, c & 4 ? bb.max.z : bb.min.z));
+        }
+      });
+      poses.push(corners);
+    }
+    this.mixer.setTime(0);
+    center.divideScalar(samples).setY(0);
+    let top = 0;
+    for (const p of poses.flat()) top = Math.max(top, p.y);
+    let reach = 0, topReach = 0; // horizontal reach: anywhere, and in the upper half
+    for (const p of poses.flat()) {
+      const r = Math.hypot(p.x - center.x, p.z - center.z);
+      reach = Math.max(reach, r);
+      if (p.y > 0.5 * top) topReach = Math.max(topReach, r);
+    }
+    const radius = Math.max(reach + 0.3, 0.9); // floor circle
+
+    // Camera: from the side the hint in the scene extras (mj_to_gltf.py) gives, 20Â°
+    // above the ground, as close as it can be with the floor circle and the robot's reach
+    // in frame. Both are round around the same axis, so this holds from every angle.
+    const dir = new THREE.Vector3(0.8, 0, 1.0);
+    if (ex.camera_target && ex.camera_position) {
+      dir.subVectors(new THREE.Vector3(...ex.camera_position), new THREE.Vector3(...ex.camera_target));
+    }
+    dir.y = 0;
+    dir.normalize();
+    const elev = (20 * Math.PI) / 180;
+    dir.multiplyScalar(Math.cos(elev)).setY(Math.sin(elev));
+
+    const rim = 0.85 * radius; // past this the faded floor is all but invisible
+    const pts = [];
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2, cx = Math.cos(a), cz = Math.sin(a);
+      pts.push(new THREE.Vector3(center.x + cx * rim, 0, center.z + cz * rim));
+      pts.push(new THREE.Vector3(center.x + cx * reach, 0.5 * top, center.z + cz * reach));
+      pts.push(new THREE.Vector3(center.x + cx * topReach, top, center.z + cz * topReach));
+    }
     const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.05, 50);
-    camera.position.copy(eye);
+    const target = new THREE.Vector3();
+    const place = (h, d) => {
+      target.set(center.x, h, center.z);
+      camera.position.copy(target).addScaledVector(dir, d);
+      camera.lookAt(target);
+      camera.updateMatrixWorld();
+    };
+    const fits = (h, d) => {
+      place(h, d);
+      return pts.every((p) => {
+        const v = p.clone().project(camera);
+        return v.z < 1 && Math.abs(v.x) < 0.97 && Math.abs(v.y) < 0.96;
+      });
+    };
+    let best = { h: 0.4 * top, d: 30 };
+    for (let k = 0; k <= 20; k++) {
+      const h = top * (0.15 + 0.03 * k);
+      let lo = 0.3, hi = best.d;
+      if (!fits(h, hi)) continue;
+      for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        if (fits(h, mid)) hi = mid;
+        else lo = mid;
+      }
+      best = { h, d: hi };
+    }
+    place(best.h, best.d);
     this.camera = camera;
 
-    const controls = new OrbitControls(camera, renderer.domElement);
+    const controls = new OrbitControls(camera, el);
     controls.target.copy(target);
     controls.enableDamping = true;
     controls.enablePan = false;
     controls.enableZoom = false;
-    controls.maxPolarAngle = Math.PI / 2 - 0.05; // stay above the floor
+    // stay above the floor and not much steeper than the framing, so the circle fits
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
+    controls.minPolarAngle = Math.PI / 2 - (45 * Math.PI) / 180;
     controls.update();
-    renderer.domElement.style.touchAction = 'pan-y'; // OrbitControls sets 'none'
+    el.style.touchAction = 'pan-y'; // OrbitControls sets 'none'
     this.controls = controls;
 
     // Lights: sky/ground fill + one key light with a shadow around the robot.
@@ -141,16 +259,24 @@ class RobotView {
     key.shadow.normalBias = 0.02;
     scene.add(key, key.target);
 
-    // Floor: shadow only, so the page background shows through.
-    const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(30, 30),
-      new THREE.ShadowMaterial({ opacity: 0.22 }),
+    // Floor: a disc around the robot with the page's grid, and the shadow over it.
+    // Outside the disc nothing is drawn, so the page shows through.
+    const disc = new THREE.CircleGeometry(radius, 96).rotateX(-Math.PI / 2);
+    const grid = new THREE.Mesh(
+      disc,
+      floorMaterial(new THREE.Vector2(center.x, center.z), radius, 1),
     );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
+    this.floor = grid.material;
+    grid.position.set(center.x, 0, center.z);
+    grid.renderOrder = 1;
+    const shadow = new THREE.Mesh(disc, new THREE.ShadowMaterial({ opacity: 0.45, depthWrite: false }));
+    shadow.position.copy(grid.position);
+    shadow.receiveShadow = true;
+    shadow.renderOrder = 2;
+    scene.add(grid, shadow);
 
     el.replaceChildren(renderer.domElement);
+    el.style.backgroundImage = 'none'; // the poster would show through the clear canvas
     new ResizeObserver(() => this.resize()).observe(el);
     this.resize();
     document.addEventListener('visibilitychange', () => this.updateLoop());
@@ -159,9 +285,15 @@ class RobotView {
   }
 
   resize() {
-    const w = this.el.clientWidth;
-    const h = this.el.clientHeight;
+    const w = this.renderer.domElement.clientWidth;
+    const h = this.renderer.domElement.clientHeight;
     if (!w || !h) return;
+    // how much the page scales the canvas up on screen (see the top of this file)
+    const zoom = parseFloat(getComputedStyle(this.el).getPropertyValue('--robot-view-zoom')) || 1;
+    // device px per canvas px: at most 2 per screen px and ~2560 across, to stay cheap
+    const ratio = Math.min(window.devicePixelRatio * zoom, 2 * zoom, Math.max(1, 2560 / w));
+    this.renderer.setPixelRatio(ratio);
+    this.floor.uniforms.uPx.value = ratio / zoom;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

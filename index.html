@@ -797,6 +797,16 @@
   }
   /* odtwarzacz 3D (robot-viewer.js) wypełnia okno tak jak <video> */
   .okno .robot-view, .r-film .robot-view { width: 100%; height: 100%; aspect-ratio: auto; }
+  /* bez ramki: widać tylko robota i okrągły kawałek podłogi z kratką, reszta to tło strony.
+     .okno-3d (nie :has) – okno w galerii zostaje bez tła także wtedy, gdy robot jest w rozwinięciu */
+  .okno-3d, .r-film:has(.robot-view) { background: none; }
+  /* scena z kilofem 1.5x większa, bez zmiany układu: płótno powiększone 1.5x od środka okna,
+     wystaje poza nie (jest przezroczyste); obracać można tylko w obrębie okna.
+     W rozwinięciu robot wypełnia okno projektu (1x); przejście między nimi w JS (przejscieFilmu). */
+  .okno-3d, .okno .robot-view,
+  .r-film:has(.robot-view), .r-film .robot-view { overflow: visible; }
+  .okno .robot-view { --robot-view-zoom: 1.5; }
+  .okno .robot-view canvas { transform: scale(1.5); pointer-events: none; }
   /* ===== kości i "holds" skaczą w chwili uderzenia kilofa =====
      Gdy robot gra (body.kilof-gra), stała pętla 3 s staje, a każde uderzenie odpala jeden
      skok (klasa .skacz). Klatki = fragment 60–100% skok / skok-slabszy (1.2 s z 3 s),
@@ -1070,7 +1080,7 @@
       <div class="film">
         <!-- wideo referencyjne: podmień src na swój plik -->
         <!-- ruch z symulacji jako animowany GLB (robot-viewer.js); digging.mp4 = zapas bez WebGL -->
-        <div class="okno"><div class="robot-view" data-src="pickaxe.glb" data-poster="pickaxe.jpg" data-fallback="digging.mp4" data-controlled style="--robot-view-bg: #000"></div></div>
+        <div class="okno okno-3d"><div class="robot-view" data-src="pickaxe.glb" data-fallback="digging.mp4" data-controlled></div></div>
       </div>
       <div class="prawa">
         <p class="opis" data-zh="Unitree G1 双手挥动一把自由刚体镐挖掘。">A Unitree G1 swings a free-body pickaxe in a digging motion.</p>
@@ -1726,6 +1736,13 @@
     const sx = odRect.width / doRect.width, sy = odRect.height / doRect.height;
     const start = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
     const klatki = [{ transform: start }, { transform: "none" }];
+    /* robot 3D: w galerii jest 1.5x większy od swojego okna, tu wypełnia okno – skala
+       płótna przechodzi razem z ruchem, więc to ten sam robot, tylko zmienia miejsce */
+    const plotno = rFilm.querySelector(".robot-view canvas");
+    if (plotno) {
+      const skala = [{ transform: "scale(1.5)" }, { transform: "none" }];
+      plotno.animate(odwrotnie ? skala.reverse() : skala, { duration: CZAS, easing: KRZYWA, fill: "forwards" });
+    }
     return rFilm.animate(odwrotnie ? klatki.reverse() : klatki, { duration: CZAS, easing: KRZYWA, fill: "both" });
   }
 
@@ -1839,6 +1856,8 @@
   function oddajRobota() {
     if (!robotWRozw) return;
     robotWRozw.okno.appendChild(robotWRozw.el);
+    robotWRozw.el.querySelectorAll("canvas").forEach(c =>          // w galerii skalę daje CSS
+      c.getAnimations().forEach(a => a.cancel()));
     robotWRozw.el.dispatchEvent(new Event("robot-pause"));      // galeria sama go włączy
     robotWRozw = null;
   }
@@ -1897,6 +1916,17 @@
     film && film.pause();                    // nie dekodujemy tego samego filmu dwa razy
   }
 
+  /* warstwa rozwinięcia pojawia się / znika przez przenikanie. Z robotem 3D przenika tylko
+     jej tło: robot ma być cały czas widoczny, kiedy leci z galerii na swoje miejsce i z powrotem */
+  function pojawRozwiniecie(pokaz, opcje) {
+    let klatki = [{ opacity: 0 }, { opacity: 1 }];
+    if (robotWRozw) {
+      const tlo = getComputedStyle(document.documentElement).getPropertyValue("--tlo").trim() || "#111111";
+      klatki = [{ opacity: 1, backgroundColor: "transparent" }, { opacity: 1, backgroundColor: tlo }];
+    }
+    return rozw.animate(pokaz ? klatki : klatki.reverse(), opcje);
+  }
+
   function otworz(warstwa) {
     if (otwarte) return;
     otwarte = true;
@@ -1906,7 +1936,7 @@
     rozw.scrollTop = 0;
     rozw.classList.add("otwarte");
     rozw.setAttribute("aria-hidden", "false");
-    rozw.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CZAS * 0.5, fill: "forwards" });
+    pojawRozwiniecie(true, { duration: CZAS * 0.5, fill: "forwards" });
     przejscieFilmu(zrodlo.getBoundingClientRect(), rFilm.getBoundingClientRect(), false);
     rTresc.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }],
       { duration: CZAS, delay: CZAS * 0.4, easing: KRZYWA, fill: "both" });
@@ -1936,13 +1966,14 @@
     rTresc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CZAS * 0.3, fill: "both" });
     rozw.querySelectorAll(".r-boki").forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CZAS * 0.3, fill: "both" }));
     przejscieFilmu(zrodlo.getBoundingClientRect(), rFilm.getBoundingClientRect(), true);
-    const znik = rozw.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CZAS * 0.4, delay: CZAS * 0.6, fill: "forwards" });
+    const znik = pojawRozwiniecie(false, { duration: CZAS * 0.4, delay: CZAS * 0.6, fill: "forwards" });
     znik.onfinish = () => {
       rozw.classList.remove("otwarte");
       rozw.setAttribute("aria-hidden", "true");
       rVideo.pause();
       usunRamke();
       oddajRobota();
+      rozw.getAnimations().forEach(a => a.cancel());   // ukryte przez CSS (opacity 0) w tej samej klatce, co robot wraca do galerii
       zablokujStrone(false);
       zrodlo.closest(".warstwa").querySelector(".zajawka").focus({ preventScroll: true });
       otwarte = false;
@@ -2044,7 +2075,7 @@
   });
 
   /* ===== ISKRY: fioletowe smugi z miejsca uderzenia, nad sceną 3D i nad stroną; szybkie
-     i krótkie (gasną w 0.25–0.45 s). Prędkości i grawitacja liczone
+     i krótkie (gasną w 0.18–0.33 s). Prędkości i grawitacja liczone
      względem szerokości okna, żeby wyglądało tak samo na każdym ekranie. ===== */
   const iskry = (() => {
     const warstwa = document.getElementById("pickaxe");
@@ -2093,7 +2124,7 @@
       for (let i = 0; i < 16; i++) {
         const kat = -Math.PI / 2 + (Math.random() - 0.5) * 2 * 1.9;   // głównie w górę i na boki
         const v = W * (1.6 + Math.random() * 1.6);
-        const zycie = 0.25 + Math.random() * 0.2;
+        const zycie = (0.25 + Math.random() * 0.2) / 1.5 * 1.1;
         czastki.push({ x: x - r.left, y: y - r.top, vx: Math.cos(kat) * v, vy: Math.sin(kat) * v,
                        g: W * 4, zycie, start: zycie });
       }

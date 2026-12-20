@@ -298,6 +298,8 @@
      (znaki towarowe wolno pokazywać tylko w niezmienionej postaci) */
   .program img { width: 42px; height: 42px; object-fit: contain; display: block; border-radius: 8px; }
   .wstep p { margin: 0 auto; max-width: 56ch; }
+  /* hasła pod logotypami w zakładce robotyki */
+  .wstep .hasla { margin: 0 auto 20px; font-size: 0.9rem; font-weight: 500; letter-spacing: .04em; color: var(--akcent); }
   /* zastrzeżenie pod wstępniakiem – ciszej niż reszta */
   .zastrzezenie { margin-top: 18px !important; font-size: 0.82rem; line-height: 1.5; color: rgba(230,230,236,0.56); }
 
@@ -929,7 +931,7 @@
     <p>I bring an animator's understanding of movement to humanoid robotics.</p>
     <div class="zakladki" role="tablist" aria-label="Portfolio">
       <button class="zakladka" role="tab" id="tab-experience" aria-controls="experience" aria-selected="false">Experience</button>
-      <button class="zakladka" role="tab" id="tab-locomotion" aria-controls="locomotion" aria-selected="true">Humanoid Robot Locomotion</button>
+      <button class="zakladka" role="tab" id="tab-locomotion" aria-controls="locomotion" aria-selected="true">Humanoid Robot Learning</button>
       <button class="zakladka" role="tab" id="tab-animation" aria-controls="animation" aria-selected="false">3D Animation</button>
       <span class="krecha" id="krecha"></span>
     </div>
@@ -1005,6 +1007,7 @@
       <li class="program"><img src="python_logo.png" alt="Python" width="42" height="42">Python</li>
       <li class="program"><img src="mjlab_logo.png" alt="mjlab" width="42" height="42">mjlab · MuJoCo Warp</li>
     </ul>
+    <p class="hasla" data-zh="动作重定向 · 动作跟踪 · 移动操作">Motion Retargeting · Motion Tracking · Loco-Manipulation</p>
     <p id="wstep-opis">Each project starts from a different source of human motion — a phone recording of physical work, a keyframe animation from my animation projects — and ends as a policy that performs the same task on a Unitree G1 in simulation. The interesting part is not the walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion <span style="white-space:nowrap"><span class="podskok">holds</span>.</span></p>
     <p class="zastrzezenie" data-zh="PICKAXE 已完成，代码与评估已在 GitHub 公开；LADDER 和 BRICKS 仍在开发中——其视频与描述并不代表最终版本。">PICKAXE is finished, with its code and evaluation on GitHub. LADDER and BRICKS are still in development — their videos and descriptions do not reflect the final version.</p>
   </section>

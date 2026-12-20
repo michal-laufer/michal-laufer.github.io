@@ -8,7 +8,7 @@ GitHub: https://github.com/michal-laufer
 Location: Poland
 Languages: English, Polish
 
-This file is a plain-text summary of the portfolio site for AI assistants and crawlers. The site is a main HTML page with three tabs, plus a separate write-up page for PICKAXE (https://michal-laufer.github.io/pickaxe/) (Experience, Humanoid Robot Locomotion, 3D Animation); detailed project write-ups live inside `<template>` elements that open on click, so this file restates them in full.
+This file is a plain-text summary of the portfolio site for AI assistants and crawlers. The site is a main HTML page with three tabs, plus a separate write-up page for PICKAXE (https://michal-laufer.github.io/pickaxe/) (Experience, Humanoid Robot Learning, 3D Animation); detailed project write-ups live inside `<template>` elements that open on click, so this file restates them in full.
 
 ## Focus
 
@@ -19,6 +19,8 @@ The interesting part of humanoid work, for me, is not walking — it is everythi
 Note: PICKAXE is finished, with code, evaluation results and a decision log at https://github.com/michal-laufer/g1-pickaxe-tool-use. LADDER and BRICKS are still in development; their videos and descriptions do not reflect a final version. All results below are in simulation, with no hardware deployment.
 
 ## Humanoid robotics projects
+
+Motion Retargeting · Motion Tracking · Loco-Manipulation
 
 ### LADDER — Long-Horizon Loco-Manipulation with an Articulated Ladder
 Oct–Dec 2026 · Independent project · Unitree G1 · Dex3 hands · 18 s sequence · 3,328 parallel envs · PPO · mjlab

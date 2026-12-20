@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICKAXE — Contact-Rich Humanoid Tool Use on Unitree G1 · Michał Laufer</title>
+<meta name="description" content="A Unitree G1 humanoid with Dex3 hands swings a free-body 2 kg pickaxe in simulation. Reinforcement learning (PPO, mjlab, MuJoCo Warp) for contact-rich, two-handed robotic tool use: setup, reward design, training and results.">
+<meta name="author" content="Michał Laufer">
+<link rel="canonical" href="https://michal-laufer.github.io/pickaxe/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Michał Laufer">
+<meta property="og:title" content="PICKAXE — Contact-Rich Humanoid Tool Use on Unitree G1">
+<meta property="og:description" content="A Unitree G1 with Dex3 hands swings a free-body 2 kg pickaxe held by finger contact alone. RL policy trained with PPO in mjlab.">
+<meta property="og:url" content="https://michal-laufer.github.io/pickaxe/">
+<meta property="og:image" content="https://michal-laufer.github.io/pickaxe/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PICKAXE — Contact-Rich Humanoid Tool Use on Unitree G1">
+<meta name="twitter:description" content="A Unitree G1 with Dex3 hands swings a free-body 2 kg pickaxe held by finger contact alone. RL policy trained with PPO in mjlab.">
+<meta name="twitter:image" content="https://michal-laufer.github.io/pickaxe/poster.jpg">
+<meta name="theme-color" content="#111111">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://michal-laufer.github.io/pickaxe/#article",
+  "headline": "PICKAXE — Contact-Rich Humanoid Tool Use on Unitree G1",
+  "url": "https://michal-laufer.github.io/pickaxe/",
+  "image": "https://michal-laufer.github.io/pickaxe/poster.jpg",
+  "dateCreated": "2026-12",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Michał Laufer", "url": "https://michal-laufer.github.io/", "sameAs": ["https://github.com/michal-laufer"] },
+  "isBasedOn": { "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/michal-laufer/g1-pickaxe-tool-use", "programmingLanguage": "Python", "license": "https://www.apache.org/licenses/LICENSE-2.0" },
+  "about": ["Humanoid robotics", "Robotic tool use", "Contact-rich manipulation", "Reinforcement learning", "Unitree G1"],
+  "description": "A Unitree G1 with Dex3 hands swings a free-body 2.0 kg pickaxe in a looped strike cycle retargeted from a keyframe animation. The tool is held by finger contact alone and the policy never observes it. PPO with 4,800 parallel environments in mjlab and a mass curriculum from 0.9 to 2.0 kg; in 1,000 deterministic 10 s evaluation episodes it succeeds 99.7% of the time (98.8% with training perturbations); 99.8% of strikes land pick-first, at a median 9.9 m/s.",
+  "keywords": "PPO, mjlab, MuJoCo Warp, Unitree G1, Dex3, contact-rich tool use, motion retargeting, GMR, asymmetric actor-critic, domain randomization, curriculum learning"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Michał Laufer", "item": "https://michal-laufer.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "PICKAXE", "item": "https://michal-laufer.github.io/pickaxe/" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Kolory i fonty jak na stronie głównej (zakładka Humanoid). */
+  :root {
+    --tlo: #111111;
+    --tekst: #E6E6EC;
+    --akcent: #A04DFF;
+    --linia: rgba(230,230,236,0.15);
+    --szary: rgba(230,230,236,0.72);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--tekst); background: var(--tlo);
+    font-family: "Inter", system-ui, sans-serif; line-height: 1.6;
+    /* kratka jak #kratka na stronie głównej: linia co 24 px, kropka co 4 pola */
+    background-image:
+      radial-gradient(circle, rgba(230,230,236,0.315) 0.75px, transparent 1.25px),
+      linear-gradient(rgba(230,230,236,0.054) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,230,236,0.054) 1px, transparent 1px);
+    background-size: 96px 96px, 24px 24px, 24px 24px;
+    background-position: -0.5px -0.5px, 0 0, 0 0;
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  .srodek { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  .pasek { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 0.9rem; }
+  .pasek a { color: var(--szary); text-decoration: none; border-bottom: 1px solid var(--linia); }
+  .pasek a:hover { color: var(--akcent); border-color: var(--akcent); }
+
+  header { padding: 48px 0 24px; }
+  h1, h2, h3, h4 { font-family: "Space Grotesk", sans-serif; }
+  h1 { color: var(--akcent); font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; margin: 0; font-weight: 700; }
+  h1 .dop { display: block; font-size: 0.5em; margin-top: 8px; color: var(--tekst); font-weight: 500; }
+  .tech { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: rgba(230,230,236,0.6); }
+
+  .scena { margin: 16px 0 4px; }
+  .scena .robot-view { width: 100%; }
+  .podpis { margin: 0; font-size: 0.78rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(230,230,236,0.45); text-align: center; }
+
+  .lead { font-size: 1.25rem; line-height: 1.6; margin: 40px 0 0; max-width: 760px; }
+
+  section { padding: 40px 0 0; }
+  h2 { color: var(--akcent); font-size: 1.5rem; margin: 0 0 14px; font-weight: 700; }
+  section p { margin: 0 0 12px; max-width: 760px; color: rgba(230,230,236,0.85); }
+
+  .kroki { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; counter-reset: k; max-width: 760px; }
+  .kroki li { display: grid; grid-template-columns: 32px 1fr; padding: 10px 0; border-top: 1px solid var(--linia); color: rgba(230,230,236,0.85); }
+  .kroki li:first-child { border-top: 0; }
+  .kroki li::before { counter-increment: k; content: counter(k, decimal-leading-zero); font: 600 0.75rem "Space Grotesk", sans-serif; color: var(--akcent); padding-top: 4px; }
+  .kroki b { color: var(--tekst); font-weight: 600; }
+
+  .fakty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+  .fakty h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 500; color: rgba(230,230,236,0.95); }
+  .fakty h3 .dop { font-weight: 400; color: rgba(230,230,236,0.45); }
+  .fakty ul, .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .fakty li, .lista li { position: relative; padding-left: 16px; font-size: 0.92rem; line-height: 1.55; color: var(--szary); }
+  .fakty li::before, .lista li::before { content: "—"; position: absolute; left: 0; color: var(--akcent); opacity: .5; }
+  .wynik h3, h2 .wyr { color: var(--akcent); }
+  h2 .dop { font-size: 0.6em; font-weight: 400; color: rgba(230,230,236,0.45); margin-left: 8px; }
+
+  .ref { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .ref video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #0B1E5B; border: 1px solid var(--linia); }
+
+  .tagi { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tagi li { font-size: 0.74rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(230,230,236,0.62); border: 1px solid rgba(230,230,236,0.2); padding: 4px 10px; }
+
+  footer { margin: 64px 0 0; padding: 24px 0 48px; border-top: 1px solid var(--linia); font-size: 0.9rem; color: rgba(230,230,236,0.6); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--linia); }
+  footer a:hover { color: var(--akcent); border-color: var(--akcent); }
+
+  @media (max-width: 760px) {
+    .fakty, .ref { grid-template-columns: 1fr; }
+    .lead { font-size: 1.1rem; }
+  }
+</style>
+<!-- three.js dla robot-viewer.js (bez builda, z CDN), tak jak na stronie głównej -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="srodek">
+
+  <nav class="pasek" aria-label="Site">
+    <a href="../">← Michał Laufer</a>
+    <span><a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">Code ↗</a> · <a href="../michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf">CV ↓</a></span>
+  </nav>
+
+  <main>
+    <header>
+      <h1>PICKAXE <span class="dop">Contact-Rich Tool Use on Unitree G1</span></h1>
+      <ul class="tech">
+        <li>Oct–Dec 2026 · Independent project</li>
+        <li>Unitree G1 · Dex3 hands · 2.0 kg pickaxe</li>
+        <li>4,800 parallel envs · PPO · mjlab</li>
+      </ul>
+    </header>
+
+    <figure class="scena">
+      <!-- ruch z symulacji (model_22472) jako animowany GLB; digging.mp4 = zapas bez WebGL -->
+      <div class="robot-view" data-src="../pickaxe.glb" data-poster="poster.jpg" data-fallback="../digging.mp4"></div>
+      <figcaption class="podpis">Final policy, 20 s in simulation · drag to rotate</figcaption>
+    </figure>
+
+    <p class="lead">A Unitree G1 humanoid with Dex3 hands swings a 2 kg pickaxe in a looped strike cycle, holding it with both hands. The pickaxe is a free physical body held by finger contact alone, and the policy never observes it.</p>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Every strike into the ground is an impulse that can knock the pickaxe out of the hands or twist it in the grip. A fixed or welded tool would hide that; here the grip has to survive the contact on its own.</p>
+      <p>The reference animation is not a rigid-tool motion everywhere. Most of the time its two hands sit on one handle axis about as well as the robot's real grip does, but around the strike they do not (95th percentile tilt 43° against the robot's 27° in the right hand), and on the backswing the left hand slides about 25 cm along the handle. So the pickaxe is not tracked against the reference; its behaviour is shaped by task rewards instead.</p>
+    </section>
+
+    <section>
+      <h2>Pipeline</h2>
+      <ol class="kroki">
+        <li><span><b>Keyframe animation</b> of a digging cycle from one of my earlier animation projects (Maya)</span></li>
+        <li><span><b>FBX → BVH</b> in Blender</span></li>
+        <li><span><b>Retargeting to the G1</b> with GMR</span></li>
+        <li><span><b>Reference edits</b>: legs, arms, torso, smoothing and retiming, then scripted fixes (impact pose, strike direction, right foot, pelvis)</span></li>
+        <li><span><b>One 106-frame cycle</b> (2.12 s at 50 Hz), played in a loop</span></li>
+        <li><span><b>PPO in mjlab / MuJoCo Warp</b>, 4,800 parallel environments on one laptop GPU</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <ol class="kroki">
+        <li><span><b>Grip and a physical pickaxe.</b> The Dex3 finger pose is found by optimization so that every finger segment touches the handle without penetration. The handle is oval, with torsional friction against rolling; it still turns in the grip (58° / 84° in the left / right hand over 10 s). The pickaxe is a free body, not an object attached to the hands.</span></li>
+        <li><span><b>Rewards that describe the task, not only the pose.</b> Pick-first strikes (not the handle), strike speed, swing height, a stable grip without slip, and closing the loop.</span></li>
+        <li><span><b>Smooth, looped motion.</b> Tremor and oscillation penalties, a low-pass action filter and loop-closure rewards that bring the robot and the pickaxe back to the start pose every cycle.</span></li>
+        <li><span><b>Mass curriculum with an automatic stop.</b> The pickaxe gets heavier every round (0.9 → 2.0 kg); a round stops on a fall or excessive tremor. Measurements traced handle-first strikes to the pickaxe slipping in the right hand, which led to the grip-stability reward.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Technical details</h2>
+      <div class="fakty">
+        <div>
+          <h3>Setup</h3>
+          <ul>
+            <li>Motion-tracking policy: 160-D obs → 29-D joint position targets at 50 Hz (200 Hz physics), low-pass action filter, MLP 512-256-128</li>
+            <li>PPO with 4,800 parallel environments</li>
+            <li>Asymmetric actor-critic: the critic (301-D) also sees privileged body poses and the pickaxe state; the actor never sees the tool</li>
+            <li>Pickaxe as a free body (2.0 kg) held by contact alone; 14 Dex3 finger joints locked in the grasp pose, outside the policy</li>
+            <li>Domain randomization: pushes ±0.25 m/s, encoder bias ±0.01 rad, CoM offset, foot friction 0.3–1.2, pickaxe friction 0.3–1.6 (effectively 1.0–1.6)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Reward design</h3>
+          <ul>
+            <li>99-term reward: motion tracking plus task terms for strike quality (pick-first contact, strike speed, swing apex), grip stability (no slip or twist of the tool in the hands), smoothness (tremor and oscillation penalties) and loop closure</li>
+            <li>Strikes detected with a contact sensor on the pick and rewarded once per main strike; no reward if the handle touched the ground first</li>
+            <li>Terms added iteratively from failure analysis of rollouts</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engineering</h3>
+          <ul>
+            <li>Diagnosed NaN failures of the Newton solver on palm-handle contacts; switched to the CG solver</li>
+            <li>Tuned contact and constraint buffers to fit 4,800 environments in 8 GB of GPU memory</li>
+            <li>Resuming with a new critic: critic-only warm-up and restored actor optimizer state; without them episode length collapsed from 464 to ~25 steps</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Training</h3>
+          <ul>
+            <li>22.5k PPO iterations (~2.6B environment steps), ~88 h on a single laptop GPU (RTX 4060, 8 GB)</li>
+            <li>Staged: tracking-only pretraining → tool and strike rewards → smooth looped motion → mass curriculum</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Results <span class="dop">1,000 deterministic episodes of 10 s, 2.0 kg</span></h2>
+      <ul class="lista">
+        <li>Success (10 s without termination or fall, tool never lost): 99.7% nominal, 98.8% with training perturbations (pushes, observation noise); 99.5% / 98.6% over three evaluation seeds</li>
+        <li>Falls: none nominal, 3 of 1,000 with perturbations; the tool was lost in 0 of 2,000 episodes</li>
+        <li>One strike per swing, 99.8% pick-first; handle ~2° off the swing plane at impact</li>
+        <li>Pick speed at impact: median 9.9 m/s (5th–95th percentile 9.1–10.8), over all strikes</li>
+        <li>Never trained for: 10 ms action delay 98.2%, 20 ms 50.5%; PD gains ±20% 46–51%; 2.6 kg pickaxe 78%; 2× pushes 96%</li>
+        <li>Pickaxe mass raised from 0.715 kg (October) to 2.0 kg</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <ul class="lista">
+        <li>Simulation only, no hardware deployment</li>
+        <li>Fingers locked in the grasp pose: a passive grip, not dexterous manipulation</li>
+        <li>Evaluated from the training start frame only; earlier checkpoints were scored from random start frames with mass randomization, so their numbers are not directly comparable</li>
+        <li>Swing apex below the reference (pickaxe centre ~1.3 m vs. 1.4 m target); the left hand does not slide along the handle as in the reference</li>
+        <li>Feet, the next fix: the left foot steps at the start instead of keeping the animation's toe stance, and the right foot slides ~20 cm over 10 s</li>
+        <li>Sensitive to the motor model: ±20% PD gains or 20 ms of delay halve the success rate; neither was randomized in training</li>
+        <li>One training seed (~88 h per run)</li>
+        <li>Flat rigid ground, no soil interaction</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Reference</h2>
+      <div class="ref">
+        <video src="../pickaxe_animation_from_portfolio_reference.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <p>The reference motion is a keyframe animation from one of my earlier animation projects, not motion capture. The robot does not copy it one to one: around the strike the animated hands do not stay on one rigid handle, so the policy keeps the timing and body motion while the task rewards decide how the pickaxe actually moves.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Code and method</h2>
+      <p>The task, rewards, evaluation scripts, raw evaluation results and a decision log of every run, including failed attempts and reverts, are on <a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">GitHub</a>. The reference animation and the trained weights are not published.</p>
+      <p>I built it with an AI coding assistant (Claude Code). It wrote most of the code and ran the measurements I asked for; the task design, the motion judgment and the accept-or-revert call on every run were mine.</p>
+    </section>
+
+    <section>
+      <h2>Stack</h2>
+      <ul class="tagi">
+        <li>PPO</li><li>mjlab</li><li>MuJoCo Warp</li><li>Unitree G1</li><li>Dex3</li><li>Contact-Rich Tool Use</li><li>Motion Retargeting (GMR)</li><li>Asymmetric Actor-Critic</li><li>Domain Randomization</li><li>Curriculum Learning</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Michał Laufer</span>
+    <span><a href="../">All projects</a> · <a href="mailto:mlaufer04@gmail.com">mlaufer04@gmail.com</a></span>
+  </footer>
+
+</div>
+<script type="module" src="../robot-viewer.js"></script>
+</body>
+</html>

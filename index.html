@@ -1081,7 +1081,7 @@
     </article>
 
     <!-- PROJEKT 2: KILOF + kości na kresce -->
-    <article class="warstwa" id="pickaxe">
+    <article class="warstwa" id="pickaxe" data-strona="pickaxe/">
       <div class="lewa">
         <h3 class="nazwa">PICKAXE <span class="nazwa-dop" data-zh="— Unitree G1 上的高接触工具使用">— Contact-Rich Tool Use on Unitree G1</span></h3>
         <ul class="tech"><li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li><li data-zh="Unitree G1 · Dex3 灵巧手 · 2.0 kg 镐">Unitree G1 · Dex3 hands · 2.0 kg pickaxe</li><li class="data" data-zh="4,800 个并行环境 · PPO · mjlab">4,800 parallel envs · PPO · mjlab</li></ul>
@@ -1091,94 +1091,13 @@
         <!-- ruch z symulacji jako animowany GLB (robot-viewer.js); digging.mp4 = zapas bez WebGL -->
         <div class="okno okno-3d"><div class="robot-view" data-src="pickaxe.glb" data-fallback="digging.mp4" data-controlled></div></div>
       </div>
-      <!-- LINKI pod filmem w rozwinięciu: pełny opis na osobnej stronie -->
-      <template class="linki">
-        <a class="r-link" href="pickaxe/">Full write-up →</a>
-        <a class="r-link" href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">Code on GitHub ↗</a>
-      </template>
       <div class="prawa">
         <p class="opis" data-zh="Unitree G1 双手挥动一把 2 kg 的自由刚体镐，循环挥击。">A Unitree G1 swings a free-body 2 kg pickaxe in a looped strike cycle.</p>
-        <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
+        <div class="zajawka" role="button" tabindex="0" aria-label="Open the project page">
           <p><span data-zh="镐是一个自由刚体，只靠手指接触握住，策略完全看不到它——每一次砸向地面都是一次可能把它从手中震飞的冲击。在 1,000 个标准评估回合中，机器人从未摔倒，99.7% 的回合完整运行 10 秒且镐始终在手中。">The pickaxe is a free body held by finger contact alone, and the policy never sees it — every strike is an impulse that can knock it out of the hands. Across 1,000 nominal evaluation episodes it never falls and 99.7% run the full 10 s with the tool in hand.</span></p>
           <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
-      <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
-      <template class="szczegoly">
-        <div class="r-lancuch"><span>PPO</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Contact-Rich Tool Use</span> <span>Motion Retargeting</span> <span>Asymmetric Actor-Critic</span> <span>Domain Randomization</span> <span>Curriculum Learning</span></div>
-        <div class="r-dwa">
-          <figure class="r-ref">
-            <!-- "?" siedzi w .ref-kadr razem z filmem, więc zawsze trafia w jego prawy górny róg -->
-            <div class="ref-kadr">
-              <div class="okno-ref"><video src="pickaxe_animation_from_portfolio_reference.mp4" data-maly="pickaxe_animation_from_portfolio_reference_mobile.mp4" autoplay muted loop playsinline></video></div>
-              <!-- "?" prowadzi do projektu animacyjnego, z którego wzięta jest referencja -->
-              <button class="pytanie-ref do-projektu" type="button" data-cel="#terror" aria-label="Where this reference comes from">?<span class="dymek">The reference comes from one of my earlier animation projects — click to open it.</span></button>
-            </div>
-          </figure>
-          <div class="r-fakty">
-
-            <div class="fakt"><div><h4>Setup</h4>
-              <ul>
-                <li>Reference: a keyframe animation from one of my earlier projects (Maya → BVH), retargeted to the G1 with GMR; one 106-frame cycle (2.12 s at 50 Hz), played in a loop</li>
-                <li>Motion-tracking policy: 160-D obs → 29-D joint position targets at 50 Hz (200 Hz physics), low-pass action filter, MLP 512-256-128</li>
-                <li>PPO with 4,800 parallel environments</li>
-                <li>Asymmetric actor-critic: the critic (301-D) also sees privileged body poses and the pickaxe state; the actor never sees the tool</li>
-                <li>Pickaxe as a free body (2.0 kg) held by contact alone: Dex3 fingers locked in a grasp pose found by optimization, oval handle with torsional friction against rolling (it still turns in the grip)</li>
-                <li>Domain randomization: pushes ±0.25 m/s, encoder bias ±0.01 rad, CoM offset, foot friction 0.3–1.2, pickaxe friction 0.3–1.6 (effectively 1.0–1.6)</li>
-              </ul>
-            </div></div>
-
-            <div class="fakt"><div><h4>Reward design</h4>
-              <ul>
-                <li>99-term reward: motion tracking plus task terms for strike quality (pick-first contact, strike speed, swing apex), grip stability (no slip or twist of the tool in the hands), smoothness (tremor and oscillation penalties) and loop closure (robot and tool return to the start pose every cycle)</li>
-                <li>Strikes detected with a contact sensor on the pick and rewarded once per main strike; no reward if the handle touched the ground first</li>
-                <li>Terms added iteratively from failure analysis of rollouts</li>
-              </ul>
-            </div></div>
-
-            <div class="fakt"><div><h4>Engineering</h4>
-              <ul>
-                <li>Diagnosed NaN failures of the Newton solver on palm-handle contacts; switched to the CG solver</li>
-                <li>Tuned contact and constraint buffers to fit 4,800 environments in 8 GB of GPU memory</li>
-                <li>Resuming with a new critic: critic-only warm-up and restored actor optimizer state; without them episode length collapsed from 464 to ~25 steps</li>
-              </ul>
-            </div></div>
-
-            <div class="fakt"><div><h4>Training</h4>
-              <ul>
-                <li>22.5k PPO iterations (~2.6B environment steps), ~88 h on a single laptop GPU (RTX 4060, 8 GB)</li>
-                <li>Staged: tracking-only pretraining → tool and strike rewards → smooth looped motion → mass curriculum</li>
-                <li>Mass curriculum: pickaxe heavier every round, 0.9 → 2.0 kg, with an automatic stop on falls or tremor</li>
-              </ul>
-            </div></div>
-
-            <div class="fakt wynik"><div><h4>Results <span class="dop">1,000 deterministic episodes of 10 s, 2.0 kg</span></h4>
-              <ul>
-                <li>Success (10 s without termination or fall, tool never lost): 99.7% nominal, 98.8% with training perturbations (pushes, observation noise); 99.5% / 98.6% over three evaluation seeds</li>
-                <li>Falls: none nominal, 3 of 1,000 with perturbations; the tool was lost in 0 of 2,000 episodes</li>
-                <li>One strike per swing, 99.8% pick-first; handle ~2° off the swing plane at impact</li>
-                <li>Pick speed at impact: median 9.9 m/s (5th–95th percentile 9.1–10.8), over all strikes</li>
-                <li>Never trained for: 10 ms action delay 98.2%, 20 ms 50.5%; PD gains ±20% 46–51%; 2.6 kg pickaxe 78%; 2× pushes 96%</li>
-                <li>Pickaxe mass raised from 0.715 kg (October) to 2.0 kg</li>
-              </ul>
-            </div></div>
-
-            <div class="fakt"><div><h4>Limitations</h4>
-              <ul>
-                <li>Simulation only, no hardware deployment</li>
-                <li>Fingers locked in the grasp pose: a passive grip, not dexterous manipulation</li>
-                <li>Evaluated from the training start frame only; earlier checkpoints were scored from random start frames with mass randomization, so their numbers are not directly comparable</li>
-                <li>Swing apex below the reference (pickaxe centre ~1.3 m vs. 1.4 m target); the left hand does not slide along the handle as in the reference</li>
-                <li>Feet, the next fix: the left foot steps at the start instead of keeping the animation's toe stance, and the right foot slides ~20 cm over 10 s</li>
-                <li>Sensitive to the motor model: ±20% PD gains or 20 ms of delay halve the success rate; neither was randomized in training</li>
-                <li>One training seed (~88 h per run)</li>
-                <li>Flat rigid ground, no soil interaction</li>
-              </ul>
-            </div></div>
-
-          </div>
-        </div>
-      </template>
     </article>
 
     <!-- PROJEKT 3: CEGŁY -->
@@ -2041,12 +1960,14 @@
 
   document.querySelectorAll(".warstwa").forEach(warstwa => {
     /* klik w dowolne miejsce projektu – film, tytuł, opis, zajawka */
+    /* projekt z osobną stroną (data-strona) prowadzi wprost do niej, bez rozwinięcia */
+    const idz = () => warstwa.dataset.strona ? (location.href = warstwa.dataset.strona) : otworz(warstwa);
     warstwa.addEventListener("click", e => {
       if (e.target.closest("a")) return;              // linki działają normalnie
-      otworz(warstwa);
+      idz();
     });
     const z = warstwa.querySelector(".zajawka");
-    if (z) z.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); otworz(warstwa); } });
+    if (z) z.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); idz(); } });
   });
   rZamknij.addEventListener("click", zamknij);
   /* klik w tło (boki, góra, dół) też zamyka – treść i film nie reagują */

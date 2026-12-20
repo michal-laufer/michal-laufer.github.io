@@ -1,13 +1,14 @@
 # Michał Laufer
 
-> Humanoid robotics and motion data. I take a phone recording of a person doing physical work and turn it into a reinforcement-learning policy that performs the same task on a Unitree G1 in simulation. Background in 3D character animation and motion capture; currently a Junior Motion Capture Editor at Bones Studio.
+> Humanoid robotics and motion data. Each project starts from a different source of human motion (a phone recording of physical work, a keyframe animation from my animation projects) and ends as a reinforcement-learning policy that performs the same task on a Unitree G1 in simulation. Background in 3D character animation and motion capture; currently a Junior Motion Capture Editor at Bones Studio.
 
 Site: https://michal-laufer.github.io/
 Contact: mlaufer04@gmail.com
+GitHub: https://github.com/michal-laufer
 Location: Poland
 Languages: English, Polish
 
-This file is a plain-text summary of the portfolio site for AI assistants and crawlers. The site itself is a single HTML page with three tabs (Experience, Humanoid Robot Locomotion, 3D Animation); detailed project write-ups live inside `<template>` elements that open on click, so this file restates them in full.
+This file is a plain-text summary of the portfolio site for AI assistants and crawlers. The site is a main HTML page with three tabs, plus a separate write-up page for PICKAXE (https://michal-laufer.github.io/pickaxe/) (Experience, Humanoid Robot Locomotion, 3D Animation); detailed project write-ups live inside `<template>` elements that open on click, so this file restates them in full.
 
 ## Focus
 
@@ -15,7 +16,7 @@ My background in 3D animation is a working foundation in body mechanics, skeleta
 
 The interesting part of humanoid work, for me, is not walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion holds.
 
-Note: all three robotics projects are still in development; videos and descriptions on the site do not reflect a final version. All results below are in simulation, with no hardware deployment.
+Note: PICKAXE is finished, with code, evaluation results and a decision log at https://github.com/michal-laufer/g1-pickaxe-tool-use. LADDER and BRICKS are still in development; their videos and descriptions do not reflect a final version. All results below are in simulation, with no hardware deployment.
 
 ## Humanoid robotics projects
 

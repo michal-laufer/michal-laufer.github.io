@@ -8,7 +8,7 @@
 <!-- ===== DLA WYSZUKIWAREK I MODELI AI =====
      Jeśli adres strony będzie inny niż michal-laufer.github.io,
      podmień go w: link canonical, og:url, og:image i w JSON-LD poniżej. -->
-<meta name="description" content="Michał Laufer — humanoid robotics and motion data. I turn phone recordings of human physical work into reinforcement-learning policies for a Unitree G1 in simulation: ladder loco-manipulation, contact-rich pickaxe tool use and two-handed brick carrying. Background in 3D animation and motion capture.">
+<meta name="description" content="Michał Laufer — humanoid robotics and motion data. Each project starts from a different source of human motion, such as a phone recording or a keyframe animation, and ends as a reinforcement-learning policy for a Unitree G1 in simulation: ladder loco-manipulation, contact-rich pickaxe tool use and two-handed brick carrying. Background in 3D animation and motion capture.">
 <meta name="author" content="Michał Laufer">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://michal-laufer.github.io/">
@@ -354,8 +354,13 @@
   .jez:hover { color: var(--tekst); }
   .jez.wybrany { color: var(--cyjan); }
   .jez-sep { font-size: 0.86rem; color: rgba(230,230,236,0.25); }
+  .kontakt-gh { margin: 14px 0 0; font-size: 0.95rem; }
+  .kontakt-gh a { color: rgba(230,230,236,0.72); text-decoration: none; border-bottom: 1px solid rgba(230,230,236,0.25); }
+  .kontakt-gh a:hover { color: var(--cyjan); border-color: var(--cyjan); }
   #btn-cv { color: var(--cyjan); border-color: color-mix(in srgb, var(--cyjan) 45%, transparent); }
   #btn-cv:hover { background: var(--cyjan); color: var(--tlo); border-color: var(--cyjan); }
+  /* na bardzo wąskich ekranach pasek się nie mieści; GitHub zostaje w kontakcie */
+  @media (max-width: 480px) { #btn-github { display: none; } }
   @media (max-width: 700px) {
     .pasek-gora { top: 14px; right: 14px; gap: 9px; }
     .gorny, .jezyki { height: 38px; }
@@ -898,6 +903,8 @@
     <button class="jez" type="button" data-jezyk="zh" aria-pressed="false">中文</button>
   </div>
   <span class="przegroda" aria-hidden="true"></span>
+  <a class="gorny" id="btn-github" href="https://github.com/michal-laufer" target="_blank" rel="noopener">GitHub ↗</a>
+  <span class="przegroda" aria-hidden="true"></span>
   <!-- CV: żeby podmienić, wrzuć nowy PDF pod tą samą nazwą obok index.html -->
   <a class="gorny" id="btn-cv" href="michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf">CV ↓</a>
 </div>
@@ -998,8 +1005,8 @@
       <li class="program"><img src="python_logo.png" alt="Python" width="42" height="42">Python</li>
       <li class="program"><img src="mjlab_logo.png" alt="mjlab" width="42" height="42">mjlab · MuJoCo Warp</li>
     </ul>
-    <p id="wstep-opis">I take a phone recording of a person doing physical work and turn it into a policy that performs the same task on a Unitree G1 in simulation. The interesting part is not the walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion <span style="white-space:nowrap"><span class="podskok">holds</span>.</span></p>
-    <p class="zastrzezenie" data-zh="这三个项目仍在开发中——视频与描述并不代表最终版本。">All three projects are still in development — the videos and descriptions do not reflect the final version.</p>
+    <p id="wstep-opis">Each project starts from a different source of human motion — a phone recording of physical work, a keyframe animation from my animation projects — and ends as a policy that performs the same task on a Unitree G1 in simulation. The interesting part is not the walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion <span style="white-space:nowrap"><span class="podskok">holds</span>.</span></p>
+    <p class="zastrzezenie" data-zh="PICKAXE 已完成，代码与评估已在 GitHub 公开；LADDER 和 BRICKS 仍在开发中——其视频与描述并不代表最终版本。">PICKAXE is finished, with its code and evaluation on GitHub. LADDER and BRICKS are still in development — their videos and descriptions do not reflect the final version.</p>
   </section>
 <section class="galeria" id="projects">
   <div class="przyklejone">
@@ -1423,6 +1430,7 @@
       mlaufer04@gmail.com
       <span class="mail-info" id="mailInfo" aria-hidden="true">Copied!</span>
     </button>
+    <p class="kontakt-gh"><a href="https://github.com/michal-laufer" target="_blank" rel="noopener">github.com/michal-laufer ↗</a></p>
   </div>
 </section>
 </main>
@@ -1799,7 +1807,7 @@
   /* ===== JĘZYK: EN / 中文 — przetłumaczona część zakładki Humanoid ===== */
   let jezyk = "en";
   /* akapit ze skaczącym słowem trzymamy osobno, bo to HTML, a nie sam tekst */
-  const WSTEP_ZH = '我把一段用手机拍下的人类体力劳动录像，转化为能在仿真中让 Unitree G1 完成同一任务的策略。'
+  const WSTEP_ZH = '每个项目都从不同来源的人体动作出发——一段用手机拍下的体力劳动录像，或我动画项目中的一段关键帧动画——最终变成能在仿真中让 Unitree G1 完成同一任务的策略。'
     + '有意思的部分并不是行走，而是身体在搬运、挥动或放置物体时所做的一切——'
     + '在这些时刻，接触决定了动作能否<span style="white-space:nowrap"><span class="podskok">成立</span>。</span>';
   const wstepOpis = document.getElementById("wstep-opis");

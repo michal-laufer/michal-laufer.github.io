@@ -140,7 +140,7 @@
 <div class="srodek">
 
   <nav class="pasek" aria-label="Site">
-    <a href="../">← Michał Laufer</a>
+    <a class="wroc" href="../#pickaxe">← Michał Laufer</a>
     <span><a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">Code ↗</a> · <a href="../michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf">CV ↓</a></span>
   </nav>
 
@@ -279,10 +279,23 @@
 
   <footer>
     <span>© 2026 Michał Laufer</span>
-    <span><a href="../">All projects</a> · <a href="mailto:mlaufer04@gmail.com">mlaufer04@gmail.com</a></span>
+    <span><a class="wroc" href="../#pickaxe">All projects</a> · <a href="mailto:mlaufer04@gmail.com">mlaufer04@gmail.com</a></span>
   </footer>
 
 </div>
 <script type="module" src="../robot-viewer.js"></script>
+<script>
+  /* Powrót na stronę główną: jeśli przyszliśmy z niej, cofamy się w historii, więc
+     przeglądarka wraca na tę samą wysokość. Wejście z zewnątrz: link do sekcji #pickaxe. */
+  document.querySelectorAll("a.wroc").forEach(a => a.addEventListener("click", e => {
+    try {
+      const r = new URL(document.referrer);
+      if (r.origin === location.origin && r.pathname === "/" && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch {}
+  }));
+</script>
 </body>
 </html>

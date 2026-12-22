@@ -371,9 +371,11 @@
   }
 
   /* ===== WERSJA CHIŃSKA: inny krój i luźniejszy wiersz ===== */
+  body.chinski { font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
   body.chinski .opis, body.chinski .zajawka, body.chinski .wstep p,
-  body.chinski .tech, body.chinski .nazwa-dop, body.chinski .r-opis {
-    font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  body.chinski .tech, body.chinski .nazwa-dop, body.chinski .r-opis,
+  body.chinski .zadania li, body.chinski .omnie-tekst p, body.chinski .r-fakty p,
+  body.chinski .r-fakty ul li, body.chinski .r-rozwoje p {
     line-height: 1.8; letter-spacing: .01em;
   }
 
@@ -515,7 +517,7 @@
     background: rgba(230,230,236,0.4); pointer-events: none;
   }
 
-  /* ===== KOŚCI pod filmem 2, zgarniane przez kreskę filmu 3 ===== */
+  /* ===== KOŚCI przy dolnej krawędzi projektu 2, zgarniane przez kreskę filmu 3 ===== */
   .kosci-na-linii {
     position: absolute; left: 0; right: 0; height: 0; top: 100%;
     display: flex; justify-content: center; align-items: flex-end; gap: 24px;
@@ -896,10 +898,10 @@
 
 <!-- ===== PASEK W PRAWYM GÓRNYM ROGU ===== -->
 <div class="pasek-gora" id="pasekGora">
-  <button class="gorny" id="btn-about" type="button" aria-haspopup="dialog">About me</button>
+  <button class="gorny" id="btn-about" type="button" aria-haspopup="dialog" data-zh="关于我">About me</button>
   <span class="przegroda" aria-hidden="true"></span>
   <div class="jezyki" role="group" aria-label="Language">
-    <!-- JĘZYK: na razie sam przełącznik, bez tłumaczenia treści -->
+    <!-- JĘZYK: teksty chińskie w atrybutach data-zh; wybór zapamiętany (localStorage "jezyk"), wspólny z /pickaxe/ -->
     <button class="jez wybrany" type="button" data-jezyk="en" aria-pressed="true">EN</button>
     <span class="jez-sep" aria-hidden="true">/</span>
     <button class="jez" type="button" data-jezyk="zh" aria-pressed="false">中文</button>
@@ -908,7 +910,7 @@
   <a class="gorny" id="btn-github" href="https://github.com/michal-laufer" target="_blank" rel="noopener">GitHub ↗</a>
   <span class="przegroda" aria-hidden="true"></span>
   <!-- CV: żeby podmienić, wrzuć nowy PDF pod tą samą nazwą obok index.html -->
-  <a class="gorny" id="btn-cv" href="michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf">CV ↓</a>
+  <a class="gorny" id="btn-cv" href="michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf" data-zh="简历 ↓">CV ↓</a>
 </div>
 
 <!-- ===== ABOUT ME ===== -->
@@ -917,8 +919,8 @@
     <!-- ZDJĘCIE: wrzuć plik ML_prof.png obok index.html (kadr pionowy, ok. 4:5) -->
     <figure class="portret"><img src="ML_prof.png" alt="Michał Laufer"></figure>
     <div class="omnie-tekst">
-      <h2 id="omnie-tytul">About me</h2>
-      <p>My background in 3D animation is a working foundation in body mechanics, skeletal structures, kinematics and motion representation. I now spend my time with motion data and skeletal datasets, on how human movement can be processed, represented and applied within robotic systems. My interests run through humanoid robotics, motion data pipelines, locomotion, simulation and robot learning — animation-based understanding of movement, with an expanding technical foundation underneath it.</p>
+      <h2 id="omnie-tytul" data-zh="关于我">About me</h2>
+      <p data-zh="我的 3D 动画背景，为我打下了身体力学、骨骼结构、运动学与动作表示方面的扎实基础。现在我主要与动作数据和骨骼数据集打交道，研究人体动作如何在机器人系统中被处理、表示和应用。我的兴趣贯穿人形机器人、动作数据管线、移动（locomotion）、仿真与机器人学习——以动画对动作的理解为根基，其下是不断扩展的技术基础。">My background in 3D animation is a working foundation in body mechanics, skeletal structures, kinematics and motion representation. I now spend my time with motion data and skeletal datasets, on how human movement can be processed, represented and applied within robotic systems. My interests run through humanoid robotics, motion data pipelines, locomotion, simulation and robot learning — animation-based understanding of movement, with an expanding technical foundation underneath it.</p>
     </div>
   </div>
   <button class="omnie-zamknij" id="omnie-zamknij" type="button" aria-label="Close">×</button>
@@ -928,11 +930,11 @@
 <section class="powitanie">
   <div class="srodek">
     <h1>Michał <span class="laufer">Laufer</span></h1>
-    <p>I bring an animator's understanding of movement to humanoid robotics.</p>
+    <p data-zh="我把动画师对动作的理解带入人形机器人领域。">I bring an animator's understanding of movement to humanoid robotics.</p>
     <div class="zakladki" role="tablist" aria-label="Portfolio">
-      <button class="zakladka" role="tab" id="tab-experience" aria-controls="experience" aria-selected="false">Experience</button>
-      <button class="zakladka" role="tab" id="tab-locomotion" aria-controls="locomotion" aria-selected="true">Humanoid Robot Learning</button>
-      <button class="zakladka" role="tab" id="tab-animation" aria-controls="animation" aria-selected="false">3D Animation</button>
+      <button class="zakladka" role="tab" id="tab-experience" aria-controls="experience" aria-selected="false" data-zh="经历">Experience</button>
+      <button class="zakladka" role="tab" id="tab-locomotion" aria-controls="locomotion" aria-selected="true" data-zh="人形机器人学习">Humanoid Robot Learning</button>
+      <button class="zakladka" role="tab" id="tab-animation" aria-controls="animation" aria-selected="false" data-zh="3D 动画">3D Animation</button>
       <span class="krecha" id="krecha"></span>
     </div>
   </div>
@@ -946,52 +948,52 @@
     <ol class="os">
 
       <li class="praca teraz">
-        <h3 class="rola">Junior Motion Capture Editor</h3>
-        <p class="firma">Bones Studio<span class="sep">·</span><span class="tryb">Full-time · Remote</span></p>
-        <p class="okres"><time datetime="2026-03">Mar 2026</time> — Present · 9 mo</p>
+        <h3 class="rola" data-zh="初级动作捕捉编辑">Junior Motion Capture Editor</h3>
+        <p class="firma">Bones Studio<span class="sep">·</span><span class="tryb" data-zh="全职 · 远程">Full-time · Remote</span></p>
+        <p class="okres"><time datetime="2026-03" data-zh="2026 年 3 月">Mar 2026</time> — <span data-zh="至今 · 9 个月">Present · 9 mo</span></p>
         <ul class="zadania">
-          <li>Co-developed an internal tool, shaped by both my own experience and the team's actual needs</li>
-          <li>Wrote scripts to take the load off the most tedious and problematic parts of the pipeline</li>
-          <li>Revived legacy files and their skeletons</li>
-          <li>Handled genuinely difficult sessions built around heavily occluded markers</li>
+          <li data-zh="参与开发一款内部工具，其设计既来自我自己的经验，也来自团队的实际需求">Co-developed an internal tool, shaped by both my own experience and the team's actual needs</li>
+          <li data-zh="编写脚本，分担流程中最繁琐、最棘手的环节">Wrote scripts to take the load off the most tedious and problematic parts of the pipeline</li>
+          <li data-zh="修复并重新启用旧版文件及其骨骼">Revived legacy files and their skeletons</li>
+          <li data-zh="处理以严重遮挡的标记点为主的高难度采集片段">Handled genuinely difficult sessions built around heavily occluded markers</li>
         </ul>
       </li>
 
       <li class="praca">
-        <h3 class="rola">3D Animator</h3>
-        <p class="firma">Motion Buddies<span class="sep">·</span><span class="tryb">Freelance · Remote</span></p>
-        <p class="okres"><time datetime="2024-09">Sep 2024</time> — <time datetime="2026-06">Jun 2026</time> · 1 yr 10 mo</p>
+        <h3 class="rola" data-zh="3D 动画师">3D Animator</h3>
+        <p class="firma">Motion Buddies<span class="sep">·</span><span class="tryb" data-zh="自由职业 · 远程">Freelance · Remote</span></p>
+        <p class="okres"><time datetime="2024-09" data-zh="2024 年 9 月">Sep 2024</time> — <time datetime="2026-06" data-zh="2026 年 6 月">Jun 2026</time> · <span data-zh="1 年 10 个月">1 yr 10 mo</span></p>
         <ul class="zadania">
-          <li>Animated custom MetaHuman characters, focusing on body acting and facial expressiveness</li>
-          <li>Planned scene layouts and camera angles for stronger cinematic storytelling</li>
-          <li>Built animation blockouts for key sequences, setting timing and poses</li>
-          <li>Worked with a second animator to keep shots consistent and smoothly integrated</li>
-          <li>Refined shots on senior animator feedback, raising overall quality</li>
-          <li>Brought my own creative input to character performance and shot feel</li>
+          <li data-zh="为定制的 MetaHuman 角色制作动画，重点在肢体表演与面部表现力">Animated custom MetaHuman characters, focusing on body acting and facial expressiveness</li>
+          <li data-zh="规划场景布局与镜头角度，让叙事更具电影感">Planned scene layouts and camera angles for stronger cinematic storytelling</li>
+          <li data-zh="为关键段落制作 blocking，确定时间节奏与关键姿势">Built animation blockouts for key sequences, setting timing and poses</li>
+          <li data-zh="与另一位动画师配合，保证镜头之间风格一致、衔接顺畅">Worked with a second animator to keep shots consistent and smoothly integrated</li>
+          <li data-zh="根据资深动画师的反馈打磨镜头，提升整体质量">Refined shots on senior animator feedback, raising overall quality</li>
+          <li data-zh="在角色表演与镜头氛围上加入自己的创意">Brought my own creative input to character performance and shot feel</li>
         </ul>
       </li>
 
     </ol>
 
     <!-- ===== EDUKACJA: ten sam blok co stanowisko, tylko uczelnia zamiast firmy ===== -->
-    <h2 class="dzial">Education</h2>
+    <h2 class="dzial" data-zh="教育背景">Education</h2>
     <ol class="os">
 
       <li class="praca teraz">
         <h3 class="rola">Collegium Da Vinci</h3>
-        <p class="firma">Bachelor's degree<span class="sep">·</span><span class="tryb">Game Development</span></p>
-        <p class="okres"><time datetime="2024-10">Oct 2024</time> — <time datetime="2027-06">Jun 2027</time> · Expected</p>
+        <p class="firma"><span data-zh="学士学位">Bachelor's degree</span><span class="sep">·</span><span class="tryb" data-zh="游戏开发">Game Development</span></p>
+        <p class="okres"><time datetime="2024-10" data-zh="2024 年 10 月">Oct 2024</time> — <time datetime="2027-06" data-zh="2027 年 6 月">Jun 2027</time> · <span data-zh="预计">Expected</span></p>
       </li>
 
       <li class="praca">
-        <h3 class="rola">CDV Accelerator</h3>
-        <p class="firma">Startup acceleration programme<span class="sep">·</span><span class="tryb">Collegium Da Vinci · 24 h</span></p>
-        <p class="okres"><time datetime="2025-05">May</time> — <time datetime="2025-06">Jun 2025</time></p>
+        <h3 class="rola" data-zh="CDV 创业加速器">CDV Accelerator</h3>
+        <p class="firma"><span data-zh="创业加速项目">Startup acceleration programme</span><span class="sep">·</span><span class="tryb" data-zh="Collegium Da Vinci · 24 小时">Collegium Da Vinci · 24 h</span></p>
+        <p class="okres"><time datetime="2025-05" data-zh="2025 年 5 月">May</time> — <time datetime="2025-06" data-zh="6 月">Jun 2025</time></p>
         <ul class="zadania">
-          <li>Six weeks of taking a technical project apart as a product: what it is for, which piece of the technology actually carries the value, and what it takes to put it in front of people</li>
-          <li>Product and service design, Business Model Canvas, technological leverage — reading a build for the part that does the work</li>
-          <li>Startup financing, business relations and intellectual property — making a technical case to people who fund work rather than build it</li>
-          <li>Team building, marketing and brand building — getting a result explained clearly enough that someone outside the project can judge it</li>
+          <li data-zh="用六周时间把一个技术项目当作产品来拆解：它为谁服务、真正创造价值的是哪一部分技术，以及要把它交到用户手里需要什么">Six weeks of taking a technical project apart as a product: what it is for, which piece of the technology actually carries the value, and what it takes to put it in front of people</li>
+          <li data-zh="产品与服务设计、商业模式画布、技术杠杆——从一个作品中找出真正起作用的那部分">Product and service design, Business Model Canvas, technological leverage — reading a build for the part that does the work</li>
+          <li data-zh="创业融资、商业关系与知识产权——向出资而不是动手做事的人讲清楚技术方案">Startup financing, business relations and intellectual property — making a technical case to people who fund work rather than build it</li>
+          <li data-zh="团队建设、市场营销与品牌建设——把成果讲得足够清楚，让项目之外的人也能做出判断">Team building, marketing and brand building — getting a result explained clearly enough that someone outside the project can judge it</li>
         </ul>
       </li>
 
@@ -1009,7 +1011,7 @@
     </ul>
     <p class="hasla" data-zh="动作重定向 · 动作跟踪 · 移动操作">Motion Retargeting · Motion Tracking · Loco-Manipulation</p>
     <p id="wstep-opis">Each project starts from a different source of human motion — a phone recording of physical work, a keyframe animation from my animation projects — and ends as a policy that performs the same task on a Unitree G1 in simulation. The interesting part is not the walking — it is everything the body does while carrying, swinging or placing something, where contact decides whether the motion <span style="white-space:nowrap"><span class="podskok">holds</span>.</span></p>
-    <p class="zastrzezenie" data-zh="PICKAXE 已完成，代码与评估已在 GitHub 公开；LADDER 和 BRICKS 仍在开发中——其视频与描述并不代表最终版本。">PICKAXE is finished, with its code and evaluation on GitHub. LADDER and BRICKS are still in development — their videos and descriptions do not reflect the final version.</p>
+    <p class="zastrzezenie" data-zh="本网站仍在建设中——项目、视频和介绍都在持续更新。">This site is a work in progress — projects, videos and descriptions are still being updated.</p>
   </section>
 <section class="galeria" id="projects">
   <div class="przyklejone">
@@ -1033,48 +1035,48 @@
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
-        <div class="r-lancuch"><span>PPO</span> <span>Behavior Cloning</span> <span>Mixture of Experts</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span>Articulated Objects</span> <span>Motion Retargeting</span></div>
+        <div class="r-lancuch"><span>PPO</span> <span data-zh="行为克隆">Behavior Cloning</span> <span data-zh="混合专家">Mixture of Experts</span> <span>mjlab</span> <span>MuJoCo Warp</span> <span>Unitree G1</span> <span>Dex3</span> <span data-zh="铰接物体">Articulated Objects</span> <span data-zh="动作重定向">Motion Retargeting</span></div>
         <div class="r-dwa">
           <figure class="r-ref pion">
             <div class="okno-ref"><video src="ladder_michal_reference_recording.mp4" data-maly="ladder_michal_reference_recording_mobile.mp4" autoplay muted loop playsinline></video></div>
           </figure>
           <div class="r-fakty">
 
-            <div class="fakt"><div><h4>Setup</h4>
+            <div class="fakt"><div><h4 data-zh="设置">Setup</h4>
               <ul>
-                <li>Articulated ladder: hinged rear legs (0–40°) with a coupled platform; unfolds when pushed, folds under gravity when lifted</li>
-                <li>258-D obs (proprioception, motion reference, ladder pose, velocity and hinge angle relative to the robot) → 43-D actions (29 body joints + 14 policy-controlled finger joints) at 50 Hz</li>
-                <li>PPO, 3,328 parallel environments, MLP 512-256-128</li>
-                <li>Assist curriculum (virtual PD force on the ladder) decayed to zero; final policies train without assist</li>
+                <li data-zh="可动梯子：后腿通过铰链连接（0–40°），与平台联动；被推动时展开，被抬起时在重力作用下收起">Articulated ladder: hinged rear legs (0–40°) with a coupled platform; unfolds when pushed, folds under gravity when lifted</li>
+                <li data-zh="258 维观测（本体感知、动作参考，以及梯子相对机器人的位姿、速度和铰链角度）→ 43 维动作（29 个身体关节 + 14 个由策略控制的手指关节），频率 50 Hz">258-D obs (proprioception, motion reference, ladder pose, velocity and hinge angle relative to the robot) → 43-D actions (29 body joints + 14 policy-controlled finger joints) at 50 Hz</li>
+                <li data-zh="PPO，3,328 个并行环境，MLP 512-256-128">PPO, 3,328 parallel environments, MLP 512-256-128</li>
+                <li data-zh="辅助课程（作用在梯子上的虚拟 PD 力）逐步衰减到零；最终策略在没有辅助的情况下训练">Assist curriculum (virtual PD force on the ladder) decayed to zero; final policies train without assist</li>
               </ul>
             </div></div>
 
-            <div class="fakt"><div><h4>Method</h4>
+            <div class="fakt"><div><h4 data-zh="方法">Method</h4>
               <ul>
-                <li>Phase-specific expert policies (walk and carry, climb, descent, closing), each with phase-specific rewards and terminations: foot-tread and hand-ladder contacts, ladder pose and hinge tracking</li>
-                <li>Combined into a time-segmented mixture of four experts, jointly fine-tuned with PPO and a decaying behavior-cloning penalty toward the phase teachers</li>
-                <li>Rollout diagnostics (contact timelines, per-frame deviation from the reference) to locate failure modes, e.g. a foot catching the platform edge</li>
+                <li data-zh="按阶段划分的专家策略（行走与搬运、攀爬、下降、收梯），各自配有阶段专属的奖励和终止条件：脚踩踏板与手扶梯子的接触、梯子位姿与铰链角度跟踪">Phase-specific expert policies (walk and carry, climb, descent, closing), each with phase-specific rewards and terminations: foot-tread and hand-ladder contacts, ladder pose and hinge tracking</li>
+                <li data-zh="组合成按时间分段的四专家混合模型，用 PPO 联合微调，并加入一个逐渐衰减、朝向各阶段教师策略的行为克隆惩罚">Combined into a time-segmented mixture of four experts, jointly fine-tuned with PPO and a decaying behavior-cloning penalty toward the phase teachers</li>
+                <li data-zh="用回合诊断（接触时间线、逐帧相对参考的偏差）定位失败模式，例如脚被平台边缘绊住">Rollout diagnostics (contact timelines, per-frame deviation from the reference) to locate failure modes, e.g. a foot catching the platform edge</li>
               </ul>
             </div></div>
 
-            <div class="fakt"><div><h4>Training</h4>
+            <div class="fakt"><div><h4 data-zh="训练">Training</h4>
               <ul>
-                <li>~99k PPO iterations (~7.7B environment steps), ~189 h on a single laptop GPU</li>
+                <li data-zh="约 9.9 万次 PPO 迭代（约 77 亿环境步），在单块笔记本 GPU 上训练约 189 小时">~99k PPO iterations (~7.7B environment steps), ~189 h on a single laptop GPU</li>
               </ul>
             </div></div>
 
-            <div class="fakt wynik"><div><h4>Results</h4>
+            <div class="fakt wynik"><div><h4 data-zh="结果">Results</h4>
               <ul>
-                <li>39 of 64 deterministic rollouts (61%) complete the full 18 s sequence</li>
+                <li data-zh="64 次确定性回合中有 39 次（61%）完成完整的 18 秒序列">39 of 64 deterministic rollouts (61%) complete the full 18 s sequence</li>
               </ul>
             </div></div>
 
-            <div class="fakt"><div><h4>Limitations</h4>
+            <div class="fakt"><div><h4 data-zh="局限">Limitations</h4>
               <ul>
-                <li>Simulation only</li>
-                <li>Ladder mass 0.6 kg in the final stage</li>
-                <li>Experts are switched by reference time; distillation into a single student policy has not succeeded yet</li>
-                <li>Flat floor, single reference motion</li>
+                <li data-zh="仅限仿真">Simulation only</li>
+                <li data-zh="最终阶段梯子质量为 0.6 kg">Ladder mass 0.6 kg in the final stage</li>
+                <li data-zh="专家按参考时间切换；蒸馏成单一学生策略尚未成功">Experts are switched by reference time; distillation into a single student policy has not succeeded yet</li>
+                <li data-zh="平地，单一参考动作">Flat floor, single reference motion</li>
               </ul>
             </div></div>
 
@@ -1121,24 +1123,24 @@
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
-        <div class="r-lancuch"><span>GVHMR</span> <span>GMR</span> <span>SMPL-X</span> <span>Inverse Kinematics</span> <span>Unitree G1</span> <span>Dex3</span> <span>mjlab</span></div>
+        <div class="r-lancuch"><span>GVHMR</span> <span>GMR</span> <span>SMPL-X</span> <span data-zh="逆运动学">Inverse Kinematics</span> <span>Unitree G1</span> <span>Dex3</span> <span>mjlab</span></div>
         <div class="r-dwa">
           <figure class="r-ref pion">
             <div class="okno-ref"><video src="bricks_michal_reference_recording.mp4" data-maly="bricks_michal_reference_recording_mobile.mp4" autoplay muted loop playsinline></video></div>
-            <figcaption>Kinematic reference, not a trained policy</figcaption>
+            <figcaption data-zh="运动学参考，不是训练好的策略">Kinematic reference, not a trained policy</figcaption>
           </figure>
           <div class="r-fakty">
 
-            <div class="fakt"><div><h4>Pipeline</h4>
+            <div class="fakt"><div><h4 data-zh="流程">Pipeline</h4>
               <ul>
-                <li>Monocular video → SMPL-X human motion (GVHMR) → G1 retargeting (GMR)</li>
-                <li>Top grasp per hand; brick trajectories with minimum-jerk profiles; waist and arm IK fitting the hands to the object path</li>
+                <li data-zh="单目视频 → SMPL-X 人体动作（GVHMR）→ G1 重定向（GMR）">Monocular video → SMPL-X human motion (GVHMR) → G1 retargeting (GMR)</li>
+                <li data-zh="每只手从上方抓握；砖块轨迹采用最小加加速度（minimum-jerk）曲线；腰部和手臂 IK 让双手贴合物体的路径">Top grasp per hand; brick trajectories with minimum-jerk profiles; waist and arm IK fitting the hands to the object path</li>
               </ul>
             </div></div>
 
-            <div class="fakt wynik"><div><h4>Next</h4>
+            <div class="fakt wynik"><div><h4 data-zh="下一步">Next</h4>
               <ul>
-                <li>Physics-based RL training in mjlab</li>
+                <li data-zh="在 mjlab 中进行基于物理的强化学习训练">Physics-based RL training in mjlab</li>
               </ul>
             </div></div>
 
@@ -1169,7 +1171,7 @@
       <li class="program"><img src="maya_logo.png" alt="Maya" width="42" height="42">Maya</li>
       <li class="program"><img src="motionbuilder_logo.png" alt="MotionBuilder" width="42" height="42">MotionBuilder</li>
     </ul>
-    <p>I'm still working things out, and most of it happens inside the arc of a movement: where the weight sits along it, what the silhouette is doing while it travels. That's where character animation either holds together or starts to fall apart.</p>
+    <p data-zh="我仍在不断摸索，而大部分摸索都发生在一个动作的弧线之中：重心沿着弧线落在哪里，轮廓在运动过程中如何变化。角色动画是成立还是开始崩塌，就取决于这里。">I'm still working things out, and most of it happens inside the arc of a movement: where the weight sits along it, what the silhouette is doing while it travels. That's where character animation either holds together or starts to fall apart.</p>
   </section>
 
   <section class="galeria" id="animation-projects">
@@ -1179,16 +1181,16 @@
     <article class="warstwa" id="reunion">
       <div class="lewa">
         <h3 class="nazwa">REUNION <span class="nazwa-dop">– LUMIS ENTERTAINMENT</span></h3>
-        <ul class="tech"><li>Fan Film</li><li class="data">Autodesk Maya</li></ul>
+        <ul class="tech"><li data-zh="同人短片">Fan Film</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=5bAEeWfuuTE – wstaw plik .mp4 w src -->
         <div class="okno"><video preload="none" src="video_REUNION.mp4" data-maly="video_REUNION_mobile.mp4" data-youtube="5bAEeWfuuTE" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Fan film in the style of Arcane — stylized, not realistic motion.</p>
+        <p class="opis" data-zh="Arcane 风格的同人短片——风格化而非写实的动作。">Fan film in the style of Arcane — stylized, not realistic motion.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>I built the base pass another animator worked on top of. That changes how you animate: keys have to be readable by someone else, timing has to be committed rather than vague, and the scene has to be clean enough to hand over without a conversation attached to every shot.</span></p>
+          <p><span data-zh="我负责打底的基础动画，另一位动画师在此基础上继续制作。这会改变你做动画的方式：关键帧必须让别人看得懂，时间节奏必须明确而不能含糊，场景也必须足够干净，交接时不需要为每个镜头额外解释一番。">I built the base pass another animator worked on top of. That changes how you animate: keys have to be readable by someone else, timing has to be committed rather than vague, and the scene has to be clean enough to hand over without a conversation attached to every shot.</span></p>
           <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
@@ -1196,15 +1198,15 @@
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h4>Animating for someone else to continue</h4>
-            <p>My pass set the foundation: poses, timing and the structure of the shot. Work that another animator picks up has to be unambiguous — committed keys instead of soft approximations, a clean curve set, consistent naming. The goal was a handover where the next person adds polish instead of first reverse-engineering what I meant.</p>
+            <h4 data-zh="为他人接手而做动画">Animating for someone else to continue</h4>
+            <p data-zh="我的这一版奠定了基础：姿势、时间节奏和镜头结构。交给另一位动画师接手的工作必须毫不含糊——用确定的关键帧而不是模糊的近似，干净的曲线，一致的命名。目标是交接之后，下一个人直接打磨，而不必先去反推我原本的意图。">My pass set the foundation: poses, timing and the structure of the shot. Work that another animator picks up has to be unambiguous — committed keys instead of soft approximations, a clean curve set, consistent naming. The goal was a handover where the next person adds polish instead of first reverse-engineering what I meant.</p>
           </div>
           <div>
-            <h4>Precision through feedback</h4>
-            <p>The frame-by-frame polish came out of a feedback loop rather than a single pass. Notes from the team sent shots back repeatedly, and each round narrowed in on smaller details — a contact frame, an overlap that fired too early, an eye line arriving a beat late. That rhythm of critique and revision is what taught me to look at my own work the way a reviewer does.</p>
+            <h4 data-zh="在反馈中求精确">Precision through feedback</h4>
+            <p data-zh="逐帧的打磨来自反复的反馈循环，而不是一次完成。团队的意见一次次把镜头退回，每一轮都聚焦到更小的细节——一个接触帧、一个启动过早的跟随动作、一个晚了半拍到位的视线。正是这种批评与修改的节奏，让我学会像审阅者一样看待自己的作品。">The frame-by-frame polish came out of a feedback loop rather than a single pass. Notes from the team sent shots back repeatedly, and each round narrowed in on smaller details — a contact frame, an overlap that fired too early, an eye line arriving a beat late. That rhythm of critique and revision is what taught me to look at my own work the way a reviewer does.</p>
           </div>
         </div>
-        <p class="r-notka">Independent fan film, not affiliated with or endorsed by Riot Games or Netflix.</p>
+        <p class="r-notka" data-zh="独立同人作品，与 Riot Games 或 Netflix 无关，也未获其认可。">Independent fan film, not affiliated with or endorsed by Riot Games or Netflix.</p>
       </template>
     </article>
 
@@ -1212,16 +1214,16 @@
     <article class="warstwa" id="freszaki">
       <div class="lewa">
         <h3 class="nazwa">FRESZAKI <span class="nazwa-dop">– KAUFLAND</span></h3>
-        <ul class="tech"><li>Television advertisement</li><li class="data">Autodesk Maya</li></ul>
+        <ul class="tech"><li data-zh="电视广告">Television advertisement</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=ysJ-IEKDPAI – wstaw plik .mp4 w src -->
         <div class="okno"><video preload="none" src="ad_Kaufland.mp4" data-maly="ad_Kaufland_mobile.mp4" data-youtube="ysJ-IEKDPAI" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">TV campaign for kids — playful, easy-to-read mascot animation.</p>
+        <p class="opis" data-zh="面向儿童的电视广告——活泼、一眼就能看懂的吉祥物动画。">TV campaign for kids — playful, easy-to-read mascot animation.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut. The animation was also the first stage of the pipeline, not a reference thrown over the wall — weight, overlap and eye direction had to be locked in by hand.</span></p>
+          <p><span data-zh="儿童广告不会给你第二次机会。每个姿势都必须能以剪影读懂，每个节拍都必须在剪辑前落地。这段动画也是整个制作流程的第一环，而不是随手丢过去的参考——重量感、跟随动作和视线方向都必须手工确定下来。">A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut. The animation was also the first stage of the pipeline, not a reference thrown over the wall — weight, overlap and eye direction had to be locked in by hand.</span></p>
           <div class="klik-mnie" aria-hidden="true"><span data-zh="阅读更多">Read more</span></div>
         </div>
       </div>
@@ -1229,12 +1231,12 @@
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h4>Reading in half a second</h4>
-            <p>A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut, and the acting had to stay broad without turning sloppy. Clear anticipation, strong key poses and exaggerated timing do that work — the eye finds the character, understands the action, and moves on.</p>
+            <h4 data-zh="半秒内读懂">Reading in half a second</h4>
+            <p data-zh="儿童广告不会给你第二次机会。每个姿势都必须能以剪影读懂，每个节拍都必须在剪辑前落地，表演要夸张但不能松散。清晰的预备动作、有力的关键姿势和夸张的时间节奏承担了这项工作——眼睛找到角色，看懂动作，然后继续往下看。">A kids' spot gives you no second look. Every pose had to read as a silhouette, every beat had to land before the cut, and the acting had to stay broad without turning sloppy. Clear anticipation, strong key poses and exaggerated timing do that work — the eye finds the character, understands the action, and moves on.</p>
           </div>
           <div>
-            <h4>Hand-animated input for an AI pass</h4>
-            <p>The animation was the first stage of the pipeline, not a reference thrown over the wall. Weight, overlap, eye direction and the small intention beats before each action are exactly what a generative pass cannot invent on its own, so they had to be locked in by hand. The AI stage inherited that performance rather than authoring it — the motion you see in the final film is the animated pass underneath.</p>
+            <h4 data-zh="为 AI 阶段提供的手工动画">Hand-animated input for an AI pass</h4>
+            <p data-zh="这段动画是流程的第一阶段，而不是随手丢过去的参考。重量感、跟随动作、视线方向，以及每个动作之前那些微小的意图节拍，正是生成式处理无法凭空创造的，所以必须手工确定。AI 阶段继承了这段表演，而不是创作了它——成片中你看到的动作，底下就是这一版手工动画。">The animation was the first stage of the pipeline, not a reference thrown over the wall. Weight, overlap, eye direction and the small intention beats before each action are exactly what a generative pass cannot invent on its own, so they had to be locked in by hand. The AI stage inherited that performance rather than authoring it — the motion you see in the final film is the animated pass underneath.</p>
           </div>
         </div>
       </template>
@@ -1244,7 +1246,7 @@
     <article class="warstwa" id="terror">
       <div class="lewa">
         <h3 class="nazwa">Terror: Endless Night <span class="nazwa-dop">– UNSEEN SILENCE</span></h3>
-        <ul class="tech"><li>Cinematic trailer</li><li class="data">Autodesk Maya · Markerless motion capture</li></ul>
+        <ul class="tech"><li data-zh="电影化预告片">Cinematic trailer</li><li class="data" data-zh="Autodesk Maya · 无标记动作捕捉">Autodesk Maya · Markerless motion capture</li></ul>
       </div>
       <div class="film">
         <!-- film: https://www.youtube.com/watch?v=Uk4t1wPYEnk -->
@@ -1253,25 +1255,25 @@
       </div>
       <!-- LINKI pod filmem w rozwinięciu (kolejność jak tutaj) -->
       <template class="linki">
-        <a class="r-link" href="https://www.youtube.com/watch?v=Uk4t1wPYEnk" target="_blank" rel="noopener">Watch on YouTube ↗</a>
-        <a class="r-link" href="https://store.steampowered.com/app/1878730/Terror_Endless_Night/" target="_blank" rel="noopener">Watch on Steam ↗</a>
+        <a class="r-link" href="https://www.youtube.com/watch?v=Uk4t1wPYEnk" target="_blank" rel="noopener" data-zh="在 YouTube 观看 ↗">Watch on YouTube ↗</a>
+        <a class="r-link" href="https://store.steampowered.com/app/1878730/Terror_Endless_Night/" target="_blank" rel="noopener" data-zh="在 Steam 观看 ↗">Watch on Steam ↗</a>
       </template>
       <div class="prawa">
-        <p class="opis">Body acting and facial expression on MetaHuman characters.</p>
+        <p class="opis" data-zh="MetaHuman 角色的肢体表演与面部表情。">Body acting and facial expression on MetaHuman characters.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>Realistic human performance leaves no room for invention, so the work started before the keys: finding reference that actually matched the beat, and building it when no single clip did. Markerless capture turned that reference into something I could orbit and read in three dimensions instead of judging weight through someone else's camera.</span></p>
+          <p><span data-zh="写实的人类表演没有留给虚构的空间，所以工作在打关键帧之前就开始了：寻找真正契合节拍的参考，当没有任何单一片段合适时就自己拼出来。无标记动作捕捉把这些参考变成可以环绕观察的三维动作，让我不必透过别人的镜头去判断重量感。">Realistic human performance leaves no room for invention, so the work started before the keys: finding reference that actually matched the beat, and building it when no single clip did. Markerless capture turned that reference into something I could orbit and read in three dimensions instead of judging weight through someone else's camera.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h4>Realistic humans leave no margin</h4>
-            <p>MetaHuman characters are read as people, so anything slightly off registers immediately — a weight shift that lands late, a face that holds an expression a beat too long. Body acting and facial work had to stay grounded rather than pushed, which meant animating to what a real body does instead of to what reads well.</p>
+            <h4 data-zh="写实的人物不留余地">Realistic humans leave no margin</h4>
+            <p data-zh="MetaHuman 角色会被当作真人来看，所以任何一点不对劲都会立刻被察觉——晚到的重心转移，多停了半拍的表情。肢体表演和面部动画必须保持扎实而不是夸张，这意味着要按真实身体的运动方式来做动画，而不是按看起来好看的方式来做。">MetaHuman characters are read as people, so anything slightly off registers immediately — a weight shift that lands late, a face that holds an expression a beat too long. Body acting and facial work had to stay grounded rather than pushed, which meant animating to what a real body does instead of to what reads well.</p>
           </div>
           <div>
-            <h4>Building the reference, not finding it</h4>
-            <p>The reference a shot needs rarely exists as one clip. Footage of real people gets you close, but the framing hides the weight shift or the timing is wrong for the beat, so I assembled reference instead: mechanics from one source, timing from another. Markerless capture turned the result into motion I could orbit and read from the angle the shot actually needed.</p>
+            <h4 data-zh="参考是搭出来的，不是找出来的">Building the reference, not finding it</h4>
+            <p data-zh="一个镜头需要的参考很少以单个片段的形式存在。真人素材能让你接近目标，但构图会遮住重心转移，或者节奏不适合这个节拍，所以我选择拼合参考：从一个来源取力学，从另一个来源取时间节奏。无标记动作捕捉把结果变成可以环绕观察的动作，让我能从镜头真正需要的角度去看。">The reference a shot needs rarely exists as one clip. Footage of real people gets you close, but the framing hides the weight shift or the timing is wrong for the beat, so I assembled reference instead: mechanics from one source, timing from another. Markerless capture turned the result into motion I could orbit and read from the angle the shot actually needed.</p>
           </div>
         </div>
       </template>
@@ -1281,28 +1283,28 @@
     <article class="warstwa" id="just-a-die-cutscenes">
       <div class="lewa">
         <h3 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span><span class="sr-only"> — in-game cutscenes</span></h3>
-        <ul class="tech"><li>Game cutscenes</li><li class="data">Autodesk Maya</li></ul>
+        <ul class="tech"><li data-zh="游戏过场动画">Game cutscenes</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
         <!-- film: bez linków zewnętrznych – tylko plik .mp4 -->
         <div class="okno"><video preload="none" src="ep2_just_a_die.mp4" data-maly="ep2_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">In-game cutscenes, from the first ideas through blockout to final animation.</p>
+        <p class="opis" data-zh="游戏内过场动画，从最初的构想、blocking 一直到最终动画。">In-game cutscenes, from the first ideas through blockout to final animation.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>I was on these cutscenes from the very start, when even the first ideas were still being reshaped. I built the blockouts for the key sequences, setting the timing and poses the final animation was built on, and worked closely with a second animator to keep the shots consistent.</span></p>
+          <p><span data-zh="我从一开始就参与这些过场动画，那时就连最初的构想都还在不断调整。我为关键段落制作了 blocking，确定了最终动画所依据的时间节奏和姿势，并与另一位动画师紧密合作，保持镜头之间的一致。">I was on these cutscenes from the very start, when even the first ideas were still being reshaped. I built the blockouts for the key sequences, setting the timing and poses the final animation was built on, and worked closely with a second animator to keep the shots consistent.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h4>From the first idea to the final shot</h4>
-            <p>I joined at the earliest stage, while the ideas for the sequences were still changing, and carried them through blockout to final animation. Setting timing and poses for the main beats established the structure the final animation was built on. Blockout work decides most of a shot: once the beats land and the staging reads, polish becomes refinement rather than rescue.</p>
+            <h4 data-zh="从最初的构想到最终镜头">From the first idea to the final shot</h4>
+            <p data-zh="我在最早期就加入，当时各段落的构想还在变化，之后一路把它们从 blocking 推进到最终动画。为主要节拍确定时间节奏和姿势，就搭好了最终动画的结构。blocking 决定了一个镜头的大部分：一旦节拍到位、调度清晰，打磨就变成了精修而不是补救。">I joined at the earliest stage, while the ideas for the sequences were still changing, and carried them through blockout to final animation. Setting timing and poses for the main beats established the structure the final animation was built on. Blockout work decides most of a shot: once the beats land and the staging reads, polish becomes refinement rather than rescue.</p>
           </div>
           <div>
-            <h4>Two animators, one look</h4>
-            <p>Working alongside a second animator meant agreeing on how the characters move before splitting the shots — matching weight, pacing and the level of exaggeration so the sequences cut together without a visible seam between our passes.</p>
+            <h4 data-zh="两位动画师，一种风格">Two animators, one look</h4>
+            <p data-zh="和另一位动画师一起工作，意味着在分配镜头之前先统一角色的运动方式——匹配重量感、节奏和夸张程度，让各段落剪在一起时看不出我们两人之间的接缝。">Working alongside a second animator meant agreeing on how the characters move before splitting the shots — matching weight, pacing and the level of exaggeration so the sequences cut together without a visible seam between our passes.</p>
           </div>
         </div>
       </template>
@@ -1312,28 +1314,28 @@
     <article class="warstwa" id="just-a-die-trailer">
       <div class="lewa">
         <h3 class="nazwa">Just a Die <span class="nazwa-dop">– MEDWAY</span><span class="sr-only"> — Steam launch trailer</span></h3>
-        <ul class="tech"><li>Game trailer</li><li class="data">Autodesk Maya</li></ul>
+        <ul class="tech"><li data-zh="游戏预告片">Game trailer</li><li class="data">Autodesk Maya</li></ul>
       </div>
       <div class="film">
         <!-- film: bez linków zewnętrznych – tylko plik .mp4 -->
         <div class="okno"><video preload="none" src="trailer_just_a_die.mp4" data-maly="trailer_just_a_die_mobile.mp4" muted loop playsinline></video></div>
       </div>
       <div class="prawa">
-        <p class="opis">Launch trailer for the Steam page — performance carrying the cut.</p>
+        <p class="opis" data-zh="Steam 页面的发售预告片——由表演撑起整段剪辑。">Launch trailer for the Steam page — performance carrying the cut.</p>
         <div class="zajawka" role="button" tabindex="0" aria-label="Open project details">
-          <p><span>Character performance and storytelling across the whole trailer. My shots went through repeated review by a highly experienced senior animator, and every round of notes meant substantial rework — that loop is what raised the quality and consistency of the cut.</span></p>
+          <p><span data-zh="负责整支预告片中的角色表演与叙事。我的镜头经过一位经验非常丰富的资深动画师反复审阅，每一轮意见都意味着大幅返工——正是这个循环提升了整支预告片的质量和一致性。">Character performance and storytelling across the whole trailer. My shots went through repeated review by a highly experienced senior animator, and every round of notes meant substantial rework — that loop is what raised the quality and consistency of the cut.</span></p>
         </div>
       </div>
       <!-- SZCZEGÓŁY tego projektu (widoczne po kliknięciu zajawki) -->
       <template class="szczegoly">
         <div class="r-rozwoje">
           <div>
-            <h4>Performance carries the trailer</h4>
-            <p>A trailer has to sell a game in under a minute, so every shot had to say something about the character rather than just move them through the frame. I pushed the acting choices — hesitation before an action, where the eyes go, what the body does between beats — to keep the cut telling a story.</p>
+            <h4 data-zh="表演撑起预告片">Performance carries the trailer</h4>
+            <p data-zh="预告片必须在一分钟内把游戏卖出去，所以每个镜头都要说出一些关于角色的东西，而不只是让角色在画面里移动。我在表演选择上用力——动作前的犹豫、视线的去向、节拍之间身体在做什么——让剪辑始终在讲故事。">A trailer has to sell a game in under a minute, so every shot had to say something about the character rather than just move them through the frame. I pushed the acting choices — hesitation before an action, where the eyes go, what the body does between beats — to keep the cut telling a story.</p>
           </div>
           <div>
-            <h4>Reviewed by a highly experienced senior animator</h4>
-            <p>My shots went through repeated review by a highly experienced senior animator, and each round came back with detailed notes that meant reworking the shot, often substantially. Reworking them that way raised the consistency across the trailer and made clear which of my instincts held up under scrutiny and which were habits worth dropping.</p>
+            <h4 data-zh="由经验非常丰富的资深动画师审阅">Reviewed by a highly experienced senior animator</h4>
+            <p data-zh="我的镜头经过一位经验非常丰富的资深动画师反复审阅，每一轮都带回详细的意见，意味着要重做镜头，而且常常是大改。这样的返工提升了整支预告片的一致性，也让我看清哪些直觉经得起推敲，哪些是值得改掉的习惯。">My shots went through repeated review by a highly experienced senior animator, and each round came back with detailed notes that meant reworking the shot, often substantially. Reworking them that way raised the consistency across the trailer and made clear which of my instincts held up under scrutiny and which were habits worth dropping.</p>
           </div>
         </div>
       </template>
@@ -1347,10 +1349,10 @@
 
 <section id="contact">
   <div class="srodek">
-    <h2>Contact</h2>
+    <h2 data-zh="联系方式">Contact</h2>
     <button class="mail" id="mail" type="button" data-mail="mlaufer04@gmail.com" aria-label="Copy e-mail address">
       mlaufer04@gmail.com
-      <span class="mail-info" id="mailInfo" aria-hidden="true">Copied!</span>
+      <span class="mail-info" id="mailInfo" aria-hidden="true" data-zh="已复制！">Copied!</span>
     </button>
     <p class="kontakt-gh"><a href="https://github.com/michal-laufer" target="_blank" rel="noopener">github.com/michal-laufer ↗</a></p>
   </div>
@@ -1471,8 +1473,7 @@
       const scenaKosci = galeria.querySelector("#kosciScena");
       if (scenaKosci && warstwy.length > 2) {
         const scena = galeria.querySelector(".przyklejone").getBoundingClientRect();
-        const okno2 = warstwy[1].querySelector(".okno").getBoundingClientRect();
-        const spoczynek = okno2.bottom - scena.top + 70;
+        const spoczynek = scena.height - 32;           // kości stoją prawie przy dolnej krawędzi projektu
         const ile3 = Math.min(Math.max((krok - 1) / PRZEJSCIE, 0), 1);
         const kreska = (1 - ile3) * scena.height;
         kosciLinia.style.top = Math.min(spoczynek, kreska) + "px";
@@ -1726,7 +1727,8 @@
     });
   }
 
-  /* ===== JĘZYK: EN / 中文 — przetłumaczona część zakładki Humanoid ===== */
+  /* ===== JĘZYK: EN / 中文 — cała strona (także treść w <template>); wybór zapamiętany
+     w localStorage "jezyk", ten sam klucz czyta /pickaxe/ ===== */
   let jezyk = "en";
   /* akapit ze skaczącym słowem trzymamy osobno, bo to HTML, a nie sam tekst */
   const WSTEP_ZH = '每个项目都从不同来源的人体动作出发——一段用手机拍下的体力劳动录像，或我动画项目中的一段关键帧动画——最终变成能在仿真中让 Unitree G1 完成同一任务的策略。'
@@ -1735,31 +1737,38 @@
   const wstepOpis = document.getElementById("wstep-opis");
   const WSTEP_EN = wstepOpis ? wstepOpis.innerHTML : "";
 
+  const TYTUL_EN = document.title, TYTUL_ZH = "Michał Laufer — 人形机器人";
+
   function ustawJezyk(kod) {
     jezyk = kod === "zh" ? "zh" : "en";
-    document.querySelectorAll("[data-zh]").forEach(el => {
+    /* elementy strony + elementy w szablonach (szczegóły projektów kopiowane przy otwarciu) */
+    const zakresy = [document, ...[...document.querySelectorAll("template")].map(t => t.content)];
+    zakresy.flatMap(z => [...z.querySelectorAll("[data-zh]")]).forEach(el => {
       if (el.dataset.en === undefined) el.dataset.en = el.textContent.trim();
       el.textContent = jezyk === "zh" ? el.dataset.zh : el.dataset.en;
       delete el.dataset.pelny;                         // zajawkę trzeba przyciąć od nowa
     });
     if (wstepOpis) wstepOpis.innerHTML = jezyk === "zh" ? WSTEP_ZH : WSTEP_EN;
     document.documentElement.lang = jezyk === "zh" ? "zh" : "en";
+    document.title = jezyk === "zh" ? TYTUL_ZH : TYTUL_EN;
     document.body.classList.toggle("chinski", jezyk === "zh");
+    document.querySelectorAll(".jez").forEach(x => {
+      const ten = x.dataset.jezyk === jezyk;
+      x.classList.toggle("wybrany", ten);
+      x.setAttribute("aria-pressed", ten);
+    });
+    try { localStorage.setItem("jezyk", jezyk); } catch {}
     utnijZajawki();
+    /* napisy zakładek zmieniają szerokość – kreska pod zakładką musi pójść za nimi */
+    const aktywna = document.querySelector('.zakladka[aria-selected="true"]');
+    if (aktywna) ustawKreche(aktywna);
   }
 
-  document.querySelectorAll(".jez").forEach(b => {
-    b.addEventListener("click", () => {
-      document.querySelectorAll(".jez").forEach(x => {
-        const ten = x === b;
-        x.classList.toggle("wybrany", ten);
-        x.setAttribute("aria-pressed", ten);
-      });
-      ustawJezyk(b.dataset.jezyk);
-    });
-  });
+  document.querySelectorAll(".jez").forEach(b => b.addEventListener("click", () => ustawJezyk(b.dataset.jezyk)));
 
-  ustawJezyk("en");    // zapisuje angielskie oryginały i robi pierwsze przycięcie zajawek
+  let zapisanyJezyk = null;
+  try { zapisanyJezyk = localStorage.getItem("jezyk"); } catch {}
+  ustawJezyk(zapisanyJezyk);    // zapisuje angielskie oryginały i robi pierwsze przycięcie zajawek
 
   /* zdjęcie: dopóki nie ma pliku, zostaje przerywana ramka z nazwą pliku */
   document.querySelectorAll(".portret img").forEach(img => {
@@ -1850,7 +1859,7 @@
       a.className = "r-link";
       a.target = "_blank"; a.rel = "noopener";
       a.href = "https://www.youtube.com/watch?v=" + yt;
-      a.textContent = "Watch on YouTube ↗";
+      a.textContent = jezyk === "zh" ? "在 YouTube 观看 ↗" : "Watch on YouTube ↗";
       rLinki.replaceChildren(a);
     } else {
       rLinki.replaceChildren();

@@ -79,6 +79,13 @@
   .pasek { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 0.9rem; }
   .pasek a { color: var(--szary); text-decoration: none; border-bottom: 1px solid var(--linia); }
   .pasek a:hover { color: var(--akcent); border-color: var(--akcent); }
+  /* przełącznik języka; wybór wspólny ze stroną główną (localStorage "jezyk") */
+  .jezyki { margin-left: 18px; color: rgba(230,230,236,0.25); }
+  .jez { background: none; border: 0; padding: 0; font: inherit; color: var(--szary); cursor: pointer; }
+  .jez:hover { color: var(--tekst); }
+  .jez.wybrany { color: var(--akcent); }
+  body.chinski { font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  body.chinski section p, body.chinski .lead, body.chinski li { line-height: 1.8; }
 
   header { padding: 48px 0 24px; }
   h1, h2, h3, h4 { font-family: "Space Grotesk", sans-serif; }
@@ -148,145 +155,145 @@
 
   <nav class="pasek" aria-label="Site">
     <a class="wroc" href="../#pickaxe">← Michał Laufer</a>
-    <span><a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">Code ↗</a> · <a href="../michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf">CV ↓</a></span>
+    <span><a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener" data-zh="代码 ↗">Code ↗</a> · <a href="../michal-laufer-cv.pdf" download="Michal_Laufer_CV.pdf" data-zh="简历 ↓">CV ↓</a><span class="jezyki" role="group" aria-label="Language"><button class="jez wybrany" type="button" data-jezyk="en" aria-pressed="true">EN</button> / <button class="jez" type="button" data-jezyk="zh" aria-pressed="false">中文</button></span></span>
   </nav>
 
   <main>
     <header>
-      <h1>PICKAXE <span class="dop">Contact-Rich Tool Use on Unitree G1</span></h1>
+      <h1>PICKAXE <span class="dop" data-zh="Unitree G1 上的高接触工具使用">Contact-Rich Tool Use on Unitree G1</span></h1>
       <ul class="tech">
-        <li>Oct–Dec 2026 · Independent project</li>
-        <li>Unitree G1 · Dex3 hands · 2.0 kg pickaxe</li>
-        <li>4,800 parallel envs · PPO · mjlab</li>
+        <li data-zh="2026 年 10–12 月 · 独立项目">Oct–Dec 2026 · Independent project</li>
+        <li data-zh="Unitree G1 · Dex3 灵巧手 · 2.0 kg 镐">Unitree G1 · Dex3 hands · 2.0 kg pickaxe</li>
+        <li data-zh="4,800 个并行环境 · PPO · mjlab">4,800 parallel envs · PPO · mjlab</li>
       </ul>
     </header>
 
     <figure class="scena">
       <!-- ruch z symulacji (model_22472) jako animowany GLB; digging.mp4 = zapas bez WebGL -->
       <div class="robot-view" data-src="../pickaxe.glb" data-poster="poster.jpg" data-fallback="../digging.mp4"></div>
-      <figcaption class="podpis">Final policy, 20 s in simulation · drag to rotate</figcaption>
+      <figcaption class="podpis" data-zh="最终策略，仿真中 20 秒 · 拖动可旋转">Final policy, 20 s in simulation · drag to rotate</figcaption>
     </figure>
 
-    <p class="lead">A Unitree G1 humanoid with Dex3 hands swings a 2 kg pickaxe in a looped strike cycle, holding it with both hands. The pickaxe is a free physical body held by finger contact alone, and the policy never observes it.</p>
+    <p class="lead" data-zh="一台配备 Dex3 灵巧手的 Unitree G1 人形机器人双手握住一把 2 kg 的镐，循环挥击。镐是一个自由的物理刚体，只靠手指接触握住，而策略完全观测不到它。">A Unitree G1 humanoid with Dex3 hands swings a 2 kg pickaxe in a looped strike cycle, holding it with both hands. The pickaxe is a free physical body held by finger contact alone, and the policy never observes it.</p>
 
     <section>
-      <h2>The problem</h2>
-      <p>Every strike into the ground is an impulse that can knock the pickaxe out of the hands or twist it in the grip. A fixed or welded tool would hide that; here the grip has to survive the contact on its own.</p>
-      <p>The reference animation is not a rigid-tool motion everywhere. Most of the time its two hands sit on one handle axis about as well as the robot's real grip does, but around the strike they do not (95th percentile tilt 43° against the robot's 27° in the right hand), and on the backswing the left hand slides about 25 cm along the handle. So the pickaxe is not tracked against the reference; its behaviour is shaped by task rewards instead.</p>
+      <h2 data-zh="问题">The problem</h2>
+      <p data-zh="每一次砸向地面都是一次冲击，可能把镐从手中震飞，或让它在手中扭转。固定或焊在手上的工具会掩盖这一点；在这里，握持必须靠自己扛住接触。">Every strike into the ground is an impulse that can knock the pickaxe out of the hands or twist it in the grip. A fixed or welded tool would hide that; here the grip has to survive the contact on its own.</p>
+      <p data-zh="参考动画并不是处处都符合刚性工具的运动。大部分时间里，它的双手落在同一条镐柄轴线上的程度和机器人真实的握持差不多，但在击打前后并非如此（右手倾角的第 95 百分位为 43°，而机器人为 27°），并且在后摆时左手沿镐柄滑动约 25 cm。因此，镐不按参考来跟踪，它的运动由任务奖励来塑造。">The reference animation is not a rigid-tool motion everywhere. Most of the time its two hands sit on one handle axis about as well as the robot's real grip does, but around the strike they do not (95th percentile tilt 43° against the robot's 27° in the right hand), and on the backswing the left hand slides about 25 cm along the handle. So the pickaxe is not tracked against the reference; its behaviour is shaped by task rewards instead.</p>
     </section>
 
     <section>
-      <h2>Pipeline</h2>
+      <h2 data-zh="流程">Pipeline</h2>
       <ol class="kroki">
-        <li><span><b>Keyframe animation</b> of a digging cycle from one of my earlier animation projects (Maya)</span></li>
-        <li><span><b>FBX → BVH</b> in Blender</span></li>
-        <li><span><b>Retargeting to the G1</b> with GMR</span></li>
-        <li><span><b>Reference edits</b>: legs, arms, torso, smoothing and retiming, then scripted fixes (impact pose, strike direction, right foot, pelvis)</span></li>
-        <li><span><b>One 106-frame cycle</b> (2.12 s at 50 Hz), played in a loop</span></li>
-        <li><span><b>PPO in mjlab / MuJoCo Warp</b>, 4,800 parallel environments on one laptop GPU</span></li>
+        <li><span data-zh-html="<b>关键帧动画</b>：来自我早期一个动画项目中的挖掘循环（Maya）"><b>Keyframe animation</b> of a digging cycle from one of my earlier animation projects (Maya)</span></li>
+        <li><span data-zh-html="<b>FBX → BVH</b>，在 Blender 中完成"><b>FBX → BVH</b> in Blender</span></li>
+        <li><span data-zh-html="<b>重定向到 G1</b>，使用 GMR"><b>Retargeting to the G1</b> with GMR</span></li>
+        <li><span data-zh-html="<b>修改参考</b>：腿、手臂、躯干、平滑与重新定时，然后用脚本修正（击打姿势、击打方向、右脚、骨盆）"><b>Reference edits</b>: legs, arms, torso, smoothing and retiming, then scripted fixes (impact pose, strike direction, right foot, pelvis)</span></li>
+        <li><span data-zh-html="<b>一个 106 帧的循环</b>（50 Hz 下 2.12 秒），循环播放"><b>One 106-frame cycle</b> (2.12 s at 50 Hz), played in a loop</span></li>
+        <li><span data-zh-html="<b>在 mjlab / MuJoCo Warp 中用 PPO 训练</b>，在一块笔记本 GPU 上运行 4,800 个并行环境"><b>PPO in mjlab / MuJoCo Warp</b>, 4,800 parallel environments on one laptop GPU</span></li>
       </ol>
     </section>
 
     <section>
-      <h2>What I built</h2>
+      <h2 data-zh="我做了什么">What I built</h2>
       <ol class="kroki">
-        <li><span><b>Grip and a physical pickaxe.</b> The Dex3 finger pose is found by optimization so that every finger segment touches the handle without penetration. The handle is oval, with torsional friction against rolling; it still turns in the grip (58° / 84° in the left / right hand over 10 s). The pickaxe is a free body, not an object attached to the hands.</span></li>
-        <li><span><b>Rewards that describe the task, not only the pose.</b> Pick-first strikes (not the handle), strike speed, swing height, a stable grip without slip, and closing the loop.</span></li>
-        <li><span><b>Smooth, looped motion.</b> Tremor and oscillation penalties, a low-pass action filter and loop-closure rewards that bring the robot and the pickaxe back to the start pose every cycle.</span></li>
-        <li><span><b>Mass curriculum with an automatic stop.</b> The pickaxe gets heavier every round (0.9 → 2.0 kg); a round stops on a fall or excessive tremor. Measurements traced handle-first strikes to the pickaxe slipping in the right hand, which led to the grip-stability reward.</span></li>
+        <li><span data-zh-html="<b>握持与物理镐。</b>Dex3 手指姿势通过优化求得，使每个手指段都接触镐柄且不穿透。镐柄为椭圆截面，带有抵抗滚动的扭转摩擦；它仍会在手中转动（10 秒内左手 / 右手分别为 58° / 84°）。镐是一个自由刚体，而不是附着在手上的物体。"><b>Grip and a physical pickaxe.</b> The Dex3 finger pose is found by optimization so that every finger segment touches the handle without penetration. The handle is oval, with torsional friction against rolling; it still turns in the grip (58° / 84° in the left / right hand over 10 s). The pickaxe is a free body, not an object attached to the hands.</span></li>
+        <li><span data-zh-html="<b>描述任务本身、而不只是姿势的奖励。</b>镐头先着地的击打（而不是镐柄）、击打速度、挥动高度、不打滑的稳定握持，以及闭合循环。"><b>Rewards that describe the task, not only the pose.</b> Pick-first strikes (not the handle), strike speed, swing height, a stable grip without slip, and closing the loop.</span></li>
+        <li><span data-zh-html="<b>平滑、可循环的动作。</b>颤抖与振荡惩罚、低通动作滤波器，以及让机器人和镐在每个循环都回到起始姿势的循环闭合奖励。"><b>Smooth, looped motion.</b> Tremor and oscillation penalties, a low-pass action filter and loop-closure rewards that bring the robot and the pickaxe back to the start pose every cycle.</span></li>
+        <li><span data-zh-html="<b>带自动停止的质量课程。</b>镐每一轮都会变重（0.9 → 2.0 kg）；一旦摔倒或颤抖过大，这一轮就停止。测量发现镐柄先着地的击打源于镐在右手中打滑，由此引入了握持稳定性奖励。"><b>Mass curriculum with an automatic stop.</b> The pickaxe gets heavier every round (0.9 → 2.0 kg); a round stops on a fall or excessive tremor. Measurements traced handle-first strikes to the pickaxe slipping in the right hand, which led to the grip-stability reward.</span></li>
       </ol>
     </section>
 
     <section>
-      <h2>Technical details</h2>
+      <h2 data-zh="技术细节">Technical details</h2>
       <div class="fakty">
         <div>
-          <h3>Setup</h3>
+          <h3 data-zh="设置">Setup</h3>
           <ul>
-            <li>Motion-tracking policy: 160-D obs → 29-D joint position targets at 50 Hz (200 Hz physics), low-pass action filter, MLP 512-256-128</li>
-            <li>PPO with 4,800 parallel environments</li>
-            <li>Asymmetric actor-critic: the critic (301-D) also sees privileged body poses and the pickaxe state; the actor never sees the tool</li>
-            <li>Pickaxe as a free body (2.0 kg) held by contact alone; 14 Dex3 finger joints locked in the grasp pose, outside the policy</li>
-            <li>Domain randomization: pushes ±0.25 m/s, encoder bias ±0.01 rad, CoM offset, foot friction 0.3–1.2, pickaxe friction 0.3–1.6 (effectively 1.0–1.6)</li>
+            <li data-zh="动作跟踪策略：160 维观测 → 29 维关节位置目标，50 Hz（物理 200 Hz），低通动作滤波器，MLP 512-256-128">Motion-tracking policy: 160-D obs → 29-D joint position targets at 50 Hz (200 Hz physics), low-pass action filter, MLP 512-256-128</li>
+            <li data-zh="PPO，4,800 个并行环境">PPO with 4,800 parallel environments</li>
+            <li data-zh="非对称 actor-critic：critic（301 维）还能看到特权身体位姿和镐的状态；actor 从不看到工具">Asymmetric actor-critic: the critic (301-D) also sees privileged body poses and the pickaxe state; the actor never sees the tool</li>
+            <li data-zh="镐作为自由刚体（2.0 kg），仅靠接触握持；14 个 Dex3 手指关节锁定在抓握姿势，不由策略控制">Pickaxe as a free body (2.0 kg) held by contact alone; 14 Dex3 finger joints locked in the grasp pose, outside the policy</li>
+            <li data-zh="域随机化：推力 ±0.25 m/s，编码器偏置 ±0.01 rad，质心偏移，脚底摩擦 0.3–1.2，镐摩擦 0.3–1.6（实际有效 1.0–1.6）">Domain randomization: pushes ±0.25 m/s, encoder bias ±0.01 rad, CoM offset, foot friction 0.3–1.2, pickaxe friction 0.3–1.6 (effectively 1.0–1.6)</li>
           </ul>
         </div>
         <div>
-          <h3>Reward design</h3>
+          <h3 data-zh="奖励设计">Reward design</h3>
           <ul>
-            <li>99-term reward: motion tracking plus task terms for strike quality (pick-first contact, strike speed, swing apex), grip stability (no slip or twist of the tool in the hands), smoothness (tremor and oscillation penalties) and loop closure</li>
-            <li>Strikes detected with a contact sensor on the pick and rewarded once per main strike; no reward if the handle touched the ground first</li>
-            <li>Terms added iteratively from failure analysis of rollouts</li>
+            <li data-zh="共 99 项奖励：动作跟踪，加上关于击打质量（镐头先接触、击打速度、挥动最高点）、握持稳定性（工具在手中不打滑、不扭转）、平滑性（颤抖与振荡惩罚）和循环闭合的任务项">99-term reward: motion tracking plus task terms for strike quality (pick-first contact, strike speed, swing apex), grip stability (no slip or twist of the tool in the hands), smoothness (tremor and oscillation penalties) and loop closure</li>
+            <li data-zh="击打由镐头上的接触传感器检测，每次主要击打奖励一次；若镐柄先触地则不给奖励">Strikes detected with a contact sensor on the pick and rewarded once per main strike; no reward if the handle touched the ground first</li>
+            <li data-zh="各奖励项根据回合的失败分析逐步加入">Terms added iteratively from failure analysis of rollouts</li>
           </ul>
         </div>
         <div>
-          <h3>Engineering</h3>
+          <h3 data-zh="工程">Engineering</h3>
           <ul>
-            <li>Diagnosed NaN failures of the Newton solver on palm-handle contacts; switched to the CG solver</li>
-            <li>Tuned contact and constraint buffers to fit 4,800 environments in 8 GB of GPU memory</li>
-            <li>Resuming with a new critic: critic-only warm-up and restored actor optimizer state; without them episode length collapsed from 464 to ~25 steps</li>
+            <li data-zh="诊断出 Newton 求解器在手掌与镐柄接触时出现 NaN 失败；改用 CG 求解器">Diagnosed NaN failures of the Newton solver on palm-handle contacts; switched to the CG solver</li>
+            <li data-zh="调整接触与约束缓冲区，使 4,800 个环境能放进 8 GB 显存">Tuned contact and constraint buffers to fit 4,800 environments in 8 GB of GPU memory</li>
+            <li data-zh="换用新 critic 后继续训练：先只预热 critic，并恢复 actor 的优化器状态；不这样做的话，回合长度会从 464 步降到约 25 步">Resuming with a new critic: critic-only warm-up and restored actor optimizer state; without them episode length collapsed from 464 to ~25 steps</li>
           </ul>
         </div>
         <div>
-          <h3>Training</h3>
+          <h3 data-zh="训练">Training</h3>
           <ul>
-            <li>22.5k PPO iterations (~2.6B environment steps), ~88 h on a single laptop GPU (RTX 4060, 8 GB)</li>
-            <li>Staged: tracking-only pretraining → tool and strike rewards → smooth looped motion → mass curriculum</li>
+            <li data-zh="2.25 万次 PPO 迭代（约 26 亿环境步），在单块笔记本 GPU（RTX 4060，8 GB）上约 88 小时">22.5k PPO iterations (~2.6B environment steps), ~88 h on a single laptop GPU (RTX 4060, 8 GB)</li>
+            <li data-zh="分阶段：仅跟踪的预训练 → 工具与击打奖励 → 平滑的循环动作 → 质量课程">Staged: tracking-only pretraining → tool and strike rewards → smooth looped motion → mass curriculum</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Results <span class="dop">1,000 deterministic episodes of 10 s, 2.0 kg</span></h2>
+      <h2><span data-zh="结果">Results</span> <span class="dop" data-zh="1,000 个 10 秒确定性回合，2.0 kg">1,000 deterministic episodes of 10 s, 2.0 kg</span></h2>
       <ul class="lista">
-        <li>Success (10 s without termination or fall, tool never lost): 99.7% nominal, 98.8% with training perturbations (pushes, observation noise); 99.5% / 98.6% over three evaluation seeds</li>
-        <li>Falls: none nominal, 3 of 1,000 with perturbations; the tool was lost in 0 of 2,000 episodes</li>
-        <li>One strike per swing, 99.8% pick-first; handle ~2° off the swing plane at impact</li>
-        <li>Pick speed at impact: median 9.9 m/s (5th–95th percentile 9.1–10.8), over all strikes</li>
-        <li>Never trained for: 10 ms action delay 98.2%, 20 ms 50.5%; PD gains ±20% 46–51%; 2.6 kg pickaxe 78%; 2× pushes 96%</li>
-        <li>Pickaxe mass raised from 0.715 kg (October) to 2.0 kg</li>
+        <li data-zh="成功（10 秒内无终止、无摔倒、工具从未脱手）：标准条件下 99.7%，加入训练扰动（推力、观测噪声）时 98.8%；三个评估种子上为 99.5% / 98.6%">Success (10 s without termination or fall, tool never lost): 99.7% nominal, 98.8% with training perturbations (pushes, observation noise); 99.5% / 98.6% over three evaluation seeds</li>
+        <li data-zh="摔倒：标准条件下没有，加扰动时 1,000 次中 3 次；2,000 个回合中工具脱手 0 次">Falls: none nominal, 3 of 1,000 with perturbations; the tool was lost in 0 of 2,000 episodes</li>
+        <li data-zh="每次挥动一次击打，99.8% 镐头先着地；击打时镐柄偏离挥动平面约 2°">One strike per swing, 99.8% pick-first; handle ~2° off the swing plane at impact</li>
+        <li data-zh="击打时镐头速度：中位数 9.9 m/s（第 5–95 百分位 9.1–10.8），统计全部击打">Pick speed at impact: median 9.9 m/s (5th–95th percentile 9.1–10.8), over all strikes</li>
+        <li data-zh="从未训练过的条件：10 ms 动作延迟 98.2%，20 ms 50.5%；PD 增益 ±20% 时 46–51%；2.6 kg 镐 78%；2 倍推力 96%">Never trained for: 10 ms action delay 98.2%, 20 ms 50.5%; PD gains ±20% 46–51%; 2.6 kg pickaxe 78%; 2× pushes 96%</li>
+        <li data-zh="镐的质量从 0.715 kg（10 月）提升到 2.0 kg">Pickaxe mass raised from 0.715 kg (October) to 2.0 kg</li>
       </ul>
     </section>
 
     <section>
-      <h2>Limitations</h2>
+      <h2 data-zh="局限">Limitations</h2>
       <ul class="lista">
-        <li>Simulation only, no hardware deployment</li>
-        <li>Fingers locked in the grasp pose: a passive grip, not dexterous manipulation</li>
-        <li>Evaluated from the training start frame only; earlier checkpoints were scored from random start frames with mass randomization, so their numbers are not directly comparable</li>
-        <li>Swing apex below the reference (pickaxe centre ~1.3 m vs. 1.4 m target); the left hand does not slide along the handle as in the reference</li>
-        <li>Feet, the next fix: the left foot steps at the start instead of keeping the animation's toe stance, and the right foot slides ~20 cm over 10 s</li>
-        <li>Sensitive to the motor model: ±20% PD gains or 20 ms of delay halve the success rate; neither was randomized in training</li>
-        <li>One training seed (~88 h per run)</li>
-        <li>Flat rigid ground, no soil interaction</li>
+        <li data-zh="仅限仿真，未部署到真机">Simulation only, no hardware deployment</li>
+        <li data-zh="手指锁定在抓握姿势：是被动握持，而不是灵巧操作">Fingers locked in the grasp pose: a passive grip, not dexterous manipulation</li>
+        <li data-zh="只从训练起始帧开始评估；更早的检查点是从随机起始帧并带质量随机化评估的，因此数字不能直接比较">Evaluated from the training start frame only; earlier checkpoints were scored from random start frames with mass randomization, so their numbers are not directly comparable</li>
+        <li data-zh="挥动最高点低于参考（镐中心约 1.3 m，目标 1.4 m）；左手没有像参考中那样沿镐柄滑动">Swing apex below the reference (pickaxe centre ~1.3 m vs. 1.4 m target); the left hand does not slide along the handle as in the reference</li>
+        <li data-zh="脚，下一个要修的问题：左脚在开始时迈步，而不是保持动画中踮脚的姿态；右脚在 10 秒内滑动约 20 cm">Feet, the next fix: the left foot steps at the start instead of keeping the animation's toe stance, and the right foot slides ~20 cm over 10 s</li>
+        <li data-zh="对电机模型敏感：±20% 的 PD 增益或 20 ms 延迟会让成功率减半；两者在训练中都没有随机化">Sensitive to the motor model: ±20% PD gains or 20 ms of delay halve the success rate; neither was randomized in training</li>
+        <li data-zh="只有一个训练种子（每次约 88 小时）">One training seed (~88 h per run)</li>
+        <li data-zh="平坦的刚性地面，没有与土壤的交互">Flat rigid ground, no soil interaction</li>
       </ul>
     </section>
 
     <section>
-      <h2>Reference</h2>
+      <h2 data-zh="参考">Reference</h2>
       <div class="ref">
         <video src="../pickaxe_animation_from_portfolio_reference.mp4" autoplay muted loop playsinline preload="metadata"></video>
-        <p>The reference motion is a keyframe animation from one of my earlier animation projects, not motion capture. The robot does not copy it one to one: around the strike the animated hands do not stay on one rigid handle, so the policy keeps the timing and body motion while the task rewards decide how the pickaxe actually moves.</p>
+        <p data-zh="参考动作是我早期一个动画项目中的关键帧动画，而不是动作捕捉。机器人并不一比一复制它：在击打前后，动画中的双手并不停留在同一根刚性镐柄上，所以策略保留了时间节奏和身体动作，而镐实际怎么运动由任务奖励决定。">The reference motion is a keyframe animation from one of my earlier animation projects, not motion capture. The robot does not copy it one to one: around the strike the animated hands do not stay on one rigid handle, so the policy keeps the timing and body motion while the task rewards decide how the pickaxe actually moves.</p>
       </div>
     </section>
 
     <section>
-      <h2>Code and method</h2>
-      <p>The task, rewards, evaluation scripts, raw evaluation results and a decision log of every run, including failed attempts and reverts, are on <a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">GitHub</a>. The reference animation and the trained weights are not published.</p>
-      <p>I built it with an AI coding assistant (Claude Code). It wrote most of the code and ran the measurements I asked for; the task design, the motion judgment and the accept-or-revert call on every run were mine.</p>
+      <h2 data-zh="代码与方法">Code and method</h2>
+      <p data-zh-html="任务、奖励、评估脚本、原始评估结果，以及每次训练的决策日志（包括失败的尝试和回退）都公开在 <a href='https://github.com/michal-laufer/g1-pickaxe-tool-use' target='_blank' rel='noopener'>GitHub</a> 上。参考动画和训练好的权重未公开。">The task, rewards, evaluation scripts, raw evaluation results and a decision log of every run, including failed attempts and reverts, are on <a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">GitHub</a>. The reference animation and the trained weights are not published.</p>
+      <p data-zh="我借助 AI 编程助手（Claude Code）完成了这个项目。它编写了大部分代码，并按我的要求进行测量；任务设计、对动作的判断，以及每次训练是保留还是回退的决定，都由我做出。">I built it with an AI coding assistant (Claude Code). It wrote most of the code and ran the measurements I asked for; the task design, the motion judgment and the accept-or-revert call on every run were mine.</p>
     </section>
 
     <section>
-      <h2>Stack</h2>
+      <h2 data-zh="技术栈">Stack</h2>
       <ul class="tagi">
-        <li>PPO</li><li>mjlab</li><li>MuJoCo Warp</li><li>Unitree G1</li><li>Dex3</li><li>Contact-Rich Tool Use</li><li>Motion Retargeting (GMR)</li><li>Asymmetric Actor-Critic</li><li>Domain Randomization</li><li>Curriculum Learning</li>
+        <li>PPO</li><li>mjlab</li><li>MuJoCo Warp</li><li>Unitree G1</li><li>Dex3</li><li data-zh="高接触工具使用">Contact-Rich Tool Use</li><li data-zh="动作重定向（GMR）">Motion Retargeting (GMR)</li><li data-zh="非对称 Actor-Critic">Asymmetric Actor-Critic</li><li data-zh="域随机化">Domain Randomization</li><li data-zh="课程学习">Curriculum Learning</li>
       </ul>
     </section>
   </main>
 
   <footer>
     <span>© 2026 Michał Laufer</span>
-    <span><a class="wroc" href="../#pickaxe">All projects</a> · <a href="mailto:mlaufer04@gmail.com">mlaufer04@gmail.com</a></span>
+    <span><a class="wroc" href="../#pickaxe" data-zh="全部项目">All projects</a> · <a href="mailto:mlaufer04@gmail.com">mlaufer04@gmail.com</a></span>
   </footer>
 
 </div>
@@ -303,6 +310,36 @@
       }
     } catch {}
   }));
+
+  /* ===== JĘZYK: EN / 中文, wybór wspólny ze stroną główną (localStorage "jezyk") =====
+     data-zh = sam tekst, data-zh-html = tekst z <b> lub linkiem */
+  (() => {
+    const TYTUL = { en: document.title, zh: "PICKAXE — Unitree G1 上的高接触工具使用 · Michał Laufer" };
+    function ustaw(kod) {
+      const zh = kod === "zh";
+      document.querySelectorAll("[data-zh]").forEach(el => {
+        if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+        el.textContent = zh ? el.dataset.zh : el.dataset.en;
+      });
+      document.querySelectorAll("[data-zh-html]").forEach(el => {
+        if (el.dataset.enHtml === undefined) el.dataset.enHtml = el.innerHTML;
+        el.innerHTML = zh ? el.dataset.zhHtml : el.dataset.enHtml;
+      });
+      document.documentElement.lang = zh ? "zh" : "en";
+      document.title = zh ? TYTUL.zh : TYTUL.en;
+      document.body.classList.toggle("chinski", zh);
+      document.querySelectorAll(".jez").forEach(b => {
+        const ten = b.dataset.jezyk === (zh ? "zh" : "en");
+        b.classList.toggle("wybrany", ten);
+        b.setAttribute("aria-pressed", ten);
+      });
+      try { localStorage.setItem("jezyk", zh ? "zh" : "en"); } catch {}
+    }
+    document.querySelectorAll(".jez").forEach(b => b.addEventListener("click", () => ustaw(b.dataset.jezyk)));
+    let zapisany = null;
+    try { zapisany = localStorage.getItem("jezyk"); } catch {}
+    ustaw(zapisany);
+  })();
 </script>
 </body>
 </html>

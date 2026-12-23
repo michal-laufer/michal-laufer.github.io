@@ -7,6 +7,7 @@
 <meta name="description" content="A Unitree G1 humanoid with Dex3 hands swings a free-body 2 kg pickaxe in simulation. Reinforcement learning (PPO, mjlab, MuJoCo Warp) for contact-rich, two-handed robotic tool use: setup, reward design, training and results.">
 <meta name="author" content="Michał Laufer">
 <link rel="canonical" href="https://michal-laufer.github.io/pickaxe/">
+<link rel="alternate" type="text/plain" href="https://michal-laufer.github.io/llms.txt" title="Plain-text summary for AI assistants">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Michał Laufer">
@@ -30,7 +31,7 @@
   "image": "https://michal-laufer.github.io/pickaxe/poster.jpg",
   "dateCreated": "2026-12",
   "inLanguage": "en",
-  "author": { "@type": "Person", "name": "Michał Laufer", "url": "https://michal-laufer.github.io/", "sameAs": ["https://github.com/michal-laufer"] },
+  "author": { "@type": "Person", "@id": "https://michal-laufer.github.io/#person", "name": "Michał Laufer", "url": "https://michal-laufer.github.io/", "sameAs": ["https://github.com/michal-laufer"] },
   "isBasedOn": { "@type": "SoftwareSourceCode", "codeRepository": "https://github.com/michal-laufer/g1-pickaxe-tool-use", "programmingLanguage": "Python", "license": "https://www.apache.org/licenses/LICENSE-2.0" },
   "about": ["Humanoid robotics", "Robotic tool use", "Contact-rich manipulation", "Reinforcement learning", "Unitree G1"],
   "description": "A Unitree G1 with Dex3 hands swings a free-body 2.0 kg pickaxe in a looped strike cycle retargeted from a keyframe animation. The tool is held by finger contact alone and the policy never observes it. PPO with 4,800 parallel environments in mjlab and a mass curriculum from 0.9 to 2.0 kg; in 1,000 deterministic 10 s evaluation episodes it succeeds 99.7% of the time (98.8% with training perturbations); 99.8% of strikes land pick-first, at a median 9.9 m/s.",
@@ -177,6 +178,14 @@
     <p class="lead" data-zh="一台配备 Dex3 灵巧手的 Unitree G1 人形机器人双手握住一把 2 kg 的镐，循环挥击。镐是一个自由的物理刚体，只靠手指接触握住，而策略完全观测不到它。">A Unitree G1 humanoid with Dex3 hands swings a 2 kg pickaxe in a looped strike cycle, holding it with both hands. The pickaxe is a free physical body held by finger contact alone, and the policy never observes it.</p>
 
     <section>
+      <h2 data-zh="参考">Reference</h2>
+      <div class="ref">
+        <video src="../pickaxe_animation_from_portfolio_reference.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <p data-zh="参考动作是我早期一个动画项目中的关键帧动画，而不是动作捕捉。机器人并不一比一复制它：在击打前后，动画中的双手并不停留在同一根刚性镐柄上，所以策略保留了时间节奏和身体动作，而镐实际怎么运动由任务奖励决定。">The reference motion is a keyframe animation from one of my earlier animation projects, not motion capture. The robot does not copy it one to one: around the strike the animated hands do not stay on one rigid handle, so the policy keeps the timing and body motion while the task rewards decide how the pickaxe actually moves.</p>
+      </div>
+    </section>
+
+    <section>
       <h2 data-zh="问题">The problem</h2>
       <p data-zh="每一次砸向地面都是一次冲击，可能把镐从手中震飞，或让它在手中扭转。固定或焊在手上的工具会掩盖这一点；在这里，握持必须靠自己扛住接触。">Every strike into the ground is an impulse that can knock the pickaxe out of the hands or twist it in the grip. A fixed or welded tool would hide that; here the grip has to survive the contact on its own.</p>
       <p data-zh="参考动画并不是处处都符合刚性工具的运动。大部分时间里，它的双手落在同一条镐柄轴线上的程度和机器人真实的握持差不多，但在击打前后并非如此（右手倾角的第 95 百分位为 43°，而机器人为 27°），并且在后摆时左手沿镐柄滑动约 25 cm。因此，镐不按参考来跟踪，它的运动由任务奖励来塑造。">The reference animation is not a rigid-tool motion everywhere. Most of the time its two hands sit on one handle axis about as well as the robot's real grip does, but around the strike they do not (95th percentile tilt 43° against the robot's 27° in the right hand), and on the backswing the left hand slides about 25 cm along the handle. So the pickaxe is not tracked against the reference; its behaviour is shaped by task rewards instead.</p>
@@ -250,7 +259,8 @@
         <li data-zh="摔倒：标准条件下没有，加扰动时 1,000 次中 3 次；2,000 个回合中工具脱手 0 次">Falls: none nominal, 3 of 1,000 with perturbations; the tool was lost in 0 of 2,000 episodes</li>
         <li data-zh="每次挥动一次击打，99.8% 镐头先着地；击打时镐柄偏离挥动平面约 2°">One strike per swing, 99.8% pick-first; handle ~2° off the swing plane at impact</li>
         <li data-zh="击打时镐头速度：中位数 9.9 m/s（第 5–95 百分位 9.1–10.8），统计全部击打">Pick speed at impact: median 9.9 m/s (5th–95th percentile 9.1–10.8), over all strikes</li>
-        <li data-zh="从未训练过的条件：10 ms 动作延迟 98.2%，20 ms 50.5%；PD 增益 ±20% 时 46–51%；2.6 kg 镐 78%；2 倍推力 96%">Never trained for: 10 ms action delay 98.2%, 20 ms 50.5%; PD gains ±20% 46–51%; 2.6 kg pickaxe 78%; 2× pushes 96%</li>
+        <li data-zh="在训练之外的条件下依然稳定（从未针对这些训练）：2 倍训练范围的推力 96%，10 ms 动作延迟 98%，较轻的 1.4 kg 镐 99.6%">Holds outside its training conditions (never trained for): pushes at 2× the training range 96%, 10 ms action delay 98%, a lighter 1.4 kg pickaxe 99.6%</li>
+        <li data-zh="边界所在：PD 增益 ±20% 时，机器人在至少 98% 的回合中保持站立，成功率为 46–51%；其余回合几乎都是因手腕或脚踝超出 25 cm 跟踪容差而结束，而不是摔倒。2.6 kg 镐 78%；20 ms 动作延迟 50.5%">Where it ends: with PD gains ±20% the robot stays upright in at least 98% of episodes and 46–51% succeed; almost all the rest end with a wrist or an ankle outside the 25 cm tracking tolerance, not with a fall. A 2.6 kg pickaxe 78%; 20 ms of action delay 50.5%</li>
         <li data-zh="镐的质量从 0.715 kg（10 月）提升到 2.0 kg">Pickaxe mass raised from 0.715 kg (October) to 2.0 kg</li>
       </ul>
     </section>
@@ -259,28 +269,21 @@
       <h2 data-zh="局限">Limitations</h2>
       <ul class="lista">
         <li data-zh="仅限仿真，未部署到真机">Simulation only, no hardware deployment</li>
-        <li data-zh="手指锁定在抓握姿势：是被动握持，而不是灵巧操作">Fingers locked in the grasp pose: a passive grip, not dexterous manipulation</li>
+        <li data-zh="按设计采用被动握持：14 个 Dex3 手指关节保持一个优化得到的抓握姿势，因此本项目是全身工具使用，而不是灵巧的手指控制">Passive grip by design: the 14 Dex3 finger joints hold an optimized grasp pose, so the work is whole-body tool use, not dexterous finger control</li>
         <li data-zh="只从训练起始帧开始评估；更早的检查点是从随机起始帧并带质量随机化评估的，因此数字不能直接比较">Evaluated from the training start frame only; earlier checkpoints were scored from random start frames with mass randomization, so their numbers are not directly comparable</li>
-        <li data-zh="挥动最高点低于参考（镐中心约 1.3 m，目标 1.4 m）；左手没有像参考中那样沿镐柄滑动">Swing apex below the reference (pickaxe centre ~1.3 m vs. 1.4 m target); the left hand does not slide along the handle as in the reference</li>
-        <li data-zh="脚，下一个要修的问题：左脚在开始时迈步，而不是保持动画中踮脚的姿态；右脚在 10 秒内滑动约 20 cm">Feet, the next fix: the left foot steps at the start instead of keeping the animation's toe stance, and the right foot slides ~20 cm over 10 s</li>
-        <li data-zh="对电机模型敏感：±20% 的 PD 增益或 20 ms 延迟会让成功率减半；两者在训练中都没有随机化">Sensitive to the motor model: ±20% PD gains or 20 ms of delay halve the success rate; neither was randomized in training</li>
-        <li data-zh="只有一个训练种子（每次约 88 小时）">One training seed (~88 h per run)</li>
+        <li data-zh="挥动最高点达到约 1.3 m（目标 1.4 m，以镐中心计）；参考中左手沿镐柄滑动，而机器人的左手停留在柄端附近">Swing apex reaches ~1.3 m of the 1.4 m target (pickaxe centre); the left hand stays near the knob where the reference slides it along the handle</li>
+        <li data-zh="脚是下一个要修的问题：动画中左脚保持踮脚姿态，而机器人在开始时迈出一步；右脚在 10 秒内滑动约 20 cm">Feet are the next fix: the left foot takes a step at the start where the animation keeps a toe stance, and the right foot slides ~20 cm over 10 s</li>
+        <li data-zh="电机模型是测得的最大敏感项：±20% 的 PD 增益或 20 ms 延迟（仿真与真机之间常见的差异）会让成功率减半；在训练中随机化这两项是修好脚之后的下一阶段">The motor model is the largest sensitivity measured: ±20% PD gains or 20 ms of delay, ordinary differences between simulation and hardware, halve success; randomizing both in training is the next stage after the feet</li>
+        <li data-zh="只有一次训练（在笔记本 GPU 上约 88 小时）；作为替代，评估在三个种子上重复进行">One training run (~88 h on a laptop GPU); the evaluation is repeated over three seeds instead</li>
         <li data-zh="平坦的刚性地面，没有与土壤的交互">Flat rigid ground, no soil interaction</li>
       </ul>
     </section>
 
-    <section>
-      <h2 data-zh="参考">Reference</h2>
-      <div class="ref">
-        <video src="../pickaxe_animation_from_portfolio_reference.mp4" autoplay muted loop playsinline preload="metadata"></video>
-        <p data-zh="参考动作是我早期一个动画项目中的关键帧动画，而不是动作捕捉。机器人并不一比一复制它：在击打前后，动画中的双手并不停留在同一根刚性镐柄上，所以策略保留了时间节奏和身体动作，而镐实际怎么运动由任务奖励决定。">The reference motion is a keyframe animation from one of my earlier animation projects, not motion capture. The robot does not copy it one to one: around the strike the animated hands do not stay on one rigid handle, so the policy keeps the timing and body motion while the task rewards decide how the pickaxe actually moves.</p>
-      </div>
-    </section>
 
     <section>
       <h2 data-zh="代码与方法">Code and method</h2>
       <p data-zh-html="任务、奖励、评估脚本、原始评估结果，以及每次训练的决策日志（包括失败的尝试和回退）都公开在 <a href='https://github.com/michal-laufer/g1-pickaxe-tool-use' target='_blank' rel='noopener'>GitHub</a> 上。参考动画和训练好的权重未公开。">The task, rewards, evaluation scripts, raw evaluation results and a decision log of every run, including failed attempts and reverts, are on <a href="https://github.com/michal-laufer/g1-pickaxe-tool-use" target="_blank" rel="noopener">GitHub</a>. The reference animation and the trained weights are not published.</p>
-      <p data-zh="我借助 AI 编程助手（Claude Code）完成了这个项目。它编写了大部分代码，并按我的要求进行测量；任务设计、对动作的判断，以及每次训练是保留还是回退的决定，都由我做出。">I built it with an AI coding assistant (Claude Code). It wrote most of the code and ran the measurements I asked for; the task design, the motion judgment and the accept-or-revert call on every run were mine.</p>
+      <p data-zh="我借助 AI 编程助手（Claude Code）完成了这个项目。它编写了大部分代码，并按我的要求进行测量；任务设计、对动作的判断，以及每次训练是保留还是回退的决定，都由我做出；GitHub 上的决策日志记录了每一个决定。">I built it with an AI coding assistant (Claude Code). It wrote most of the code and ran the measurements I asked for; the task design, the motion judgment and the accept-or-revert call on every run were mine, and the decision log on GitHub records each one.</p>
     </section>
 
     <section>
